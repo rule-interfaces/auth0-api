@@ -1,0 +1,206 @@
+public import Auth0_Types_1
+public import JSON
+public import JSON_Macros
+
+extension Auth0 {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Identity: Hashable, Sendable, JSON.Coded {
+        public var userId: String
+        public var provider: Auth0.Identity.Provider
+        public var connectionId: String?
+
+        public init(userId: String, provider: Auth0.Identity.Provider, connectionId: String? = nil) {
+            self.userId = userId
+            self.provider = provider
+            self.connectionId = connectionId
+        }
+    }
+}
+
+extension Auth0.Identity.Provider {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ad": .ad
+            case "adfs": .adfs
+            case "amazon": .amazon
+            case "apple": .apple
+            case "dropbox": .dropbox
+            case "bitbucket": .bitbucket
+            case "auth0-oidc": .auth0Oidc
+            case "auth0": .auth0
+            case "baidu": .baidu
+            case "bitly": .bitly
+            case "box": .box
+            case "custom": .custom
+            case "daccount": .daccount
+            case "dwolla": .dwolla
+            case "email": .email
+            case "evernote-sandbox": .evernoteSandbox
+            case "evernote": .evernote
+            case "exact": .exact
+            case "facebook": .facebook
+            case "fitbit": .fitbit
+            case "github": .github
+            case "google-apps": .googleApps
+            case "google-oauth2": .googleOauth2
+            case "instagram": .instagram
+            case "ip": .ip
+            case "line": .line
+            case "linkedin": .linkedin
+            case "oauth1": .oauth1
+            case "oauth2": .oauth2
+            case "office365": .office365
+            case "oidc": .oidc
+            case "okta": .okta
+            case "paypal": .paypal
+            case "paypal-sandbox": .paypalSandbox
+            case "pingfederate": .pingfederate
+            case "planningcenter": .planningcenter
+            case "salesforce-community": .salesforceCommunity
+            case "salesforce-sandbox": .salesforceSandbox
+            case "salesforce": .salesforce
+            case "samlp": .samlp
+            case "sharepoint": .sharepoint
+            case "shopify": .shopify
+            case "shop": .shop
+            case "sms": .sms
+            case "soundcloud": .soundcloud
+            case "thirtysevensignals": .thirtysevensignals
+            case "twitter": .twitter
+            case "untappd": .untappd
+            case "vkontakte": .vkontakte
+            case "waad": .waad
+            case "weibo": .weibo
+            case "windowslive": .windowslive
+            case "wordpress": .wordpress
+            case "yahoo": .yahoo
+            case "yandex": .yandex
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .ad: "ad"
+        case .adfs: "adfs"
+        case .amazon: "amazon"
+        case .apple: "apple"
+        case .dropbox: "dropbox"
+        case .bitbucket: "bitbucket"
+        case .auth0Oidc: "auth0-oidc"
+        case .auth0: "auth0"
+        case .baidu: "baidu"
+        case .bitly: "bitly"
+        case .box: "box"
+        case .custom: "custom"
+        case .daccount: "daccount"
+        case .dwolla: "dwolla"
+        case .email: "email"
+        case .evernoteSandbox: "evernote-sandbox"
+        case .evernote: "evernote"
+        case .exact: "exact"
+        case .facebook: "facebook"
+        case .fitbit: "fitbit"
+        case .github: "github"
+        case .googleApps: "google-apps"
+        case .googleOauth2: "google-oauth2"
+        case .instagram: "instagram"
+        case .ip: "ip"
+        case .line: "line"
+        case .linkedin: "linkedin"
+        case .oauth1: "oauth1"
+        case .oauth2: "oauth2"
+        case .office365: "office365"
+        case .oidc: "oidc"
+        case .okta: "okta"
+        case .paypal: "paypal"
+        case .paypalSandbox: "paypal-sandbox"
+        case .pingfederate: "pingfederate"
+        case .planningcenter: "planningcenter"
+        case .salesforceCommunity: "salesforce-community"
+        case .salesforceSandbox: "salesforce-sandbox"
+        case .salesforce: "salesforce"
+        case .samlp: "samlp"
+        case .sharepoint: "sharepoint"
+        case .shopify: "shopify"
+        case .shop: "shop"
+        case .sms: "sms"
+        case .soundcloud: "soundcloud"
+        case .thirtysevensignals: "thirtysevensignals"
+        case .twitter: "twitter"
+        case .untappd: "untappd"
+        case .vkontakte: "vkontakte"
+        case .waad: "waad"
+        case .weibo: "weibo"
+        case .windowslive: "windowslive"
+        case .wordpress: "wordpress"
+        case .yahoo: "yahoo"
+        case .yandex: "yandex"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Auth0.Identity {
+    public enum Provider: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case ad
+        case adfs
+        case amazon
+        case apple
+        case dropbox
+        case bitbucket
+        case auth0Oidc
+        case auth0
+        case baidu
+        case bitly
+        case box
+        case custom
+        case daccount
+        case dwolla
+        case email
+        case evernoteSandbox
+        case evernote
+        case exact
+        case facebook
+        case fitbit
+        case github
+        case googleApps
+        case googleOauth2
+        case instagram
+        case ip
+        case line
+        case linkedin
+        case oauth1
+        case oauth2
+        case office365
+        case oidc
+        case okta
+        case paypal
+        case paypalSandbox
+        case pingfederate
+        case planningcenter
+        case salesforceCommunity
+        case salesforceSandbox
+        case salesforce
+        case samlp
+        case sharepoint
+        case shopify
+        case shop
+        case sms
+        case soundcloud
+        case thirtysevensignals
+        case twitter
+        case untappd
+        case vkontakte
+        case waad
+        case weibo
+        case windowslive
+        case wordpress
+        case yahoo
+        case yandex
+        case other(String)
+    }
+}

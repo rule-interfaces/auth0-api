@@ -1,0 +1,17 @@
+public import Auth0_Types_1
+public import JSON
+public import JSON_Macros
+
+extension Auth0 {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct EventStreamCloudEventOrgMemberDeletedObjectUser: Hashable, Sendable, JSON.Coded {
+        public var userId: String
+        @Rest
+        public var additional: [String: JSON]
+
+        public init(userId: String, additional: [String: JSON] = [:]) {
+            self.userId = userId
+            self.additional = additional
+        }
+    }
+}

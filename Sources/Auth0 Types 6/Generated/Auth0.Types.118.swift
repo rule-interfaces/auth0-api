@@ -1,0 +1,44 @@
+public import Auth0_Types_1
+public import JSON
+public import JSON_Macros
+
+extension Auth0 {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct EventStreamCloudEventOrgDeleted: Hashable, Sendable, JSON.Coded {
+        public let event: Auth0.EventStreamCloudEventOrgDeleted.Event
+        public var data: Auth0.EventStreamCloudEventOrgDeleted.Data
+
+        public init(data: Auth0.EventStreamCloudEventOrgDeleted.Data) {
+            self.data = data
+            self.event = .organizationDeleted
+        }
+
+        private init(event: Auth0.EventStreamCloudEventOrgDeleted.Event, data: Auth0.EventStreamCloudEventOrgDeleted.Data) {
+            self.event = event
+            self.data = data
+        }
+    }
+}
+
+extension Auth0.EventStreamCloudEventOrgDeleted.Event {
+    public var description: String { rawValue }
+}
+
+extension Auth0.EventStreamCloudEventOrgDeleted {
+    public enum Event: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case organizationDeleted = "organization.deleted"
+    }
+}
+
+extension Auth0.EventStreamCloudEventOrgDeleted {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Data: Hashable, Sendable, JSON.Coded {
+        public var offset: String
+        public var event: Auth0.EventStreamCloudEventOrgDeletedCloudEvent
+
+        public init(offset: String, event: Auth0.EventStreamCloudEventOrgDeletedCloudEvent) {
+            self.offset = offset
+            self.event = event
+        }
+    }
+}

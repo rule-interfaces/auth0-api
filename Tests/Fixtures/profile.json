@@ -1,0 +1,1406 @@
+{
+  "namespace": "Auth0",
+  "module": "Auth0",
+  "steps": {
+    "/actions/actions/{actionId}": "action",
+    "/actions/modules/{id}/versions/{versionId}": "versions",
+    "/actions/triggers/{triggerId}": "triggers",
+    "/branding/themes/{themeId}": "themes",
+    "/clients/{client_id}": "client",
+    "/clients/{client_id}/credentials/{credential_id}": "credentials",
+    "/connections/{id}/scim-configuration/tokens/{tokenId}": "tokens",
+    "/email-templates/{templateName}": "emailTemplates",
+    "/experimentation/feature-flags/{id}/variations/{vid}": "variations",
+    "/flows/{flow_id}": "flow",
+    "/flows/{flow_id}/executions/{execution_id}": "executions",
+    "/organizations/{organization_id}": "organization",
+    "/organizations/{organization_id}/groups/{group_id}": "groups",
+    "/organizations/{organization_id}/roles/{role_id}": "roles",
+    "/organizations/{id}/client-grants/{grant_id}": "clientGrants",
+    "/organizations/{id}/clients/{client_id}": "clients",
+    "/organizations/{id}/connections/{connection_id}": "connections",
+    "/organizations/{id}/discovery-domains/{discovery_domain_id}": "discoveryDomains",
+    "/organizations/{id}/discovery-domains/name/{discovery_domain}": "name",
+    "/organizations/{id}/enabled_connections/{connectionId}": "enabledConnections",
+    "/organizations/{id}/invitations/{invitation_id}": "invitations",
+    "/organizations/{id}/members/{user_id}": "members",
+    "/organizations/{id}/roles/{role_id}": "roles",
+    "/prompts/{prompt}": "prompts",
+    "/prompts/{prompt}/custom-text/{language}": "customText",
+    "/prompts/{prompt}/screen/{screen}": "screen",
+    "/self-service-profiles/{profileId}": "selfServiceProfile",
+    "/self-service-profiles/{profileId}/sso-ticket/{id}": "ssoTicket",
+    "/self-service-profiles/{id}/custom-text/{language}/{page}": "customText",
+    "/users/{id}/authentication-methods/{authentication_method_id}": "authenticationMethods",
+    "/users/{id}/identities/{provider}/{user_id}": "identities",
+    "/users/{id}/multifactor/{provider}": "multifactor",
+    "/users/{user_id}": "user"
+  },
+  "operations": {
+    "PUT /keys/signing/{kid}/revoke": "callAsFunction",
+    "PATCH /branding/phone/templates/{id}/reset": "callAsFunction",
+    "POST /clients/cimd/preview": "callAsFunction",
+    "POST /clients/cimd/register": "callAsFunction",
+    "POST /connections/{id}/keys/rotate": "callAsFunction",
+    "POST /keys/signing/rotate": "callAsFunction",
+    "POST /keys/encryption/rekey": "callAsFunction",
+    "POST /refresh-tokens/revoke": "callAsFunction",
+    "POST /users/{id}/risk-assessments/clear": "callAsFunction",
+    "POST /users/{id}/multifactor/actions/invalidate-remember-browser": "callAsFunction",
+    "POST /event-streams/{id}/redeliver": "callAsFunction"
+  },
+  "corrections": {
+    "paths": {
+      "/actions/actions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/actions/actions/{actionId}/versions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/actions/modules": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/actions/modules/{id}/versions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/actions/triggers": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/actions/triggers/{triggerId}/bindings": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/agents": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/attack-protection/captcha/policies": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/branding/phone/providers": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/branding/phone/templates": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/client-grants": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/client-grants/{id}/organizations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/clients": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/clients/{client_id}/credentials": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/connection-profiles": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/connections": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/connections-directory-provisionings": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/connections-scim-configurations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/custom-domains": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/device-credentials": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/event-streams": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/event-streams/{id}/deliveries": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/experimentation/experiments": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/experimentation/feature-flags": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/experimentation/feature-flags/{id}/variations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/experimentation/segments": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/flows": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/flows/vault/connections": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/flows/{flow_id}/executions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/forms": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/grants": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/groups": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/groups/{id}/roles": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/guardian/factors": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/guardian/policies": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/hooks": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/keys/encryption": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/keys/network-acls": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/keys/signing": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/log-streams": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/logs": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/network-acls": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/organizations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/organizations/{id}/client-grants": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/organizations/{id}/clients": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/organizations/{id}/connections": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/organizations/{id}/discovery-domains": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/organizations/{id}/enabled_connections": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/organizations/{id}/invitations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/organizations/{id}/members": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/organizations/{id}/members/{user_id}/effective-roles": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/organizations/{id}/members/{user_id}/effective-roles/sources/groups": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/organizations/{id}/members/{user_id}/roles": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/organizations/{id}/roles/{role_id}/members": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/organizations/{organization_id}/groups": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/organizations/{organization_id}/groups/{group_id}/roles": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/organizations/{organization_id}/roles/{role_id}/groups": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/prompts/rendering": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/rate-limit-policies": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/refresh-tokens": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/resource-servers": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/roles": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/roles/{id}/permissions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/roles/{id}/users": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/rules": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/rules-configs": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/self-service-profiles": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/self-service-profiles/{id}/custom-text/{language}/{page}": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/token-exchange-profiles": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/user-attribute-profiles": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/user-blocks/{id}": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/users": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/users/{id}/authentication-methods": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/users/{id}/connected-accounts": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/users/{id}/effective-permissions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/users/{id}/effective-permissions/sources/effective-roles": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/users/{id}/effective-roles": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/users/{id}/effective-roles/sources/groups": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/users/{id}/logs": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/users/{id}/organizations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/users/{id}/permissions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/users/{id}/roles": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/users/{user_id}/refresh-tokens": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/users/{user_id}/sessions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/verifiable-credentials/verification/templates": {
+        "get": {
+          "x-lists": true
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "EventStreamCloudEventConnectionCreated": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "connection.created"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventConnectionCreatedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventConnectionDeleted": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "connection.deleted"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventConnectionDeletedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventConnectionUpdated": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "connection.updated"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventConnectionUpdatedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventGroupCreated": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "group.created"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventGroupCreatedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventGroupDeleted": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "group.deleted"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventGroupDeletedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventGroupMemberAdded": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "group.member.added"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventGroupMemberAddedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventGroupMemberDeleted": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "group.member.deleted"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventGroupMemberDeletedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventGroupRoleAssigned": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "group.role.assigned"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventGroupRoleAssignedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventGroupRoleDeleted": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "group.role.deleted"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventGroupRoleDeletedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventGroupUpdated": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "group.updated"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventGroupUpdatedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventOrgConnectionAdded": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "organization.connection.added"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventOrgConnectionAddedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventOrgConnectionRemoved": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "organization.connection.removed"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventOrgConnectionRemovedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventOrgConnectionUpdated": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "organization.connection.updated"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventOrgConnectionUpdatedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventOrgCreated": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "organization.created"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventOrgCreatedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventOrgDeleted": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "organization.deleted"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventOrgDeletedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventOrgGroupRoleAssigned": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "organization.group.role.assigned"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventOrgGroupRoleAssignedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventOrgGroupRoleDeleted": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "organization.group.role.deleted"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventOrgGroupRoleDeletedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventOrgMemberAdded": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "organization.member.added"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventOrgMemberAddedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventOrgMemberDeleted": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "organization.member.deleted"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventOrgMemberDeletedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventOrgMemberRoleAssigned": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "organization.member.role.assigned"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventOrgMemberRoleAssignedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventOrgMemberRoleDeleted": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "organization.member.role.deleted"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventOrgMemberRoleDeletedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventOrgUpdated": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "organization.updated"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventOrgUpdatedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventUserCreated": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "user.created"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventUserCreatedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventUserDeleted": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "user.deleted"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventUserDeletedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventUserUpdated": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "user.updated"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset",
+                "event"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume."
+                },
+                "event": {
+                  "$ref": "#/components/schemas/EventStreamCloudEventUserUpdatedCloudEvent"
+                }
+              }
+            }
+          }
+        },
+        "EventStreamCloudEventOffsetOnlyMessage": {
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "type": null,
+            "offset": null,
+            "event": {
+              "type": "string",
+              "enum": [
+                "offset-only"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "offset"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Opaque cursor representing the latest position in the stream. Pass as the `from` query parameter to resume."
+                }
+              }
+            }
+          }
+        },
+        "EventStreamSubscribeEventsResponseContent": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventConnectionCreated"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventConnectionDeleted"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventConnectionUpdated"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventGroupCreated"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventGroupDeleted"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventGroupMemberAdded"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventGroupMemberDeleted"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventGroupRoleAssigned"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventGroupRoleDeleted"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventGroupUpdated"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventOrgConnectionAdded"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventOrgConnectionRemoved"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventOrgConnectionUpdated"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventOrgCreated"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventOrgDeleted"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventOrgGroupRoleAssigned"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventOrgGroupRoleDeleted"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventOrgMemberAdded"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventOrgMemberDeleted"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventOrgMemberRoleAssigned"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventOrgMemberRoleDeleted"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventOrgUpdated"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventUserCreated"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventUserDeleted"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventUserUpdated"
+            },
+            {
+              "$ref": "#/components/schemas/EventStreamCloudEventOffsetOnlyMessage"
+            }
+          ],
+          "discriminator": {
+            "propertyName": "event",
+            "mapping": {
+              "error": null
+            }
+          }
+        }
+      }
+    }
+  },
+  "streams": {
+    "GET /events": {
+      "kind": "named"
+    }
+  }
+}
