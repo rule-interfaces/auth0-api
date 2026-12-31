@@ -4,28 +4,26 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GetGuardianFactorsProviderApnsResponseContent: Hashable, Sendable, JSON.Coded {
-        public var bundleId: String?
-        public var sandbox: Bool?
-        public var enabled: Bool?
+    public struct GetGuardianFactorPhoneTemplatesResponseContent: Hashable, Sendable, JSON.Coded {
+        public var enrollmentMessage: String
+        public var verificationMessage: String
 
-        public init(bundleId: String? = nil, sandbox: Bool? = nil, enabled: Bool? = nil) {
-            self.bundleId = bundleId
-            self.sandbox = sandbox
-            self.enabled = enabled
+        public init(enrollmentMessage: String, verificationMessage: String) {
+            self.enrollmentMessage = enrollmentMessage
+            self.verificationMessage = verificationMessage
         }
     }
 }
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SetGuardianFactorsProviderPushNotificationApnsResponseContent: Hashable, Sendable, JSON.Coded {
-        public var sandbox: Bool?
-        public var bundleId: String?
+    public struct SetGuardianFactorPhoneTemplatesResponseContent: Hashable, Sendable, JSON.Coded {
+        public var enrollmentMessage: String
+        public var verificationMessage: String
 
-        public init(sandbox: Bool? = nil, bundleId: String? = nil) {
-            self.sandbox = sandbox
-            self.bundleId = bundleId
+        public init(enrollmentMessage: String, verificationMessage: String) {
+            self.enrollmentMessage = enrollmentMessage
+            self.verificationMessage = verificationMessage
         }
     }
 }

@@ -4,28 +4,31 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventGroupMemberDeletedObjectMember0: Hashable, Sendable, JSON.Coded {
-        public let memberType: Auth0.EventStreamCloudEventGroupMemberDeletedObjectMember0.MemberType
+    public struct EventStreamCloudEventGroupMemberDeletedObjectGroup2: Hashable, Sendable, JSON.Coded {
         public var id: String
+        public let type: Auth0.EventStreamCloudEventGroupMemberDeletedObjectGroup2.TypeValue
+        public var externalId: String?
 
-        public init(id: String) {
+        public init(id: String, externalId: String? = nil) {
             self.id = id
-            self.memberType = .user
+            self.externalId = externalId
+            self.type = .tenant
         }
 
-        private init(memberType: Auth0.EventStreamCloudEventGroupMemberDeletedObjectMember0.MemberType, id: String) {
-            self.memberType = memberType
+        private init(id: String, type: Auth0.EventStreamCloudEventGroupMemberDeletedObjectGroup2.TypeValue, externalId: String?) {
             self.id = id
+            self.type = type
+            self.externalId = externalId
         }
     }
 }
 
-extension Auth0.EventStreamCloudEventGroupMemberDeletedObjectMember0.MemberType {
+extension Auth0.EventStreamCloudEventGroupMemberDeletedObjectGroup2.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.EventStreamCloudEventGroupMemberDeletedObjectMember0 {
-    public enum MemberType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case user
+extension Auth0.EventStreamCloudEventGroupMemberDeletedObjectGroup2 {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case tenant
     }
 }

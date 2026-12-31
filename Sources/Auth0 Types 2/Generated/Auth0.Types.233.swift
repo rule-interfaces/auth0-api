@@ -4,13 +4,22 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionActivecampaignListContactsParams: Hashable, Sendable, JSON.Coded {
-        public var connectionId: String
-        public var email: String
+    public struct SegmentEndsWithExpression: Hashable, Sendable, JSON.Coded {
+        public var endsWith: [String]
 
-        public init(connectionId: String, email: String) {
-            self.connectionId = connectionId
-            self.email = email
+        public init(endsWith: [String]) {
+            self.endsWith = endsWith
+        }
+    }
+}
+
+extension Auth0 {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SegmentExistsExpression: Hashable, Sendable, JSON.Coded {
+        public var exists: Bool
+
+        public init(exists: Bool) {
+            self.exists = exists
         }
     }
 }

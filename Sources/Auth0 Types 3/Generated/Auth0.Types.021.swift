@@ -1,51 +1,51 @@
 public import Auth0_Types_1
-public import Auth0_Types_2
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateFeatureFlagResponseContent: Hashable, Sendable, JSON.Coded {
+    public struct CreateExportUsersResponseContent: Hashable, Sendable, JSON.Coded {
+        public var status: String
+        public var type: String
         public var id: String
-        public var name: String
-        public var type: Auth0.CreateFeatureFlagResponseContent.TypeValue
-        public var status: Auth0.CreateFeatureFlagResponseContent.Status
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var description: String?
-        public var parameters: [String: Auth0.FeatureFlagConfigParam]?
+        public var createdAt: String?
+        public var connectionId: String?
+        public var format: Auth0.CreateExportUsersResponseContent.Format?
+        public var limit: Int64?
+        public var fields: [Auth0.CreateExportUsersFields]?
+        @Rest
+        public var additional: [String: JSON]
 
         public init(
+            status: String,
+            type: String,
             id: String,
-            name: String,
-            type: Auth0.CreateFeatureFlagResponseContent.TypeValue,
-            status: Auth0.CreateFeatureFlagResponseContent.Status,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            description: String? = nil,
-            parameters: [String: Auth0.FeatureFlagConfigParam]? = nil
+            createdAt: String? = nil,
+            connectionId: String? = nil,
+            format: Auth0.CreateExportUsersResponseContent.Format? = nil,
+            limit: Int64? = nil,
+            fields: [Auth0.CreateExportUsersFields]? = nil,
+            additional: [String: JSON] = [:]
         ) {
-            self.id = id
-            self.name = name
-            self.type = type
             self.status = status
+            self.type = type
+            self.id = id
             self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.description = description
-            self.parameters = parameters
+            self.connectionId = connectionId
+            self.format = format
+            self.limit = limit
+            self.fields = fields
+            self.additional = additional
         }
     }
 }
 
-extension Auth0.CreateFeatureFlagResponseContent.TypeValue {
+extension Auth0.CreateExportUsersResponseContent.Format {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "auth0": .auth0
-            case "self": .`self`
+            case "json": .json
+            case "csv": .csv
             default: .other(rawValue)
             }
     }
@@ -54,49 +54,17 @@ extension Auth0.CreateFeatureFlagResponseContent.TypeValue {
 
     public var description: String {
         switch self {
-        case .auth0: "auth0"
-        case .`self`: "self"
+        case .json: "json"
+        case .csv: "csv"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.CreateFeatureFlagResponseContent.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "draft": .draft
-            case "active": .active
-            case "archived": .archived
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .draft: "draft"
-        case .active: "active"
-        case .archived: "archived"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.CreateFeatureFlagResponseContent {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auth0
-        case `self`
-        case other(String)
-    }
-}
-
-extension Auth0.CreateFeatureFlagResponseContent {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case draft
-        case active
-        case archived
+extension Auth0.CreateExportUsersResponseContent {
+    public enum Format: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case json
+        case csv
         case other(String)
     }
 }

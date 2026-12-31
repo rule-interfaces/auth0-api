@@ -4,34 +4,34 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventGroupMemberDeletedPreviousObjectGroup0: Hashable, Sendable, JSON.Coded {
+    public struct EventStreamCloudEventGroupMemberDeletedObjectMember1: Hashable, Sendable, JSON.Coded {
+        public let memberType: Auth0.EventStreamCloudEventGroupMemberDeletedObjectMember1.MemberType
         public var id: String
-        public let type: Auth0.EventStreamCloudEventGroupMemberDeletedPreviousObjectGroup0.TypeValue
+        public var type: String
         public var connectionId: String
-        public var externalId: String?
 
-        public init(id: String, connectionId: String, externalId: String? = nil) {
-            self.id = id
-            self.connectionId = connectionId
-            self.externalId = externalId
-            self.type = .connection
-        }
-
-        private init(id: String, type: Auth0.EventStreamCloudEventGroupMemberDeletedPreviousObjectGroup0.TypeValue, connectionId: String, externalId: String?) {
+        public init(id: String, type: String, connectionId: String) {
             self.id = id
             self.type = type
             self.connectionId = connectionId
-            self.externalId = externalId
+            self.memberType = .connection
+        }
+
+        private init(memberType: Auth0.EventStreamCloudEventGroupMemberDeletedObjectMember1.MemberType, id: String, type: String, connectionId: String) {
+            self.memberType = memberType
+            self.id = id
+            self.type = type
+            self.connectionId = connectionId
         }
     }
 }
 
-extension Auth0.EventStreamCloudEventGroupMemberDeletedPreviousObjectGroup0.TypeValue {
+extension Auth0.EventStreamCloudEventGroupMemberDeletedObjectMember1.MemberType {
     public var description: String { rawValue }
 }
 
-extension Auth0.EventStreamCloudEventGroupMemberDeletedPreviousObjectGroup0 {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+extension Auth0.EventStreamCloudEventGroupMemberDeletedObjectMember1 {
+    public enum MemberType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case connection
     }
 }

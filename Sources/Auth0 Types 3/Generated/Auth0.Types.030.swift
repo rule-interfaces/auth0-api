@@ -5,26 +5,21 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ClientAddonSharePoint: Hashable, Sendable, JSON.Coded {
-        public var url: String?
-        public var externalUrl: Auth0.ClientAddonSharePointExternalURL?
-        @Rest
-        public var additional: [String: JSON]
+    public struct ClientCreateAuthenticationMethodTLSClientAuth: Hashable, Sendable, JSON.Coded {
+        public var credentials: [Auth0.CertificateSubjectDNCredential]
 
-        public init(url: String? = nil, externalUrl: Auth0.ClientAddonSharePointExternalURL? = nil, additional: [String: JSON] = [:]) {
-            self.url = url
-            self.externalUrl = externalUrl
-            self.additional = additional
+        public init(credentials: [Auth0.CertificateSubjectDNCredential]) {
+            self.credentials = credentials
         }
     }
 }
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ClientCreateAuthenticationMethodPrivateKeyJWT: Hashable, Sendable, JSON.Coded {
-        public var credentials: [Auth0.PublicKeyCredential]
+    public struct CreateClientAuthenticationMethodSelfSignedTLSClientAuth: Hashable, Sendable, JSON.Coded {
+        public var credentials: [Auth0.X509CertificateCredential]
 
-        public init(credentials: [Auth0.PublicKeyCredential]) {
+        public init(credentials: [Auth0.X509CertificateCredential]) {
             self.credentials = credentials
         }
     }

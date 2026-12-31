@@ -6,34 +6,33 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterprise: Hashable, Sendable, JSON.Coded {
+    public struct EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabase: Hashable, Sendable, JSON.Coded {
         public var connection: String
-        public var userId: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterpriseUserId
-        public var provider: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterprise.Provider
+        public var userId: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabaseUserId
+        public let provider: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabase.Provider
         @Named("isSocial")
-        public let isSocial: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterprise.IsSocial
+        public let isSocial: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabase.IsSocial
         @Named("profileData")
-        public var profileData: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterpriseProfileData?
+        public var profileData: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabaseProfileData?
 
         public init(
             connection: String,
-            userId: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterpriseUserId,
-            provider: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterprise.Provider,
-            profileData: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterpriseProfileData? = nil
+            userId: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabaseUserId,
+            profileData: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabaseProfileData? = nil
         ) {
             self.connection = connection
             self.userId = userId
-            self.provider = provider
             self.profileData = profileData
+            self.provider = .auth0
             self.isSocial = .`false`
         }
 
         private init(
             connection: String,
-            userId: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterpriseUserId,
-            provider: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterprise.Provider,
-            isSocial: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterprise.IsSocial,
-            profileData: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterpriseProfileData?
+            userId: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabaseUserId,
+            provider: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabase.Provider,
+            isSocial: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabase.IsSocial,
+            profileData: Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabaseProfileData?
         ) {
             self.connection = connection
             self.userId = userId
@@ -44,46 +43,11 @@ extension Auth0 {
     }
 }
 
-extension Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterprise.Provider {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "ad": .ad
-            case "adfs": .adfs
-            case "google-apps": .googleApps
-            case "ip": .ip
-            case "office365": .office365
-            case "oidc": .oidc
-            case "okta": .okta
-            case "pingfederate": .pingfederate
-            case "samlp": .samlp
-            case "sharepoint": .sharepoint
-            case "waad": .waad
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .ad: "ad"
-        case .adfs: "adfs"
-        case .googleApps: "google-apps"
-        case .ip: "ip"
-        case .office365: "office365"
-        case .oidc: "oidc"
-        case .okta: "okta"
-        case .pingfederate: "pingfederate"
-        case .samlp: "samlp"
-        case .sharepoint: "sharepoint"
-        case .waad: "waad"
-        case .other(let value): value
-        }
-    }
+extension Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabase.Provider {
+    public var description: String { rawValue }
 }
 
-extension Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterprise.IsSocial {
+extension Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabase.IsSocial {
     public static var coder: Auth0.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -95,24 +59,13 @@ extension Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterprise.I
     }
 }
 
-extension Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterprise {
-    public enum Provider: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case ad
-        case adfs
-        case googleApps
-        case ip
-        case office365
-        case oidc
-        case okta
-        case pingfederate
-        case samlp
-        case sharepoint
-        case waad
-        case other(String)
+extension Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabase {
+    public enum Provider: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case auth0
     }
 }
 
-extension Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterprise {
+extension Auth0.EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabase {
     public enum IsSocial: Hashable, Sendable, JSON.Coded {
         case `false`
     }

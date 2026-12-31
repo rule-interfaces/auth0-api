@@ -7,7 +7,18 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateVariationResponseContent: Hashable, Sendable, JSON.Coded {
+    public struct EventStreamSubscription: Hashable, Sendable, JSON.Coded {
+        public var eventType: String?
+
+        public init(eventType: String? = nil) {
+            self.eventType = eventType
+        }
+    }
+}
+
+extension Auth0 {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GetVariationResponseContent: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var featureFlagId: String
         public var name: String

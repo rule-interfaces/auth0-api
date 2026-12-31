@@ -4,24 +4,22 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IntegrationRequiredParamOption: Hashable, Sendable, JSON.Coded {
-        public var value: String?
-        public var label: String?
+    public struct FlowActionXmlParseXmlParams: Hashable, Sendable, JSON.Coded {
+        public var xml: String
 
-        public init(value: String? = nil, label: String? = nil) {
-            self.value = value
-            self.label = label
+        public init(xml: String) {
+            self.xml = xml
         }
     }
 }
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SignupVerification: Hashable, Sendable, JSON.Coded {
-        public var active: Bool?
+    public struct NetworkAclHttpMessageSignatureKey: Hashable, Sendable, JSON.Coded {
+        public var id: String
 
-        public init(active: Bool? = nil) {
-            self.active = active
+        public init(id: String) {
+            self.id = id
         }
     }
 }

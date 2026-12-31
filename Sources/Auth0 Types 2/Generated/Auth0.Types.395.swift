@@ -4,11 +4,13 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormFieldLegalConfig: Hashable, Sendable, JSON.Coded {
-        public var text: String?
+    public struct FormFieldEmailConfig: Hashable, Sendable, JSON.Coded {
+        public var defaultValue: String?
+        public var placeholder: String?
 
-        public init(text: String? = nil) {
-            self.text = text
+        public init(defaultValue: String? = nil, placeholder: String? = nil) {
+            self.defaultValue = defaultValue
+            self.placeholder = placeholder
         }
     }
 }

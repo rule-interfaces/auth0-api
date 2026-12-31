@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionJwtVerifyJwt: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionJwtSignJwt: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionJwtVerifyJwt.TypeValue
-        public let action: Auth0.FlowActionJwtVerifyJwt.Action
-        public var params: Auth0.FlowActionJwtVerifyJwtParams
+        public let type: Auth0.FlowActionJwtSignJwt.TypeValue
+        public let action: Auth0.FlowActionJwtSignJwt.Action
+        public var params: Auth0.FlowActionJwtSignJwtParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionJwtVerifyJwtParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionJwtSignJwtParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
             self.type = .jwt
-            self.action = .verifyJwt
+            self.action = .signJwt
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionJwtVerifyJwt.TypeValue,
-            action: Auth0.FlowActionJwtVerifyJwt.Action,
-            params: Auth0.FlowActionJwtVerifyJwtParams,
+            type: Auth0.FlowActionJwtSignJwt.TypeValue,
+            action: Auth0.FlowActionJwtSignJwt.Action,
+            params: Auth0.FlowActionJwtSignJwtParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionJwtVerifyJwt.TypeValue {
+extension Auth0.FlowActionJwtSignJwt.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionJwtVerifyJwt.Action {
+extension Auth0.FlowActionJwtSignJwt.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionJwtVerifyJwt {
+extension Auth0.FlowActionJwtSignJwt {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case jwt = "JWT"
     }
 }
 
-extension Auth0.FlowActionJwtVerifyJwt {
+extension Auth0.FlowActionJwtSignJwt {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case verifyJwt = "VERIFY_JWT"
+        case signJwt = "SIGN_JWT"
     }
 }

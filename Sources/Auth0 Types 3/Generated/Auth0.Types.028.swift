@@ -4,49 +4,107 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ConnectionForList: Hashable, Sendable, JSON.Coded {
-        public var name: String?
-        public var displayName: String?
-        public var options: JSON?
-        public var id: String?
-        public var strategy: String?
-        public var realms: [String]?
-        public var isDomainConnection: Bool?
-        public var showAsButton: Bool?
-        public var metadata: [String: String]?
-        public var authentication: Auth0.ConnectionAuthenticationPurpose?
-        public var connectedAccounts: Auth0.ConnectionConnectedAccountsPurpose?
-        public var crossAppAccessRequestingApp: Auth0.CrossAppAccessRequestingApp?
-        public var crossAppAccessResourceApp: Auth0.CrossAppAccessResourceApp?
+    public struct ClientMyOrganizationResponseConfiguration: Hashable, Sendable, JSON.Coded {
+        public var allowedStrategies: [Auth0.ClientMyOrganizationResponseConfiguration.AllowedStrategies]
+        public var connectionDeletionBehavior: Auth0.ClientMyOrganizationResponseConfiguration.ConnectionDeletionBehavior
+        public var connectionProfileId: String?
+        public var userAttributeProfileId: String?
+        public var thirdPartyClientAccess: Auth0.ClientMyOrganizationThirdPartyClientAccessConfiguration?
+        public var invitationLandingClientId: String?
+        public var enforcePermissionCeiling: Bool?
+        public var enforceSelfAssignmentRestriction: Bool?
 
         public init(
-            name: String? = nil,
-            displayName: String? = nil,
-            options: JSON? = nil,
-            id: String? = nil,
-            strategy: String? = nil,
-            realms: [String]? = nil,
-            isDomainConnection: Bool? = nil,
-            showAsButton: Bool? = nil,
-            metadata: [String: String]? = nil,
-            authentication: Auth0.ConnectionAuthenticationPurpose? = nil,
-            connectedAccounts: Auth0.ConnectionConnectedAccountsPurpose? = nil,
-            crossAppAccessRequestingApp: Auth0.CrossAppAccessRequestingApp? = nil,
-            crossAppAccessResourceApp: Auth0.CrossAppAccessResourceApp? = nil
+            allowedStrategies: [Auth0.ClientMyOrganizationResponseConfiguration.AllowedStrategies],
+            connectionDeletionBehavior: Auth0.ClientMyOrganizationResponseConfiguration.ConnectionDeletionBehavior,
+            connectionProfileId: String? = nil,
+            userAttributeProfileId: String? = nil,
+            thirdPartyClientAccess: Auth0.ClientMyOrganizationThirdPartyClientAccessConfiguration? = nil,
+            invitationLandingClientId: String? = nil,
+            enforcePermissionCeiling: Bool? = nil,
+            enforceSelfAssignmentRestriction: Bool? = nil
         ) {
-            self.name = name
-            self.displayName = displayName
-            self.options = options
-            self.id = id
-            self.strategy = strategy
-            self.realms = realms
-            self.isDomainConnection = isDomainConnection
-            self.showAsButton = showAsButton
-            self.metadata = metadata
-            self.authentication = authentication
-            self.connectedAccounts = connectedAccounts
-            self.crossAppAccessRequestingApp = crossAppAccessRequestingApp
-            self.crossAppAccessResourceApp = crossAppAccessResourceApp
+            self.allowedStrategies = allowedStrategies
+            self.connectionDeletionBehavior = connectionDeletionBehavior
+            self.connectionProfileId = connectionProfileId
+            self.userAttributeProfileId = userAttributeProfileId
+            self.thirdPartyClientAccess = thirdPartyClientAccess
+            self.invitationLandingClientId = invitationLandingClientId
+            self.enforcePermissionCeiling = enforcePermissionCeiling
+            self.enforceSelfAssignmentRestriction = enforceSelfAssignmentRestriction
         }
+    }
+}
+
+extension Auth0.ClientMyOrganizationResponseConfiguration.AllowedStrategies {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "pingfederate": .pingfederate
+            case "adfs": .adfs
+            case "waad": .waad
+            case "google-apps": .googleApps
+            case "okta": .okta
+            case "oidc": .oidc
+            case "samlp": .samlp
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .pingfederate: "pingfederate"
+        case .adfs: "adfs"
+        case .waad: "waad"
+        case .googleApps: "google-apps"
+        case .okta: "okta"
+        case .oidc: "oidc"
+        case .samlp: "samlp"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Auth0.ClientMyOrganizationResponseConfiguration.ConnectionDeletionBehavior {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "allow": .allow
+            case "allow_if_empty": .allowIfEmpty
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .allow: "allow"
+        case .allowIfEmpty: "allow_if_empty"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Auth0.ClientMyOrganizationResponseConfiguration {
+    public enum AllowedStrategies: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case pingfederate
+        case adfs
+        case waad
+        case googleApps
+        case okta
+        case oidc
+        case samlp
+        case other(String)
+    }
+}
+
+extension Auth0.ClientMyOrganizationResponseConfiguration {
+    public enum ConnectionDeletionBehavior: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case allow
+        case allowIfEmpty
+        case other(String)
     }
 }

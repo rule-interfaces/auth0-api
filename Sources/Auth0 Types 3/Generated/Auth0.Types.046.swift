@@ -1,65 +1,35 @@
 public import Auth0_Types_1
 public import Auth0_Types_2
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateLogStreamMixpanelRequestBody: Hashable, Sendable, JSON.Coded {
-        public let type: Auth0.CreateLogStreamMixpanelRequestBody.TypeValue
-        public var sink: Auth0.LogStreamMixpanelSink
-        public var name: String?
-        @Named("isPriority")
-        public var isPriority: Bool?
-        public var filters: [Auth0.LogStreamFilter]?
-        public var piiConfig: Auth0.LogStreamPiiConfig?
-        @Named("startFrom")
-        public var startFrom: String?
+    public struct CreateFlowsVaultConnectionActivecampaignApiKey: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public let appId: Auth0.CreateFlowsVaultConnectionActivecampaignApiKey.AppId
+        public var setup: Auth0.FlowsVaultConnectioSetupApiKeyWithBaseUrl
 
-        public init(
-            sink: Auth0.LogStreamMixpanelSink,
-            name: String? = nil,
-            isPriority: Bool? = nil,
-            filters: [Auth0.LogStreamFilter]? = nil,
-            piiConfig: Auth0.LogStreamPiiConfig? = nil,
-            startFrom: String? = nil
-        ) {
-            self.sink = sink
+        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupApiKeyWithBaseUrl) {
             self.name = name
-            self.isPriority = isPriority
-            self.filters = filters
-            self.piiConfig = piiConfig
-            self.startFrom = startFrom
-            self.type = .mixpanel
+            self.setup = setup
+            self.appId = .activecampaign
         }
 
-        private init(
-            type: Auth0.CreateLogStreamMixpanelRequestBody.TypeValue,
-            sink: Auth0.LogStreamMixpanelSink,
-            name: String?,
-            isPriority: Bool?,
-            filters: [Auth0.LogStreamFilter]?,
-            piiConfig: Auth0.LogStreamPiiConfig?,
-            startFrom: String?
-        ) {
-            self.type = type
-            self.sink = sink
+        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionActivecampaignApiKey.AppId, setup: Auth0.FlowsVaultConnectioSetupApiKeyWithBaseUrl) {
             self.name = name
-            self.isPriority = isPriority
-            self.filters = filters
-            self.piiConfig = piiConfig
-            self.startFrom = startFrom
+            self.appId = appId
+            self.setup = setup
         }
     }
 }
 
-extension Auth0.CreateLogStreamMixpanelRequestBody.TypeValue {
+extension Auth0.CreateFlowsVaultConnectionActivecampaignApiKey.AppId {
     public var description: String { rawValue }
 }
 
-extension Auth0.CreateLogStreamMixpanelRequestBody {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mixpanel
+extension Auth0.CreateFlowsVaultConnectionActivecampaignApiKey {
+    public enum AppId: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case activecampaign = "ACTIVECAMPAIGN"
     }
 }

@@ -4,49 +4,28 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DomainVerification: Hashable, Sendable, JSON.Coded {
-        public var methods: [Auth0.DomainVerificationMethod]?
-        public var status: Auth0.DomainVerification.Status?
-        public var errorMsg: String?
-        public var lastVerifiedAt: String?
+    public struct EventStreamActionDestination: Hashable, Sendable, JSON.Coded {
+        public let type: Auth0.EventStreamActionDestination.TypeValue
+        public var configuration: Auth0.EventStreamActionConfiguration
 
-        public init(methods: [Auth0.DomainVerificationMethod]? = nil, status: Auth0.DomainVerification.Status? = nil, errorMsg: String? = nil, lastVerifiedAt: String? = nil) {
-            self.methods = methods
-            self.status = status
-            self.errorMsg = errorMsg
-            self.lastVerifiedAt = lastVerifiedAt
+        public init(configuration: Auth0.EventStreamActionConfiguration) {
+            self.configuration = configuration
+            self.type = .action
+        }
+
+        private init(type: Auth0.EventStreamActionDestination.TypeValue, configuration: Auth0.EventStreamActionConfiguration) {
+            self.type = type
+            self.configuration = configuration
         }
     }
 }
 
-extension Auth0.DomainVerification.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "verified": .verified
-            case "pending": .pending
-            case "failed": .failed
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .verified: "verified"
-        case .pending: "pending"
-        case .failed: "failed"
-        case .other(let value): value
-        }
-    }
+extension Auth0.EventStreamActionDestination.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension Auth0.DomainVerification {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case verified
-        case pending
-        case failed
-        case other(String)
+extension Auth0.EventStreamActionDestination {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case action
     }
 }

@@ -1,6 +1,4 @@
 public import Auth0_Contracts_2
-public import Auth0_Types
-public import Auth0_Types_6
 
 extension Auth0.Path.Experimentation.Segments {
     public struct Item: Sendable {

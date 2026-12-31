@@ -4,17 +4,21 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionJwtVerifyJwtParams: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionJwtSignJwtParams: Hashable, Sendable, JSON.Coded {
         public var connectionId: String
-        public var token: String
-        public var audience: String?
+        public var payload: JSON?
+        public var subject: String?
         public var issuer: String?
+        public var audience: String?
+        public var expiresIn: String?
 
-        public init(connectionId: String, token: String, audience: String? = nil, issuer: String? = nil) {
+        public init(connectionId: String, payload: JSON? = nil, subject: String? = nil, issuer: String? = nil, audience: String? = nil, expiresIn: String? = nil) {
             self.connectionId = connectionId
-            self.token = token
-            self.audience = audience
+            self.payload = payload
+            self.subject = subject
             self.issuer = issuer
+            self.audience = audience
+            self.expiresIn = expiresIn
         }
     }
 }

@@ -5,25 +5,25 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventOrgConnectionAddedPreviousObject: Hashable, Sendable, JSON.Coded {
-        public var organization: Auth0.EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganization
-        public var connection: Auth0.EventStreamCloudEventOrgConnectionAddedPreviousObjectConnection
+    public struct EventStreamCloudEventOrgConnectionAddedObject: Hashable, Sendable, JSON.Coded {
+        public var organization: Auth0.EventStreamCloudEventOrgConnectionAddedObjectOrganization
+        public var connection: Auth0.EventStreamCloudEventOrgConnectionAddedObjectConnection
         public var assignMembershipOnLogin: Bool?
         public var showAsButton: Bool?
         public var isSignupEnabled: Bool?
         public var isEnabled: Bool?
-        public var organizationAccessLevel: Auth0.EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationAccessLevel?
-        public var organizationMemberAccessLevel: Auth0.EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel?
+        public var organizationAccessLevel: Auth0.EventStreamCloudEventOrgConnectionAddedObjectOrganizationAccessLevel?
+        public var organizationMemberAccessLevel: Auth0.EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel?
 
         public init(
-            organization: Auth0.EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganization,
-            connection: Auth0.EventStreamCloudEventOrgConnectionAddedPreviousObjectConnection,
+            organization: Auth0.EventStreamCloudEventOrgConnectionAddedObjectOrganization,
+            connection: Auth0.EventStreamCloudEventOrgConnectionAddedObjectConnection,
             assignMembershipOnLogin: Bool? = nil,
             showAsButton: Bool? = nil,
             isSignupEnabled: Bool? = nil,
             isEnabled: Bool? = nil,
-            organizationAccessLevel: Auth0.EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationAccessLevel? = nil,
-            organizationMemberAccessLevel: Auth0.EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel? = nil
+            organizationAccessLevel: Auth0.EventStreamCloudEventOrgConnectionAddedObjectOrganizationAccessLevel? = nil,
+            organizationMemberAccessLevel: Auth0.EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel? = nil
         ) {
             self.organization = organization
             self.connection = connection

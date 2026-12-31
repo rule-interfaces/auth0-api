@@ -1,74 +1,52 @@
 public import Auth0_Types_1
 public import Auth0_Types_2
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateRateLimitPolicyResponseContent: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let resource: Auth0.CreateRateLimitPolicyResponseContent.Resource
-        public let consumer: Auth0.CreateRateLimitPolicyResponseContent.Consumer
-        public var consumerSelector: String
-        public var configuration: Auth0.RateLimitPolicyConfiguration
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct CreateRoleResponseContent: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var name: String?
+        public var description: String?
+        public var type: Auth0.CreateRoleResponseContent.TypeValue?
+        public var ownerId: Auth0.RoleOwnerId?
 
-        public init(
-            id: String,
-            consumerSelector: String,
-            configuration: Auth0.RateLimitPolicyConfiguration,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-        ) {
+        public init(id: String? = nil, name: String? = nil, description: String? = nil, type: Auth0.CreateRoleResponseContent.TypeValue? = nil, ownerId: Auth0.RoleOwnerId? = nil) {
             self.id = id
-            self.consumerSelector = consumerSelector
-            self.configuration = configuration
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.resource = .oauthAuthenticationApi
-            self.consumer = .client
-        }
-
-        private init(
-            id: String,
-            resource: Auth0.CreateRateLimitPolicyResponseContent.Resource,
-            consumer: Auth0.CreateRateLimitPolicyResponseContent.Consumer,
-            consumerSelector: String,
-            configuration: Auth0.RateLimitPolicyConfiguration,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        ) {
-            self.id = id
-            self.resource = resource
-            self.consumer = consumer
-            self.consumerSelector = consumerSelector
-            self.configuration = configuration
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
+            self.name = name
+            self.description = description
+            self.type = type
+            self.ownerId = ownerId
         }
     }
 }
 
-extension Auth0.CreateRateLimitPolicyResponseContent.Resource {
-    public var description: String { rawValue }
-}
+extension Auth0.CreateRoleResponseContent.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "tenant": .tenant
+            case "organization": .organization
+            default: .other(rawValue)
+            }
+    }
 
-extension Auth0.CreateRateLimitPolicyResponseContent.Consumer {
-    public var description: String { rawValue }
-}
+    public var rawValue: String { description }
 
-extension Auth0.CreateRateLimitPolicyResponseContent {
-    public enum Resource: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case oauthAuthenticationApi = "oauth_authentication_api"
+    public var description: String {
+        switch self {
+        case .tenant: "tenant"
+        case .organization: "organization"
+        case .other(let value): value
+        }
     }
 }
 
-extension Auth0.CreateRateLimitPolicyResponseContent {
-    public enum Consumer: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case client
+extension Auth0.CreateRoleResponseContent {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case tenant
+        case organization
+        case other(String)
     }
 }

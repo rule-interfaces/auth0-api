@@ -46,7 +46,7 @@ extension Auth0Contracts2.Guardian.Enrollments.Ticket {
 }
 
 extension Auth0Contracts2.Guardian.Enrollments.Ticket.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var auth0CustomDomain: String?
 
         public init(auth0CustomDomain: String? = nil) {

@@ -4,21 +4,13 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GetRuleResponseContent: Hashable, Sendable, JSON.Coded {
-        public var name: String?
-        public var id: String?
-        public var enabled: Bool?
-        public var script: String?
-        public var order: Double?
-        public var stage: String?
+    public struct PermissionRequestPayload: Hashable, Sendable, JSON.Coded {
+        public var resourceServerIdentifier: String
+        public var permissionName: String
 
-        public init(name: String? = nil, id: String? = nil, enabled: Bool? = nil, script: String? = nil, order: Double? = nil, stage: String? = nil) {
-            self.name = name
-            self.id = id
-            self.enabled = enabled
-            self.script = script
-            self.order = order
-            self.stage = stage
+        public init(resourceServerIdentifier: String, permissionName: String) {
+            self.resourceServerIdentifier = resourceServerIdentifier
+            self.permissionName = permissionName
         }
     }
 }

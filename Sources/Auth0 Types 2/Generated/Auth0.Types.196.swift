@@ -4,23 +4,24 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TenantSettingsCountryCodesResponse: Hashable, Sendable, JSON.Coded {
-        public var list: [String]?
-        public var mode: Auth0.TenantSettingsCountryCodesResponse.Mode?
+    public struct SessionCookieMetadata: Hashable, Sendable, JSON.Coded {
+        public var mode: Auth0.SessionCookieMetadata.Mode?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(list: [String]? = nil, mode: Auth0.TenantSettingsCountryCodesResponse.Mode? = nil) {
-            self.list = list
+        public init(mode: Auth0.SessionCookieMetadata.Mode? = nil, additional: [String: JSON] = [:]) {
             self.mode = mode
+            self.additional = additional
         }
     }
 }
 
-extension Auth0.TenantSettingsCountryCodesResponse.Mode {
+extension Auth0.SessionCookieMetadata.Mode {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "allow": .allow
-            case "deny": .deny
+            case "non-persistent": .nonPersistent
+            case "persistent": .persistent
             default: .other(rawValue)
             }
     }
@@ -29,17 +30,17 @@ extension Auth0.TenantSettingsCountryCodesResponse.Mode {
 
     public var description: String {
         switch self {
-        case .allow: "allow"
-        case .deny: "deny"
+        case .nonPersistent: "non-persistent"
+        case .persistent: "persistent"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.TenantSettingsCountryCodesResponse {
+extension Auth0.SessionCookieMetadata {
     public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case allow
-        case deny
+        case nonPersistent
+        case persistent
         case other(String)
     }
 }

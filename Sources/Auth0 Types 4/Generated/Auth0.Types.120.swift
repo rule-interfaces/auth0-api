@@ -6,28 +6,28 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogStreamSumoResponseSchema: Hashable, Sendable, JSON.Coded {
+    public struct LogStreamSplunkResponseSchema: Hashable, Sendable, JSON.Coded {
         public var id: String?
         public var name: String?
-        public var status: Auth0.LogStreamSumoResponseSchema.Status?
+        public var status: Auth0.LogStreamSplunkResponseSchema.Status?
         public var type: String?
         @Named("isPriority")
         public var isPriority: Bool?
         public var filters: [Auth0.LogStreamFilter]?
         public var piiConfig: Auth0.LogStreamPiiConfig?
-        public var sink: Auth0.LogStreamSumoSink?
+        public var sink: Auth0.LogStreamSplunkSink?
         @Rest
         public var additional: [String: JSON]
 
         public init(
             id: String? = nil,
             name: String? = nil,
-            status: Auth0.LogStreamSumoResponseSchema.Status? = nil,
+            status: Auth0.LogStreamSplunkResponseSchema.Status? = nil,
             type: String? = nil,
             isPriority: Bool? = nil,
             filters: [Auth0.LogStreamFilter]? = nil,
             piiConfig: Auth0.LogStreamPiiConfig? = nil,
-            sink: Auth0.LogStreamSumoSink? = nil,
+            sink: Auth0.LogStreamSplunkSink? = nil,
             additional: [String: JSON] = [:]
         ) {
             self.id = id
@@ -43,7 +43,7 @@ extension Auth0 {
     }
 }
 
-extension Auth0.LogStreamSumoResponseSchema.Status {
+extension Auth0.LogStreamSplunkResponseSchema.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -66,7 +66,7 @@ extension Auth0.LogStreamSumoResponseSchema.Status {
     }
 }
 
-extension Auth0.LogStreamSumoResponseSchema {
+extension Auth0.LogStreamSplunkResponseSchema {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case paused

@@ -5,18 +5,18 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateFlowsVaultConnectionHubspotOauthCode: Hashable, Sendable, JSON.Coded {
+    public struct CreateFlowsVaultConnectionJwtJwt: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public let appId: Auth0.CreateFlowsVaultConnectionHubspotOauthCode.AppId
-        public var setup: Auth0.FlowsVaultConnectioSetupOauthCode
+        public let appId: Auth0.CreateFlowsVaultConnectionJwtJwt.AppId
+        public var setup: Auth0.FlowsVaultConnectioSetupJwt
 
-        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupOauthCode) {
+        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupJwt) {
             self.name = name
             self.setup = setup
-            self.appId = .hubspot
+            self.appId = .jwt
         }
 
-        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionHubspotOauthCode.AppId, setup: Auth0.FlowsVaultConnectioSetupOauthCode) {
+        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionJwtJwt.AppId, setup: Auth0.FlowsVaultConnectioSetupJwt) {
             self.name = name
             self.appId = appId
             self.setup = setup
@@ -24,12 +24,12 @@ extension Auth0 {
     }
 }
 
-extension Auth0.CreateFlowsVaultConnectionHubspotOauthCode.AppId {
+extension Auth0.CreateFlowsVaultConnectionJwtJwt.AppId {
     public var description: String { rawValue }
 }
 
-extension Auth0.CreateFlowsVaultConnectionHubspotOauthCode {
+extension Auth0.CreateFlowsVaultConnectionJwtJwt {
     public enum AppId: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case hubspot = "HUBSPOT"
+        case jwt = "JWT"
     }
 }

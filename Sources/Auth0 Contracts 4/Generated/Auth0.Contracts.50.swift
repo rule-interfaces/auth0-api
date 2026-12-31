@@ -1,7 +1,6 @@
 public import Auth0_Types
 public import Auth0_Types_2
 public import Auth0_Types_5
-public import Auth0_Types_6
 public import Coder
 import Coder_Macros
 public import Email
@@ -171,7 +170,7 @@ extension Auth0Contracts4.Users.Request {
 }
 
 extension Auth0Contracts4.Users.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var auth0CustomDomain: String?
 
         public init(auth0CustomDomain: String? = nil) {
@@ -255,7 +254,7 @@ extension Auth0Contracts4.Users.Request {
 }
 
 extension Auth0Contracts4.Users.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var auth0CustomDomain: String?
 
         public init(auth0CustomDomain: String? = nil) {

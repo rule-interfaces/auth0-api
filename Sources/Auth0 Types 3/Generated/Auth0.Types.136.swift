@@ -1,114 +1,156 @@
 public import Auth0_Types_1
 public import Coder
 import Coder_Macros
+import Form_IETF_RFC_3339
+import Form_IETF_RFC_3986
+public import IETF_RFC_3339
 public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3339
 import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventConnectionUpdatedPreviousObject1Options: Hashable, Sendable, JSON.Coded {
-        public var clientId: String
-        public var authorizationEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var connectionSettings: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsConnectionSettings?
+    public struct EventStreamCloudEventConnectionUpdatedPreviousObject2Options: Hashable, Sendable, JSON.Coded {
+        public var assertionDecryptionSettings: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsAssertionDecryptionSettings?
+        public var cert: String?
+        public var certRolloverNotification: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("digestAlgorithm")
+        public var digestAlgorithm: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2Options.DigestAlgorithm?
         public var domainAliases: [String]?
-        public var dpopSigningAlg: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.DpopSigningAlg?
-        public var federatedConnectionsAccessTokens: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsFederatedConnectionsAccessTokens?
+        @Named("entityId")
+        public var entityId: String?
+        public var expires: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var iconUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var idTokenSessionExpirySupported: Bool?
-        public var idTokenSignedResponseAlgs: [Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.IdTokenSignedResponseAlgs]?
-        public var issuer: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var jwksUri: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var idpinitiated: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsIdpinitiated?
         public var nonPersistentAttrs: [String]?
-        public var oidcMetadata: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsOidcMetadata?
-        public var schemaVersion: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.SchemaVersion?
-        public var scope: String?
-        public var sendBackChannelNonce: Bool?
-        public var setUserRootAttributes: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.SetUserRootAttributes?
+        @Named("protocolBinding")
+        public var protocolBinding: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2Options.ProtocolBinding?
+        public var setUserRootAttributes: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2Options.SetUserRootAttributes?
+        @Named("signatureAlgorithm")
+        public var signatureAlgorithm: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2Options.SignatureAlgorithm?
+        @Named("signInEndpoint")
+        public var signInEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        @Named("signingCert")
+        public var signingCert: String?
+        @Named("signSAMLRequest")
+        public var signSamlRequest: Bool?
+        public var subject: JSON?
         public var tenantDomain: String?
-        public var tokenEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var tokenEndpointAuthMethod: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.TokenEndpointAuthMethod?
-        public var tokenEndpointAuthSigningAlg: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.TokenEndpointAuthSigningAlg?
-        public var tokenEndpointJwtcaAudFormat: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.TokenEndpointJwtcaAudFormat?
+        public var thumbprints: [String]?
         public var upstreamParams: JSON?
-        @Named("useOauthSpecScope")
-        public var useOauthSpecScope: Bool?
-        public var userinfoEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var attributeMap: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsAttributeMap?
-        public var domain: String?
-        public var type: String?
+        public var debug: Bool?
+        public var deflate: Bool?
+        @Named("destinationUrl")
+        public var destinationUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        @Named("disableFieldsMapFix")
+        public var disableFieldsMapFix: Bool?
+        @Named("disableSignout")
+        public var disableSignout: Bool?
+        public var discoveryUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        @Named("fieldsMap")
+        public var fieldsMap: JSON?
+        @Named("fieldsMapJsonRaw")
+        public var fieldsMapJsonRaw: String?
+        public var globalTokenRevocationJwtIss: String?
+        public var globalTokenRevocationJwtSub: String?
+        @Named("metadataUrl")
+        public var metadataUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var oidcMetadata: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsOidcMetadata?
+        @Named("recipientUrl")
+        public var recipientUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        @Named("requestTemplate")
+        public var requestTemplate: String?
+        @Named("signOutEndpoint")
+        public var signOutEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var userIdAttribute: String?
 
+        @inline(never)
         public init(
-            clientId: String,
-            authorizationEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            connectionSettings: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsConnectionSettings? = nil,
+            assertionDecryptionSettings: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsAssertionDecryptionSettings? = nil,
+            cert: String? = nil,
+            certRolloverNotification: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            digestAlgorithm: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2Options.DigestAlgorithm? = nil,
             domainAliases: [String]? = nil,
-            dpopSigningAlg: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.DpopSigningAlg? = nil,
-            federatedConnectionsAccessTokens: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsFederatedConnectionsAccessTokens? = nil,
+            entityId: String? = nil,
+            expires: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             iconUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            idTokenSessionExpirySupported: Bool? = nil,
-            idTokenSignedResponseAlgs: [Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.IdTokenSignedResponseAlgs]? = nil,
-            issuer: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            jwksUri: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            idpinitiated: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsIdpinitiated? = nil,
             nonPersistentAttrs: [String]? = nil,
-            oidcMetadata: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsOidcMetadata? = nil,
-            schemaVersion: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.SchemaVersion? = nil,
-            scope: String? = nil,
-            sendBackChannelNonce: Bool? = nil,
-            setUserRootAttributes: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.SetUserRootAttributes? = nil,
+            protocolBinding: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2Options.ProtocolBinding? = nil,
+            setUserRootAttributes: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2Options.SetUserRootAttributes? = nil,
+            signatureAlgorithm: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2Options.SignatureAlgorithm? = nil,
+            signInEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            signingCert: String? = nil,
+            signSamlRequest: Bool? = nil,
+            subject: JSON? = nil,
             tenantDomain: String? = nil,
-            tokenEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            tokenEndpointAuthMethod: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.TokenEndpointAuthMethod? = nil,
-            tokenEndpointAuthSigningAlg: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.TokenEndpointAuthSigningAlg? = nil,
-            tokenEndpointJwtcaAudFormat: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.TokenEndpointJwtcaAudFormat? = nil,
+            thumbprints: [String]? = nil,
             upstreamParams: JSON? = nil,
-            useOauthSpecScope: Bool? = nil,
-            userinfoEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            attributeMap: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsAttributeMap? = nil,
-            domain: String? = nil,
-            type: String? = nil
+            debug: Bool? = nil,
+            deflate: Bool? = nil,
+            destinationUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            disableFieldsMapFix: Bool? = nil,
+            disableSignout: Bool? = nil,
+            discoveryUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            fieldsMap: JSON? = nil,
+            fieldsMapJsonRaw: String? = nil,
+            globalTokenRevocationJwtIss: String? = nil,
+            globalTokenRevocationJwtSub: String? = nil,
+            metadataUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            oidcMetadata: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsOidcMetadata? = nil,
+            recipientUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            requestTemplate: String? = nil,
+            signOutEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            userIdAttribute: String? = nil
         ) {
-            self.clientId = clientId
-            self.authorizationEndpoint = authorizationEndpoint
-            self.connectionSettings = connectionSettings
+            self.assertionDecryptionSettings = assertionDecryptionSettings
+            self.cert = cert
+            self.certRolloverNotification = certRolloverNotification
+            self.digestAlgorithm = digestAlgorithm
             self.domainAliases = domainAliases
-            self.dpopSigningAlg = dpopSigningAlg
-            self.federatedConnectionsAccessTokens = federatedConnectionsAccessTokens
+            self.entityId = entityId
+            self.expires = expires
             self.iconUrl = iconUrl
-            self.idTokenSessionExpirySupported = idTokenSessionExpirySupported
-            self.idTokenSignedResponseAlgs = idTokenSignedResponseAlgs
-            self.issuer = issuer
-            self.jwksUri = jwksUri
+            self.idpinitiated = idpinitiated
             self.nonPersistentAttrs = nonPersistentAttrs
-            self.oidcMetadata = oidcMetadata
-            self.schemaVersion = schemaVersion
-            self.scope = scope
-            self.sendBackChannelNonce = sendBackChannelNonce
+            self.protocolBinding = protocolBinding
             self.setUserRootAttributes = setUserRootAttributes
+            self.signatureAlgorithm = signatureAlgorithm
+            self.signInEndpoint = signInEndpoint
+            self.signingCert = signingCert
+            self.signSamlRequest = signSamlRequest
+            self.subject = subject
             self.tenantDomain = tenantDomain
-            self.tokenEndpoint = tokenEndpoint
-            self.tokenEndpointAuthMethod = tokenEndpointAuthMethod
-            self.tokenEndpointAuthSigningAlg = tokenEndpointAuthSigningAlg
-            self.tokenEndpointJwtcaAudFormat = tokenEndpointJwtcaAudFormat
+            self.thumbprints = thumbprints
             self.upstreamParams = upstreamParams
-            self.useOauthSpecScope = useOauthSpecScope
-            self.userinfoEndpoint = userinfoEndpoint
-            self.attributeMap = attributeMap
-            self.domain = domain
-            self.type = type
+            self.debug = debug
+            self.deflate = deflate
+            self.destinationUrl = destinationUrl
+            self.disableFieldsMapFix = disableFieldsMapFix
+            self.disableSignout = disableSignout
+            self.discoveryUrl = discoveryUrl
+            self.fieldsMap = fieldsMap
+            self.fieldsMapJsonRaw = fieldsMapJsonRaw
+            self.globalTokenRevocationJwtIss = globalTokenRevocationJwtIss
+            self.globalTokenRevocationJwtSub = globalTokenRevocationJwtSub
+            self.metadataUrl = metadataUrl
+            self.oidcMetadata = oidcMetadata
+            self.recipientUrl = recipientUrl
+            self.requestTemplate = requestTemplate
+            self.signOutEndpoint = signOutEndpoint
+            self.userIdAttribute = userIdAttribute
         }
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.DpopSigningAlg {
+extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2Options.DigestAlgorithm {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ES256": .es256
-            case "ES384": .es384
-            case "ES512": .es512
-            case "Ed25519": .ed25519
+            case "sha1": .sha1
+            case "sha256": .sha256
             default: .other(rawValue)
             }
     }
@@ -117,26 +159,19 @@ extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.Dpo
 
     public var description: String {
         switch self {
-        case .es256: "ES256"
-        case .es384: "ES384"
-        case .es512: "ES512"
-        case .ed25519: "Ed25519"
+        case .sha1: "sha1"
+        case .sha256: "sha256"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.IdTokenSignedResponseAlgs {
+extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2Options.ProtocolBinding {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ES256": .es256
-            case "ES384": .es384
-            case "PS256": .ps256
-            case "PS384": .ps384
-            case "RS256": .rs256
-            case "RS384": .rs384
-            case "RS512": .rs512
+            case "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST": .urnOasisNamesTcSaml20BindingsHttpPost
+            case "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect": .urnOasisNamesTcSaml20BindingsHttpRedirect
             default: .other(rawValue)
             }
     }
@@ -145,40 +180,14 @@ extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.IdT
 
     public var description: String {
         switch self {
-        case .es256: "ES256"
-        case .es384: "ES384"
-        case .ps256: "PS256"
-        case .ps384: "PS384"
-        case .rs256: "RS256"
-        case .rs384: "RS384"
-        case .rs512: "RS512"
+        case .urnOasisNamesTcSaml20BindingsHttpPost: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+        case .urnOasisNamesTcSaml20BindingsHttpRedirect: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.SchemaVersion {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "openid-1.0.0": .openidminusOne00
-            case "oidc-v4": .oidcV4
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .openidminusOne00: "openid-1.0.0"
-        case .oidcV4: "oidc-v4"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.SetUserRootAttributes {
+extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2Options.SetUserRootAttributes {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -201,12 +210,12 @@ extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.Set
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.TokenEndpointAuthMethod {
+extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2Options.SignatureAlgorithm {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "client_secret_post": .clientSecretPost
-            case "private_key_jwt": .privateKeyJwt
+            case "rsa-sha1": .rsaSha1
+            case "rsa-sha256": .rsaSha256
             default: .other(rawValue)
             }
     }
@@ -215,97 +224,30 @@ extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.Tok
 
     public var description: String {
         switch self {
-        case .clientSecretPost: "client_secret_post"
-        case .privateKeyJwt: "private_key_jwt"
+        case .rsaSha1: "rsa-sha1"
+        case .rsaSha256: "rsa-sha256"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.TokenEndpointAuthSigningAlg {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "ES256": .es256
-            case "ES384": .es384
-            case "PS256": .ps256
-            case "PS384": .ps384
-            case "RS256": .rs256
-            case "RS384": .rs384
-            case "RS512": .rs512
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .es256: "ES256"
-        case .es384: "ES384"
-        case .ps256: "PS256"
-        case .ps384: "PS384"
-        case .rs256: "RS256"
-        case .rs384: "RS384"
-        case .rs512: "RS512"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options.TokenEndpointJwtcaAudFormat {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "issuer": .issuer
-            case "token_endpoint": .tokenEndpoint
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .issuer: "issuer"
-        case .tokenEndpoint: "token_endpoint"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options {
-    public enum DpopSigningAlg: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case es256
-        case es384
-        case es512
-        case ed25519
+extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2Options {
+    public enum DigestAlgorithm: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case sha1
+        case sha256
         case other(String)
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options {
-    public enum IdTokenSignedResponseAlgs: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case es256
-        case es384
-        case ps256
-        case ps384
-        case rs256
-        case rs384
-        case rs512
+extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2Options {
+    public enum ProtocolBinding: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case urnOasisNamesTcSaml20BindingsHttpPost
+        case urnOasisNamesTcSaml20BindingsHttpRedirect
         case other(String)
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options {
-    public enum SchemaVersion: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case openidminusOne00
-        case oidcV4
-        case other(String)
-    }
-}
-
-extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options {
+extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2Options {
     public enum SetUserRootAttributes: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case onEachLogin
         case onFirstLogin
@@ -314,31 +256,10 @@ extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options {
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options {
-    public enum TokenEndpointAuthMethod: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case clientSecretPost
-        case privateKeyJwt
-        case other(String)
-    }
-}
-
-extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options {
-    public enum TokenEndpointAuthSigningAlg: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case es256
-        case es384
-        case ps256
-        case ps384
-        case rs256
-        case rs384
-        case rs512
-        case other(String)
-    }
-}
-
-extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options {
-    public enum TokenEndpointJwtcaAudFormat: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case issuer
-        case tokenEndpoint
+extension Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject2Options {
+    public enum SignatureAlgorithm: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case rsaSha1
+        case rsaSha256
         case other(String)
     }
 }

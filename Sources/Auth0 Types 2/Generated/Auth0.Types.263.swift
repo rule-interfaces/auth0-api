@@ -4,17 +4,26 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionTwilioMakeCallParams: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionStripeFindCustomersParams: Hashable, Sendable, JSON.Coded {
         public var connectionId: String
-        public var from: String
-        public var to: String
-        public var payload: String
+        public var email: String
 
-        public init(connectionId: String, from: String, to: String, payload: String) {
+        public init(connectionId: String, email: String) {
             self.connectionId = connectionId
-            self.from = from
-            self.to = to
-            self.payload = payload
+            self.email = email
+        }
+    }
+}
+
+extension Auth0 {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct FlowActionStripeGetCustomerParams: Hashable, Sendable, JSON.Coded {
+        public var connectionId: String
+        public var id: String
+
+        public init(connectionId: String, id: String) {
+            self.connectionId = connectionId
+            self.id = id
         }
     }
 }

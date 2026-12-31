@@ -5,65 +5,44 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormWidgetAuth0VerifiableCredentials: Hashable, Sendable, JSON.Coded {
+    public struct FormBlockRichText: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let category: Auth0.FormWidgetAuth0VerifiableCredentials.Category
-        public let type: Auth0.FormWidgetAuth0VerifiableCredentials.TypeValue
-        public var config: Auth0.FormWidgetAuth0VerifiableCredentialsConfig
-        public var label: String?
-        public var hint: String?
-        public var required: Bool?
-        public var sensitive: Bool?
+        public let category: Auth0.FormBlockRichText.Category
+        public let type: Auth0.FormBlockRichText.TypeValue
+        public var config: Auth0.FormBlockRichTextConfig?
 
-        public init(id: String, config: Auth0.FormWidgetAuth0VerifiableCredentialsConfig, label: String? = nil, hint: String? = nil, required: Bool? = nil, sensitive: Bool? = nil) {
+        public init(id: String, config: Auth0.FormBlockRichTextConfig? = nil) {
             self.id = id
             self.config = config
-            self.label = label
-            self.hint = hint
-            self.required = required
-            self.sensitive = sensitive
-            self.category = .widget
-            self.type = .auth0VerifiableCredentials
+            self.category = .block
+            self.type = .richText
         }
 
-        private init(
-            id: String,
-            category: Auth0.FormWidgetAuth0VerifiableCredentials.Category,
-            type: Auth0.FormWidgetAuth0VerifiableCredentials.TypeValue,
-            config: Auth0.FormWidgetAuth0VerifiableCredentialsConfig,
-            label: String?,
-            hint: String?,
-            required: Bool?,
-            sensitive: Bool?
-        ) {
+        private init(id: String, category: Auth0.FormBlockRichText.Category, type: Auth0.FormBlockRichText.TypeValue, config: Auth0.FormBlockRichTextConfig?) {
             self.id = id
             self.category = category
             self.type = type
             self.config = config
-            self.label = label
-            self.hint = hint
-            self.required = required
-            self.sensitive = sensitive
         }
     }
 }
 
-extension Auth0.FormWidgetAuth0VerifiableCredentials.Category {
+extension Auth0.FormBlockRichText.Category {
     public var description: String { rawValue }
 }
 
-extension Auth0.FormWidgetAuth0VerifiableCredentials.TypeValue {
+extension Auth0.FormBlockRichText.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FormWidgetAuth0VerifiableCredentials {
+extension Auth0.FormBlockRichText {
     public enum Category: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case widget = "WIDGET"
+        case block = "BLOCK"
     }
 }
 
-extension Auth0.FormWidgetAuth0VerifiableCredentials {
+extension Auth0.FormBlockRichText {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case auth0VerifiableCredentials = "AUTH0_VERIFIABLE_CREDENTIALS"
+        case richText = "RICH_TEXT"
     }
 }

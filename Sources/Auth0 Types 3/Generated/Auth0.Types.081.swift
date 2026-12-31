@@ -1,38 +1,86 @@
 public import Auth0_Types_1
 public import JSON
+public import JSON_Macros
 
 extension Auth0 {
-    public enum EventStreamCloudEventGroupDeletedPreviousObject: Hashable, Sendable, JSON.Coded {
-        indirect case eventStreamCloudEventGroupDeletedPreviousObject0(Auth0.EventStreamCloudEventGroupDeletedPreviousObject0)
-        indirect case eventStreamCloudEventGroupDeletedPreviousObject1(Auth0.EventStreamCloudEventGroupDeletedPreviousObject1)
-        indirect case eventStreamCloudEventGroupDeletedPreviousObject2(Auth0.EventStreamCloudEventGroupDeletedPreviousObject2)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct EventStreamCloudEventConnectionCreatedObject4: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var name: String
+        public let strategy: Auth0.EventStreamCloudEventConnectionCreatedObject4.Strategy
+        public var authentication: Auth0.EventStreamCloudEventConnectionCreatedObject4Authentication?
+        public var connectedAccounts: Auth0.EventStreamCloudEventConnectionCreatedObject4ConnectedAccounts?
+        public var displayName: String?
+        public var enabledClients: [String]?
+        public var isDomainConnection: Bool?
+        public var metadata: JSON?
+        public var realms: [String]?
+        public var options: Auth0.EventStreamCloudEventConnectionCreatedObject4Options?
+        public var showAsButton: Bool?
+
+        public init(
+            id: String,
+            name: String,
+            authentication: Auth0.EventStreamCloudEventConnectionCreatedObject4Authentication? = nil,
+            connectedAccounts: Auth0.EventStreamCloudEventConnectionCreatedObject4ConnectedAccounts? = nil,
+            displayName: String? = nil,
+            enabledClients: [String]? = nil,
+            isDomainConnection: Bool? = nil,
+            metadata: JSON? = nil,
+            realms: [String]? = nil,
+            options: Auth0.EventStreamCloudEventConnectionCreatedObject4Options? = nil,
+            showAsButton: Bool? = nil
+        ) {
+            self.id = id
+            self.name = name
+            self.authentication = authentication
+            self.connectedAccounts = connectedAccounts
+            self.displayName = displayName
+            self.enabledClients = enabledClients
+            self.isDomainConnection = isDomainConnection
+            self.metadata = metadata
+            self.realms = realms
+            self.options = options
+            self.showAsButton = showAsButton
+            self.strategy = .adfs
+        }
+
+        private init(
+            id: String,
+            name: String,
+            strategy: Auth0.EventStreamCloudEventConnectionCreatedObject4.Strategy,
+            authentication: Auth0.EventStreamCloudEventConnectionCreatedObject4Authentication?,
+            connectedAccounts: Auth0.EventStreamCloudEventConnectionCreatedObject4ConnectedAccounts?,
+            displayName: String?,
+            enabledClients: [String]?,
+            isDomainConnection: Bool?,
+            metadata: JSON?,
+            realms: [String]?,
+            options: Auth0.EventStreamCloudEventConnectionCreatedObject4Options?,
+            showAsButton: Bool?
+        ) {
+            self.id = id
+            self.name = name
+            self.strategy = strategy
+            self.authentication = authentication
+            self.connectedAccounts = connectedAccounts
+            self.displayName = displayName
+            self.enabledClients = enabledClients
+            self.isDomainConnection = isDomainConnection
+            self.metadata = metadata
+            self.realms = realms
+            self.options = options
+            self.showAsButton = showAsButton
+        }
     }
 }
 
-extension Auth0.EventStreamCloudEventGroupDeletedPreviousObject {
-    public static var coder: Auth0.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("connection") {
-                    return .eventStreamCloudEventGroupDeletedPreviousObject0(try Auth0.EventStreamCloudEventGroupDeletedPreviousObject0.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("organization") {
-                    return .eventStreamCloudEventGroupDeletedPreviousObject1(try Auth0.EventStreamCloudEventGroupDeletedPreviousObject1.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("tenant") {
-                    return .eventStreamCloudEventGroupDeletedPreviousObject2(try Auth0.EventStreamCloudEventGroupDeletedPreviousObject2.coder.parse(json: json))
-                }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .eventStreamCloudEventGroupDeletedPreviousObject0(let value): try Auth0.EventStreamCloudEventGroupDeletedPreviousObject0.coder.json(value)
-                case .eventStreamCloudEventGroupDeletedPreviousObject1(let value): try Auth0.EventStreamCloudEventGroupDeletedPreviousObject1.coder.json(value)
-                case .eventStreamCloudEventGroupDeletedPreviousObject2(let value): try Auth0.EventStreamCloudEventGroupDeletedPreviousObject2.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension Auth0.EventStreamCloudEventConnectionCreatedObject4.Strategy {
+    public var description: String { rawValue }
+}
+
+extension Auth0.EventStreamCloudEventConnectionCreatedObject4 {
+    public enum Strategy: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case adfs
     }
 }

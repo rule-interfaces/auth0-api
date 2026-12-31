@@ -6,78 +6,62 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Log: Hashable, Sendable, JSON.Coded {
-        public var date: Auth0.LogDate?
-        public var type: String?
-        public var description: String?
-        public var connection: String?
-        public var connectionId: String?
-        public var clientId: String?
-        public var clientName: String?
-        public var ip: String?
-        public var hostname: String?
-        public var userId: String?
-        public var userName: String?
-        public var audience: String?
-        public var scope: String?
-        public var strategy: String?
-        public var strategyType: String?
-        public var logId: String?
-        @Named("isMobile")
-        public var isMobile: Bool?
-        public var details: JSON?
-        public var userAgent: String?
-        public var securityContext: Auth0.LogSecurityContext?
-        public var locationInfo: Auth0.LogLocationInfo?
-        @Rest
-        public var additional: [String: JSON]
+    public struct LogStreamHttpSink: Hashable, Sendable, JSON.Coded {
+        @Named("httpEndpoint")
+        public var httpEndpoint: String
+        @Named("httpAuthorization")
+        public var httpAuthorization: String?
+        @Named("httpContentFormat")
+        public var httpContentFormat: Auth0.LogStreamHttpSink.HttpContentFormat?
+        @Named("httpContentType")
+        public var httpContentType: String?
+        @Named("httpCustomHeaders")
+        public var httpCustomHeaders: [Auth0.HttpCustomHeader]?
 
         public init(
-            date: Auth0.LogDate? = nil,
-            type: String? = nil,
-            description: String? = nil,
-            connection: String? = nil,
-            connectionId: String? = nil,
-            clientId: String? = nil,
-            clientName: String? = nil,
-            ip: String? = nil,
-            hostname: String? = nil,
-            userId: String? = nil,
-            userName: String? = nil,
-            audience: String? = nil,
-            scope: String? = nil,
-            strategy: String? = nil,
-            strategyType: String? = nil,
-            logId: String? = nil,
-            isMobile: Bool? = nil,
-            details: JSON? = nil,
-            userAgent: String? = nil,
-            securityContext: Auth0.LogSecurityContext? = nil,
-            locationInfo: Auth0.LogLocationInfo? = nil,
-            additional: [String: JSON] = [:]
+            httpEndpoint: String,
+            httpAuthorization: String? = nil,
+            httpContentFormat: Auth0.LogStreamHttpSink.HttpContentFormat? = nil,
+            httpContentType: String? = nil,
+            httpCustomHeaders: [Auth0.HttpCustomHeader]? = nil
         ) {
-            self.date = date
-            self.type = type
-            self.description = description
-            self.connection = connection
-            self.connectionId = connectionId
-            self.clientId = clientId
-            self.clientName = clientName
-            self.ip = ip
-            self.hostname = hostname
-            self.userId = userId
-            self.userName = userName
-            self.audience = audience
-            self.scope = scope
-            self.strategy = strategy
-            self.strategyType = strategyType
-            self.logId = logId
-            self.isMobile = isMobile
-            self.details = details
-            self.userAgent = userAgent
-            self.securityContext = securityContext
-            self.locationInfo = locationInfo
-            self.additional = additional
+            self.httpEndpoint = httpEndpoint
+            self.httpAuthorization = httpAuthorization
+            self.httpContentFormat = httpContentFormat
+            self.httpContentType = httpContentType
+            self.httpCustomHeaders = httpCustomHeaders
         }
+    }
+}
+
+extension Auth0.LogStreamHttpSink.HttpContentFormat {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "JSONARRAY": .jsonarray
+            case "JSONLINES": .jsonlines
+            case "JSONOBJECT": .jsonobject
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .jsonarray: "JSONARRAY"
+        case .jsonlines: "JSONLINES"
+        case .jsonobject: "JSONOBJECT"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Auth0.LogStreamHttpSink {
+    public enum HttpContentFormat: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case jsonarray
+        case jsonlines
+        case jsonobject
+        case other(String)
     }
 }

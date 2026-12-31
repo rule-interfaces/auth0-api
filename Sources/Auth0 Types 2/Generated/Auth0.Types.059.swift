@@ -4,28 +4,26 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SetGuardianFactorResponseContent: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool
+    public struct GetGuardianFactorSmsTemplatesResponseContent: Hashable, Sendable, JSON.Coded {
+        public var enrollmentMessage: String
+        public var verificationMessage: String
 
-        public init(enabled: Bool) {
-            self.enabled = enabled
+        public init(enrollmentMessage: String, verificationMessage: String) {
+            self.enrollmentMessage = enrollmentMessage
+            self.verificationMessage = verificationMessage
         }
     }
 }
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GetGuardianSettingsResponseContent: Hashable, Sendable, JSON.Coded {
-        public var displayRememberMeCheckbox: Bool
-        public var rememberMeDefaultValue: Bool
-        public var mfaSessionInactivityTimeout: Int64
-        public var mfaSessionOverallTimeout: Int64
+    public struct SetGuardianFactorSmsTemplatesResponseContent: Hashable, Sendable, JSON.Coded {
+        public var enrollmentMessage: String
+        public var verificationMessage: String
 
-        public init(displayRememberMeCheckbox: Bool, rememberMeDefaultValue: Bool, mfaSessionInactivityTimeout: Int64, mfaSessionOverallTimeout: Int64) {
-            self.displayRememberMeCheckbox = displayRememberMeCheckbox
-            self.rememberMeDefaultValue = rememberMeDefaultValue
-            self.mfaSessionInactivityTimeout = mfaSessionInactivityTimeout
-            self.mfaSessionOverallTimeout = mfaSessionOverallTimeout
+        public init(enrollmentMessage: String, verificationMessage: String) {
+            self.enrollmentMessage = enrollmentMessage
+            self.verificationMessage = verificationMessage
         }
     }
 }

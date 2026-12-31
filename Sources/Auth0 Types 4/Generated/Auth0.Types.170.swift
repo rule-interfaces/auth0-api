@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionJwtDecodeJwt: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionJsonParseJson: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionJwtDecodeJwt.TypeValue
-        public let action: Auth0.FlowActionJwtDecodeJwt.Action
-        public var params: Auth0.FlowActionJwtDecodeJwtParams
+        public let type: Auth0.FlowActionJsonParseJson.TypeValue
+        public let action: Auth0.FlowActionJsonParseJson.Action
+        public var params: Auth0.FlowActionJsonParseJsonParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionJwtDecodeJwtParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionJsonParseJsonParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
-            self.type = .jwt
-            self.action = .decodeJwt
+            self.type = .json
+            self.action = .parseJson
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionJwtDecodeJwt.TypeValue,
-            action: Auth0.FlowActionJwtDecodeJwt.Action,
-            params: Auth0.FlowActionJwtDecodeJwtParams,
+            type: Auth0.FlowActionJsonParseJson.TypeValue,
+            action: Auth0.FlowActionJsonParseJson.Action,
+            params: Auth0.FlowActionJsonParseJsonParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionJwtDecodeJwt.TypeValue {
+extension Auth0.FlowActionJsonParseJson.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionJwtDecodeJwt.Action {
+extension Auth0.FlowActionJsonParseJson.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionJwtDecodeJwt {
+extension Auth0.FlowActionJsonParseJson {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case jwt = "JWT"
+        case json = "JSON"
     }
 }
 
-extension Auth0.FlowActionJwtDecodeJwt {
+extension Auth0.FlowActionJsonParseJson {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case decodeJwt = "DECODE_JWT"
+        case parseJson = "PARSE_JSON"
     }
 }

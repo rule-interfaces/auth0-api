@@ -4,33 +4,33 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrganizationClientMetadata: Hashable, Sendable, JSON.Coded {
-        public var name: String?
-        public var appType: String?
-        public var logoUri: String?
-        public var isFirstParty: Bool?
-        public var grantTypes: [String]?
-        public var organizationUsage: Auth0.OrganizationClientMetadata.OrganizationUsage?
+    public struct OrganizationClientGrant: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var clientId: String?
+        public var audience: String?
+        public var scope: [String]?
+        public var organizationUsage: Auth0.OrganizationClientGrant.OrganizationUsage?
+        public var allowAnyOrganization: Bool?
 
         public init(
-            name: String? = nil,
-            appType: String? = nil,
-            logoUri: String? = nil,
-            isFirstParty: Bool? = nil,
-            grantTypes: [String]? = nil,
-            organizationUsage: Auth0.OrganizationClientMetadata.OrganizationUsage? = nil
+            id: String? = nil,
+            clientId: String? = nil,
+            audience: String? = nil,
+            scope: [String]? = nil,
+            organizationUsage: Auth0.OrganizationClientGrant.OrganizationUsage? = nil,
+            allowAnyOrganization: Bool? = nil
         ) {
-            self.name = name
-            self.appType = appType
-            self.logoUri = logoUri
-            self.isFirstParty = isFirstParty
-            self.grantTypes = grantTypes
+            self.id = id
+            self.clientId = clientId
+            self.audience = audience
+            self.scope = scope
             self.organizationUsage = organizationUsage
+            self.allowAnyOrganization = allowAnyOrganization
         }
     }
 }
 
-extension Auth0.OrganizationClientMetadata.OrganizationUsage {
+extension Auth0.OrganizationClientGrant.OrganizationUsage {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -53,7 +53,7 @@ extension Auth0.OrganizationClientMetadata.OrganizationUsage {
     }
 }
 
-extension Auth0.OrganizationClientMetadata {
+extension Auth0.OrganizationClientGrant {
     public enum OrganizationUsage: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case deny
         case allow

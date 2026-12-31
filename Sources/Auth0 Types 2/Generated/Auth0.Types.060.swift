@@ -4,7 +4,18 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SetGuardianSettingsResponseContent: Hashable, Sendable, JSON.Coded {
+    public struct SetGuardianFactorResponseContent: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool
+
+        public init(enabled: Bool) {
+            self.enabled = enabled
+        }
+    }
+}
+
+extension Auth0 {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GetGuardianSettingsResponseContent: Hashable, Sendable, JSON.Coded {
         public var displayRememberMeCheckbox: Bool
         public var rememberMeDefaultValue: Bool
         public var mfaSessionInactivityTimeout: Int64

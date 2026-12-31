@@ -1,72 +1,69 @@
 public import Auth0_Types_1
 public import Auth0_Types_2
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventUserCreatedObjectIdentitiesItemCustom: Hashable, Sendable, JSON.Coded {
-        public var connection: String
-        public var userId: Auth0.EventStreamCloudEventUserCreatedObjectIdentitiesItemCustomUserId
-        public let provider: Auth0.EventStreamCloudEventUserCreatedObjectIdentitiesItemCustom.Provider
-        @Named("isSocial")
-        public let isSocial: Auth0.EventStreamCloudEventUserCreatedObjectIdentitiesItemCustom.IsSocial
-        @Named("profileData")
-        public var profileData: Auth0.EventStreamCloudEventUserCreatedObjectIdentitiesItemCustomProfileData?
+    public struct FormFieldUrl: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let category: Auth0.FormFieldUrl.Category
+        public let type: Auth0.FormFieldUrl.TypeValue
+        public var config: Auth0.FormFieldUrlConfig?
+        public var label: String?
+        public var hint: String?
+        public var required: Bool?
+        public var sensitive: Bool?
 
-        public init(
-            connection: String,
-            userId: Auth0.EventStreamCloudEventUserCreatedObjectIdentitiesItemCustomUserId,
-            profileData: Auth0.EventStreamCloudEventUserCreatedObjectIdentitiesItemCustomProfileData? = nil
-        ) {
-            self.connection = connection
-            self.userId = userId
-            self.profileData = profileData
-            self.provider = .custom
-            self.isSocial = .`false`
+        public init(id: String, config: Auth0.FormFieldUrlConfig? = nil, label: String? = nil, hint: String? = nil, required: Bool? = nil, sensitive: Bool? = nil) {
+            self.id = id
+            self.config = config
+            self.label = label
+            self.hint = hint
+            self.required = required
+            self.sensitive = sensitive
+            self.category = .field
+            self.type = .url
         }
 
         private init(
-            connection: String,
-            userId: Auth0.EventStreamCloudEventUserCreatedObjectIdentitiesItemCustomUserId,
-            provider: Auth0.EventStreamCloudEventUserCreatedObjectIdentitiesItemCustom.Provider,
-            isSocial: Auth0.EventStreamCloudEventUserCreatedObjectIdentitiesItemCustom.IsSocial,
-            profileData: Auth0.EventStreamCloudEventUserCreatedObjectIdentitiesItemCustomProfileData?
+            id: String,
+            category: Auth0.FormFieldUrl.Category,
+            type: Auth0.FormFieldUrl.TypeValue,
+            config: Auth0.FormFieldUrlConfig?,
+            label: String?,
+            hint: String?,
+            required: Bool?,
+            sensitive: Bool?
         ) {
-            self.connection = connection
-            self.userId = userId
-            self.provider = provider
-            self.isSocial = isSocial
-            self.profileData = profileData
+            self.id = id
+            self.category = category
+            self.type = type
+            self.config = config
+            self.label = label
+            self.hint = hint
+            self.required = required
+            self.sensitive = sensitive
         }
     }
 }
 
-extension Auth0.EventStreamCloudEventUserCreatedObjectIdentitiesItemCustom.Provider {
+extension Auth0.FormFieldUrl.Category {
     public var description: String { rawValue }
 }
 
-extension Auth0.EventStreamCloudEventUserCreatedObjectIdentitiesItemCustom.IsSocial {
-    public static var coder: Auth0.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                guard json == .bool(false) else { throw .typeMismatch(expected: "false", got: "another value") }
-                return .`false`
-            },
-            write: { (_: Self) throws(JSON.Error) in .bool(false) }
-        )
+extension Auth0.FormFieldUrl.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Auth0.FormFieldUrl {
+    public enum Category: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case field = "FIELD"
     }
 }
 
-extension Auth0.EventStreamCloudEventUserCreatedObjectIdentitiesItemCustom {
-    public enum Provider: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case custom
-    }
-}
-
-extension Auth0.EventStreamCloudEventUserCreatedObjectIdentitiesItemCustom {
-    public enum IsSocial: Hashable, Sendable, JSON.Coded {
-        case `false`
+extension Auth0.FormFieldUrl {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case url = "URL"
     }
 }

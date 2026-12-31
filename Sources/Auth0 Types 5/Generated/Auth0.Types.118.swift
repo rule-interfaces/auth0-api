@@ -1,44 +1,65 @@
 public import Auth0_Types_1
 public import Auth0_Types_4
 public import JSON
+public import JSON_Macros
 
 extension Auth0 {
-    public enum FlowActionSalesforce: Hashable, Sendable, JSON.Coded {
-        indirect case flowActionSalesforceCreateLead(Auth0.FlowActionSalesforceCreateLead)
-        indirect case flowActionSalesforceGetLead(Auth0.FlowActionSalesforceGetLead)
-        indirect case flowActionSalesforceSearchLeads(Auth0.FlowActionSalesforceSearchLeads)
-        indirect case flowActionSalesforceUpdateLead(Auth0.FlowActionSalesforceUpdateLead)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct FlowActionSendgridSendEmail: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Auth0.FlowActionSendgridSendEmail.TypeValue
+        public let action: Auth0.FlowActionSendgridSendEmail.Action
+        public var params: Auth0.FlowActionSendgridSendEmailParams
+        public var alias: String?
+        public var allowFailure: Bool?
+        public var maskOutput: Bool?
+
+        public init(id: String, params: Auth0.FlowActionSendgridSendEmailParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+            self.id = id
+            self.params = params
+            self.alias = alias
+            self.allowFailure = allowFailure
+            self.maskOutput = maskOutput
+            self.type = .sendgrid
+            self.action = .sendEmail
+        }
+
+        private init(
+            id: String,
+            type: Auth0.FlowActionSendgridSendEmail.TypeValue,
+            action: Auth0.FlowActionSendgridSendEmail.Action,
+            params: Auth0.FlowActionSendgridSendEmailParams,
+            alias: String?,
+            allowFailure: Bool?,
+            maskOutput: Bool?
+        ) {
+            self.id = id
+            self.type = type
+            self.action = action
+            self.params = params
+            self.alias = alias
+            self.allowFailure = allowFailure
+            self.maskOutput = maskOutput
+        }
     }
 }
 
-extension Auth0.FlowActionSalesforce {
-    public static var coder: Auth0.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("SALESFORCE") && json["action"] == .string("CREATE_LEAD") {
-                    return .flowActionSalesforceCreateLead(try Auth0.FlowActionSalesforceCreateLead.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("SALESFORCE") && json["action"] == .string("GET_LEAD") {
-                    return .flowActionSalesforceGetLead(try Auth0.FlowActionSalesforceGetLead.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("SALESFORCE") && json["action"] == .string("SEARCH_LEADS") {
-                    return .flowActionSalesforceSearchLeads(try Auth0.FlowActionSalesforceSearchLeads.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("SALESFORCE") && json["action"] == .string("UPDATE_LEAD") {
-                    return .flowActionSalesforceUpdateLead(try Auth0.FlowActionSalesforceUpdateLead.coder.parse(json: json))
-                }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .flowActionSalesforceCreateLead(let value): try Auth0.FlowActionSalesforceCreateLead.coder.json(value)
-                case .flowActionSalesforceGetLead(let value): try Auth0.FlowActionSalesforceGetLead.coder.json(value)
-                case .flowActionSalesforceSearchLeads(let value): try Auth0.FlowActionSalesforceSearchLeads.coder.json(value)
-                case .flowActionSalesforceUpdateLead(let value): try Auth0.FlowActionSalesforceUpdateLead.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension Auth0.FlowActionSendgridSendEmail.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Auth0.FlowActionSendgridSendEmail.Action {
+    public var description: String { rawValue }
+}
+
+extension Auth0.FlowActionSendgridSendEmail {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case sendgrid = "SENDGRID"
+    }
+}
+
+extension Auth0.FlowActionSendgridSendEmail {
+    public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case sendEmail = "SEND_EMAIL"
     }
 }

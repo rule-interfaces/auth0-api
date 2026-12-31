@@ -6,9 +6,9 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateLogStreamSegmentRequestBody: Hashable, Sendable, JSON.Coded {
-        public let type: Auth0.CreateLogStreamSegmentRequestBody.TypeValue
-        public var sink: Auth0.LogStreamSegmentSinkWriteKey
+    public struct CreateLogStreamMixpanelRequestBody: Hashable, Sendable, JSON.Coded {
+        public let type: Auth0.CreateLogStreamMixpanelRequestBody.TypeValue
+        public var sink: Auth0.LogStreamMixpanelSink
         public var name: String?
         @Named("isPriority")
         public var isPriority: Bool?
@@ -18,7 +18,7 @@ extension Auth0 {
         public var startFrom: String?
 
         public init(
-            sink: Auth0.LogStreamSegmentSinkWriteKey,
+            sink: Auth0.LogStreamMixpanelSink,
             name: String? = nil,
             isPriority: Bool? = nil,
             filters: [Auth0.LogStreamFilter]? = nil,
@@ -31,12 +31,12 @@ extension Auth0 {
             self.filters = filters
             self.piiConfig = piiConfig
             self.startFrom = startFrom
-            self.type = .segment
+            self.type = .mixpanel
         }
 
         private init(
-            type: Auth0.CreateLogStreamSegmentRequestBody.TypeValue,
-            sink: Auth0.LogStreamSegmentSinkWriteKey,
+            type: Auth0.CreateLogStreamMixpanelRequestBody.TypeValue,
+            sink: Auth0.LogStreamMixpanelSink,
             name: String?,
             isPriority: Bool?,
             filters: [Auth0.LogStreamFilter]?,
@@ -54,12 +54,12 @@ extension Auth0 {
     }
 }
 
-extension Auth0.CreateLogStreamSegmentRequestBody.TypeValue {
+extension Auth0.CreateLogStreamMixpanelRequestBody.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.CreateLogStreamSegmentRequestBody {
+extension Auth0.CreateLogStreamMixpanelRequestBody {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case segment
+        case mixpanel
     }
 }

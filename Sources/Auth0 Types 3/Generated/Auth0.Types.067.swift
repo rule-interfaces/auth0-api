@@ -5,18 +5,18 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateFlowsVaultConnectionSendgridApiKey: Hashable, Sendable, JSON.Coded {
+    public struct CreateFlowsVaultConnectionSlackWebhook: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public let appId: Auth0.CreateFlowsVaultConnectionSendgridApiKey.AppId
-        public var setup: Auth0.FlowsVaultConnectioSetupApiKey
+        public let appId: Auth0.CreateFlowsVaultConnectionSlackWebhook.AppId
+        public var setup: Auth0.FlowsVaultConnectioSetupWebhook
 
-        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupApiKey) {
+        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupWebhook) {
             self.name = name
             self.setup = setup
-            self.appId = .sendgrid
+            self.appId = .slack
         }
 
-        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionSendgridApiKey.AppId, setup: Auth0.FlowsVaultConnectioSetupApiKey) {
+        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionSlackWebhook.AppId, setup: Auth0.FlowsVaultConnectioSetupWebhook) {
             self.name = name
             self.appId = appId
             self.setup = setup
@@ -24,12 +24,12 @@ extension Auth0 {
     }
 }
 
-extension Auth0.CreateFlowsVaultConnectionSendgridApiKey.AppId {
+extension Auth0.CreateFlowsVaultConnectionSlackWebhook.AppId {
     public var description: String { rawValue }
 }
 
-extension Auth0.CreateFlowsVaultConnectionSendgridApiKey {
+extension Auth0.CreateFlowsVaultConnectionSlackWebhook {
     public enum AppId: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case sendgrid = "SENDGRID"
+        case slack = "SLACK"
     }
 }

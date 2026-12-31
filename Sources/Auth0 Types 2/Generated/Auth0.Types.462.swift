@@ -4,15 +4,13 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormFieldCardsConfigOption: Hashable, Sendable, JSON.Coded {
-        public var value: String
-        public var label: String
-        public var imageUrl: String
+    public struct FormFieldBooleanConfigOptions: Hashable, Sendable, JSON.Coded {
+        public var `true`: String?
+        public var `false`: String?
 
-        public init(value: String, label: String, imageUrl: String) {
-            self.value = value
-            self.label = label
-            self.imageUrl = imageUrl
+        public init(true: String? = nil, false: String? = nil) {
+            self.`true` = `true`
+            self.`false` = `false`
         }
     }
 }

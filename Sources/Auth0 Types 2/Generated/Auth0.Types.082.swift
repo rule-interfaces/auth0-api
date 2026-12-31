@@ -4,33 +4,73 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResourceServerAuthorizationPolicy: Hashable, Sendable, JSON.Coded {
-        public var policyId: String
+    public struct ResourceServerProofOfPossession: Hashable, Sendable, JSON.Coded {
+        public var mechanism: Auth0.ResourceServerProofOfPossession.Mechanism
+        public var required: Bool
+        public var requiredFor: Auth0.ResourceServerProofOfPossession.RequiredFor?
 
-        public init(policyId: String) {
-            self.policyId = policyId
+        public init(mechanism: Auth0.ResourceServerProofOfPossession.Mechanism, required: Bool, requiredFor: Auth0.ResourceServerProofOfPossession.RequiredFor? = nil) {
+            self.mechanism = mechanism
+            self.required = required
+            self.requiredFor = requiredFor
         }
     }
 }
 
-extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct GetRiskAssessmentsSettingsNewDeviceResponseContent: Hashable, Sendable, JSON.Coded {
-        public var rememberFor: Int64
+extension Auth0.ResourceServerProofOfPossession.Mechanism {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "mtls": .mtls
+            case "dpop": .dpop
+            default: .other(rawValue)
+            }
+    }
 
-        public init(rememberFor: Int64) {
-            self.rememberFor = rememberFor
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .mtls: "mtls"
+        case .dpop: "dpop"
+        case .other(let value): value
         }
     }
 }
 
-extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateRiskAssessmentsSettingsNewDeviceResponseContent: Hashable, Sendable, JSON.Coded {
-        public var rememberFor: Int64
+extension Auth0.ResourceServerProofOfPossession.RequiredFor {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "public_clients": .publicClients
+            case "all_clients": .allClients
+            default: .other(rawValue)
+            }
+    }
 
-        public init(rememberFor: Int64) {
-            self.rememberFor = rememberFor
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .publicClients: "public_clients"
+        case .allClients: "all_clients"
+        case .other(let value): value
         }
+    }
+}
+
+extension Auth0.ResourceServerProofOfPossession {
+    public enum Mechanism: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case mtls
+        case dpop
+        case other(String)
+    }
+}
+
+extension Auth0.ResourceServerProofOfPossession {
+    public enum RequiredFor: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case publicClients
+        case allClients
+        case other(String)
     }
 }

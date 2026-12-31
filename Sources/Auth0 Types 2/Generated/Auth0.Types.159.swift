@@ -1,29 +1,23 @@
 public import Auth0_Types_1
 public import JSON
+public import JSON_Macros
 
 extension Auth0 {
-    public enum SigningKeysDate: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case object(JSON)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GetJobSummary: Hashable, Sendable, JSON.Coded {
+        public var failed: Int64?
+        public var updated: Int64?
+        public var inserted: Int64?
+        public var total: Int64?
+        @Rest
+        public var additional: [String: JSON]
 
-extension Auth0.SigningKeysDate {
-    public static var coder: Auth0.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isObject { return .object(try JSON.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .object(let value): try JSON.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(failed: Int64? = nil, updated: Int64? = nil, inserted: Int64? = nil, total: Int64? = nil, additional: [String: JSON] = [:]) {
+            self.failed = failed
+            self.updated = updated
+            self.inserted = inserted
+            self.total = total
+            self.additional = additional
+        }
     }
 }

@@ -2,7 +2,6 @@ import Auth0_Contracts_1
 public import Auth0_Types
 public import Auth0_Types_1
 public import Auth0_Types_2
-public import Auth0_Types_3
 public import Auth0_Types_4
 
 extension Auth0.Path.Branding {

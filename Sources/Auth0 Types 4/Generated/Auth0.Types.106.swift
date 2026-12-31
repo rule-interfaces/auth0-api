@@ -5,61 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionBigqueryInsertRows: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Auth0.FlowActionBigqueryInsertRows.TypeValue
-        public let action: Auth0.FlowActionBigqueryInsertRows.Action
-        public var params: Auth0.FlowActionBigqueryInsertRowsParams
-        public var alias: String?
-        public var allowFailure: Bool?
-        public var maskOutput: Bool?
+    public struct ListFlowExecutionsPaginatedResponseContent: Hashable, Sendable, JSON.Coded {
+        public var next: String?
+        public var executions: [Auth0.FlowExecutionSummary]?
 
-        public init(id: String, params: Auth0.FlowActionBigqueryInsertRowsParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
-            self.id = id
-            self.params = params
-            self.alias = alias
-            self.allowFailure = allowFailure
-            self.maskOutput = maskOutput
-            self.type = .bigquery
-            self.action = .insertRows
-        }
-
-        private init(
-            id: String,
-            type: Auth0.FlowActionBigqueryInsertRows.TypeValue,
-            action: Auth0.FlowActionBigqueryInsertRows.Action,
-            params: Auth0.FlowActionBigqueryInsertRowsParams,
-            alias: String?,
-            allowFailure: Bool?,
-            maskOutput: Bool?
-        ) {
-            self.id = id
-            self.type = type
-            self.action = action
-            self.params = params
-            self.alias = alias
-            self.allowFailure = allowFailure
-            self.maskOutput = maskOutput
+        public init(next: String? = nil, executions: [Auth0.FlowExecutionSummary]? = nil) {
+            self.next = next
+            self.executions = executions
         }
     }
 }
 
-extension Auth0.FlowActionBigqueryInsertRows.TypeValue {
-    public var description: String { rawValue }
-}
+extension Auth0 {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ListFlowsOffsetPaginatedResponseContent: Hashable, Sendable, JSON.Coded {
+        public var start: Double?
+        public var limit: Double?
+        public var total: Double?
+        public var flows: [Auth0.FlowSummary]?
 
-extension Auth0.FlowActionBigqueryInsertRows.Action {
-    public var description: String { rawValue }
-}
-
-extension Auth0.FlowActionBigqueryInsertRows {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case bigquery = "BIGQUERY"
-    }
-}
-
-extension Auth0.FlowActionBigqueryInsertRows {
-    public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case insertRows = "INSERT_ROWS"
+        public init(start: Double? = nil, limit: Double? = nil, total: Double? = nil, flows: [Auth0.FlowSummary]? = nil) {
+            self.start = start
+            self.limit = limit
+            self.total = total
+            self.flows = flows
+        }
     }
 }

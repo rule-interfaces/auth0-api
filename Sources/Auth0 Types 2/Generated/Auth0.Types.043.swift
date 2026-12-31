@@ -4,43 +4,17 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GetGuardianFactorsProviderPhoneResponseContent: Hashable, Sendable, JSON.Coded {
-        public var provider: Auth0.GetGuardianFactorsProviderPhoneResponseContent.Provider?
+    public struct SetGuardianFactorsProviderPhoneTwilioResponseContent: Hashable, Sendable, JSON.Coded {
+        public var from: String?
+        public var messagingServiceSid: String?
+        public var authToken: String?
+        public var sid: String?
 
-        public init(provider: Auth0.GetGuardianFactorsProviderPhoneResponseContent.Provider? = nil) {
-            self.provider = provider
+        public init(from: String? = nil, messagingServiceSid: String? = nil, authToken: String? = nil, sid: String? = nil) {
+            self.from = from
+            self.messagingServiceSid = messagingServiceSid
+            self.authToken = authToken
+            self.sid = sid
         }
-    }
-}
-
-extension Auth0.GetGuardianFactorsProviderPhoneResponseContent.Provider {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "auth0": .auth0
-            case "twilio": .twilio
-            case "phone-message-hook": .phoneMessageHook
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .auth0: "auth0"
-        case .twilio: "twilio"
-        case .phoneMessageHook: "phone-message-hook"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.GetGuardianFactorsProviderPhoneResponseContent {
-    public enum Provider: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auth0
-        case twilio
-        case phoneMessageHook
-        case other(String)
     }
 }

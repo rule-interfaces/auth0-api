@@ -2,7 +2,6 @@ public import Auth0_Types
 public import Auth0_Types_2
 public import Auth0_Types_4
 public import Auth0_Types_5
-public import Auth0_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -110,6 +109,7 @@ extension Auth0Contracts4.Tenants.Settings.Request {
         public var dynamicClientRegistrationSecurityMode: Auth0Contracts4.Tenants.Settings.Request.Update.DynamicClientRegistrationSecurityMode?
         public var countryCodes: Auth0.TenantSettingsCountryCodes?
 
+        @inline(never)
         public init(
             changePassword: Auth0.TenantSettingsPasswordPage? = nil,
             deviceFlow: Auth0.TenantSettingsDeviceFlow? = nil,

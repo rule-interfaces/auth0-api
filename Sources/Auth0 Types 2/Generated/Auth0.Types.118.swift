@@ -4,7 +4,18 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NativeSocialLoginGoogle: Hashable, Sendable, JSON.Coded {
+    public struct IdentityAssertionAuthorizationGrant: Hashable, Sendable, JSON.Coded {
+        public var active: Bool
+
+        public init(active: Bool) {
+            self.active = active
+        }
+    }
+}
+
+extension Auth0 {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct NativeSocialLoginApple: Hashable, Sendable, JSON.Coded {
         public var enabled: Bool?
 
         public init(enabled: Bool? = nil) {
@@ -15,11 +26,11 @@ extension Auth0 {
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FedCMLoginGoogle: Hashable, Sendable, JSON.Coded {
-        public var isEnabled: Bool?
+    public struct NativeSocialLoginFacebook: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
 
-        public init(isEnabled: Bool? = nil) {
-            self.isEnabled = isEnabled
+        public init(enabled: Bool? = nil) {
+            self.enabled = enabled
         }
     }
 }

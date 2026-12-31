@@ -4,34 +4,56 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventGroupMemberAddedPreviousObjectGroup0: Hashable, Sendable, JSON.Coded {
+    public struct FormFieldSocial: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.EventStreamCloudEventGroupMemberAddedPreviousObjectGroup0.TypeValue
-        public var connectionId: String
-        public var externalId: String?
+        public let category: Auth0.FormFieldSocial.Category
+        public let type: Auth0.FormFieldSocial.TypeValue
+        public var config: JSON?
+        public var label: String?
+        public var hint: String?
+        public var required: Bool?
+        public var sensitive: Bool?
 
-        public init(id: String, connectionId: String, externalId: String? = nil) {
+        public init(id: String, config: JSON? = nil, label: String? = nil, hint: String? = nil, required: Bool? = nil, sensitive: Bool? = nil) {
             self.id = id
-            self.connectionId = connectionId
-            self.externalId = externalId
-            self.type = .connection
+            self.config = config
+            self.label = label
+            self.hint = hint
+            self.required = required
+            self.sensitive = sensitive
+            self.category = .field
+            self.type = .social
         }
 
-        private init(id: String, type: Auth0.EventStreamCloudEventGroupMemberAddedPreviousObjectGroup0.TypeValue, connectionId: String, externalId: String?) {
+        private init(id: String, category: Auth0.FormFieldSocial.Category, type: Auth0.FormFieldSocial.TypeValue, config: JSON?, label: String?, hint: String?, required: Bool?, sensitive: Bool?) {
             self.id = id
+            self.category = category
             self.type = type
-            self.connectionId = connectionId
-            self.externalId = externalId
+            self.config = config
+            self.label = label
+            self.hint = hint
+            self.required = required
+            self.sensitive = sensitive
         }
     }
 }
 
-extension Auth0.EventStreamCloudEventGroupMemberAddedPreviousObjectGroup0.TypeValue {
+extension Auth0.FormFieldSocial.Category {
     public var description: String { rawValue }
 }
 
-extension Auth0.EventStreamCloudEventGroupMemberAddedPreviousObjectGroup0 {
+extension Auth0.FormFieldSocial.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Auth0.FormFieldSocial {
+    public enum Category: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case field = "FIELD"
+    }
+}
+
+extension Auth0.FormFieldSocial {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case connection
+        case social = "SOCIAL"
     }
 }

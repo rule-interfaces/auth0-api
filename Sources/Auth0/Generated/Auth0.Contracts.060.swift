@@ -1,5 +1,4 @@
 public import Auth0_Contracts_1
-public import Auth0_Types
 public import Auth0_Types_4
 
 extension Auth0.Path.Connections.Item {

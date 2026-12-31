@@ -5,20 +5,20 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormBlockHtml: Hashable, Sendable, JSON.Coded {
+    public struct FormBlockDivider: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let category: Auth0.FormBlockHtml.Category
-        public let type: Auth0.FormBlockHtml.TypeValue
-        public var config: Auth0.FormBlockHtmlConfig?
+        public let category: Auth0.FormBlockDivider.Category
+        public let type: Auth0.FormBlockDivider.TypeValue
+        public var config: Auth0.FormBlockDividerConfig?
 
-        public init(id: String, config: Auth0.FormBlockHtmlConfig? = nil) {
+        public init(id: String, config: Auth0.FormBlockDividerConfig? = nil) {
             self.id = id
             self.config = config
             self.category = .block
-            self.type = .html
+            self.type = .divider
         }
 
-        private init(id: String, category: Auth0.FormBlockHtml.Category, type: Auth0.FormBlockHtml.TypeValue, config: Auth0.FormBlockHtmlConfig?) {
+        private init(id: String, category: Auth0.FormBlockDivider.Category, type: Auth0.FormBlockDivider.TypeValue, config: Auth0.FormBlockDividerConfig?) {
             self.id = id
             self.category = category
             self.type = type
@@ -27,22 +27,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FormBlockHtml.Category {
+extension Auth0.FormBlockDivider.Category {
     public var description: String { rawValue }
 }
 
-extension Auth0.FormBlockHtml.TypeValue {
+extension Auth0.FormBlockDivider.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FormBlockHtml {
+extension Auth0.FormBlockDivider {
     public enum Category: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case block = "BLOCK"
     }
 }
 
-extension Auth0.FormBlockHtml {
+extension Auth0.FormBlockDivider {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case html = "HTML"
+        case divider = "DIVIDER"
     }
 }

@@ -4,30 +4,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SelfServiceProfileUserAttribute: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var description: String
-        public var isOptional: Bool
+    public struct RulesConfig: Hashable, Sendable, JSON.Coded {
+        public var key: String?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(name: String, description: String, isOptional: Bool) {
-            self.name = name
-            self.description = description
-            self.isOptional = isOptional
+        public init(key: String? = nil, additional: [String: JSON] = [:]) {
+            self.key = key
+            self.additional = additional
         }
     }
 }
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SelfServiceProfileSsoTicketEnabledOrganization: Hashable, Sendable, JSON.Coded {
-        public var organizationId: String
-        public var assignMembershipOnLogin: Bool?
-        public var showAsButton: Bool?
+    public struct SetRulesConfigResponseContent: Hashable, Sendable, JSON.Coded {
+        public var key: String
+        public var value: String
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(organizationId: String, assignMembershipOnLogin: Bool? = nil, showAsButton: Bool? = nil) {
-            self.organizationId = organizationId
-            self.assignMembershipOnLogin = assignMembershipOnLogin
-            self.showAsButton = showAsButton
+        public init(key: String, value: String, additional: [String: JSON] = [:]) {
+            self.key = key
+            self.value = value
+            self.additional = additional
         }
     }
 }

@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionStripeCreateCustomer: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionStripeUpdateCustomer: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionStripeCreateCustomer.TypeValue
-        public let action: Auth0.FlowActionStripeCreateCustomer.Action
-        public var params: Auth0.FlowActionStripeCreateCustomerParams
+        public let type: Auth0.FlowActionStripeUpdateCustomer.TypeValue
+        public let action: Auth0.FlowActionStripeUpdateCustomer.Action
+        public var params: Auth0.FlowActionStripeUpdateCustomerParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionStripeCreateCustomerParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionStripeUpdateCustomerParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
             self.type = .stripe
-            self.action = .createCustomer
+            self.action = .updateCustomer
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionStripeCreateCustomer.TypeValue,
-            action: Auth0.FlowActionStripeCreateCustomer.Action,
-            params: Auth0.FlowActionStripeCreateCustomerParams,
+            type: Auth0.FlowActionStripeUpdateCustomer.TypeValue,
+            action: Auth0.FlowActionStripeUpdateCustomer.Action,
+            params: Auth0.FlowActionStripeUpdateCustomerParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionStripeCreateCustomer.TypeValue {
+extension Auth0.FlowActionStripeUpdateCustomer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionStripeCreateCustomer.Action {
+extension Auth0.FlowActionStripeUpdateCustomer.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionStripeCreateCustomer {
+extension Auth0.FlowActionStripeUpdateCustomer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case stripe = "STRIPE"
     }
 }
 
-extension Auth0.FlowActionStripeCreateCustomer {
+extension Auth0.FlowActionStripeUpdateCustomer {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case createCustomer = "CREATE_CUSTOMER"
+        case updateCustomer = "UPDATE_CUSTOMER"
     }
 }

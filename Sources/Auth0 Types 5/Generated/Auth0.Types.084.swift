@@ -79,6 +79,7 @@ extension Auth0 {
         @Rest
         public var additional: [String: JSON]
 
+        @inline(never)
         public init(
             clientId: String? = nil,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,

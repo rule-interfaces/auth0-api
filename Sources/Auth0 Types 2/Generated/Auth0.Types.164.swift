@@ -1,29 +1,54 @@
 public import Auth0_Types_1
+import Coder_Macros
 public import JSON
+public import JSON_Macros
 
 extension Auth0 {
-    public enum LogDate: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case logDateObject(JSON)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct LogStreamMixpanelSinkPatch: Hashable, Sendable, JSON.Coded {
+        @Named("mixpanelRegion")
+        public var mixpanelRegion: Auth0.LogStreamMixpanelSinkPatch.MixpanelRegion
+        @Named("mixpanelProjectId")
+        public var mixpanelProjectId: String
+        @Named("mixpanelServiceAccountUsername")
+        public var mixpanelServiceAccountUsername: String
+        @Named("mixpanelServiceAccountPassword")
+        public var mixpanelServiceAccountPassword: String?
+
+        public init(mixpanelRegion: Auth0.LogStreamMixpanelSinkPatch.MixpanelRegion, mixpanelProjectId: String, mixpanelServiceAccountUsername: String, mixpanelServiceAccountPassword: String? = nil) {
+            self.mixpanelRegion = mixpanelRegion
+            self.mixpanelProjectId = mixpanelProjectId
+            self.mixpanelServiceAccountUsername = mixpanelServiceAccountUsername
+            self.mixpanelServiceAccountPassword = mixpanelServiceAccountPassword
+        }
     }
 }
 
-extension Auth0.LogDate {
-    public static var coder: Auth0.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isObject { return .logDateObject(try JSON.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .logDateObject(let value): try JSON.coder.json(value)
-                case .other(let value): value
-                }
+extension Auth0.LogStreamMixpanelSinkPatch.MixpanelRegion {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "us": .us
+            case "eu": .eu
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .us: "us"
+        case .eu: "eu"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Auth0.LogStreamMixpanelSinkPatch {
+    public enum MixpanelRegion: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case us
+        case eu
+        case other(String)
     }
 }

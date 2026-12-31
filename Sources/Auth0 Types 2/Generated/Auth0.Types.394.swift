@@ -4,13 +4,42 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormFieldEmailConfig: Hashable, Sendable, JSON.Coded {
+    public struct FormFieldDateConfig: Hashable, Sendable, JSON.Coded {
+        public var format: Auth0.FormFieldDateConfig.Format?
         public var defaultValue: String?
-        public var placeholder: String?
 
-        public init(defaultValue: String? = nil, placeholder: String? = nil) {
+        public init(format: Auth0.FormFieldDateConfig.Format? = nil, defaultValue: String? = nil) {
+            self.format = format
             self.defaultValue = defaultValue
-            self.placeholder = placeholder
         }
+    }
+}
+
+extension Auth0.FormFieldDateConfig.Format {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "DATE": .date
+            case "TIME": .time
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .date: "DATE"
+        case .time: "TIME"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Auth0.FormFieldDateConfig {
+    public enum Format: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case date
+        case time
+        case other(String)
     }
 }

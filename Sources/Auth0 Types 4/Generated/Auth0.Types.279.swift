@@ -6,33 +6,33 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabase: Hashable, Sendable, JSON.Coded {
+    public struct EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustom: Hashable, Sendable, JSON.Coded {
         public var connection: String
-        public var userId: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabaseUserId
-        public let provider: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabase.Provider
+        public var userId: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustomUserId
+        public let provider: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustom.Provider
         @Named("isSocial")
-        public let isSocial: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabase.IsSocial
+        public let isSocial: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustom.IsSocial
         @Named("profileData")
-        public var profileData: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabaseProfileData?
+        public var profileData: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustomProfileData?
 
         public init(
             connection: String,
-            userId: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabaseUserId,
-            profileData: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabaseProfileData? = nil
+            userId: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustomUserId,
+            profileData: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustomProfileData? = nil
         ) {
             self.connection = connection
             self.userId = userId
             self.profileData = profileData
-            self.provider = .auth0
+            self.provider = .custom
             self.isSocial = .`false`
         }
 
         private init(
             connection: String,
-            userId: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabaseUserId,
-            provider: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabase.Provider,
-            isSocial: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabase.IsSocial,
-            profileData: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabaseProfileData?
+            userId: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustomUserId,
+            provider: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustom.Provider,
+            isSocial: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustom.IsSocial,
+            profileData: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustomProfileData?
         ) {
             self.connection = connection
             self.userId = userId
@@ -43,11 +43,11 @@ extension Auth0 {
     }
 }
 
-extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabase.Provider {
+extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustom.Provider {
     public var description: String { rawValue }
 }
 
-extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabase.IsSocial {
+extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustom.IsSocial {
     public static var coder: Auth0.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -59,13 +59,13 @@ extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabase.IsS
     }
 }
 
-extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabase {
+extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustom {
     public enum Provider: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case auth0
+        case custom
     }
 }
 
-extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabase {
+extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustom {
     public enum IsSocial: Hashable, Sendable, JSON.Coded {
         case `false`
     }

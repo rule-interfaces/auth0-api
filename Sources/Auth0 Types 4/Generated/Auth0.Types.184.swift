@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionStripeGetCustomer: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionStripeFindCustomers: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionStripeGetCustomer.TypeValue
-        public let action: Auth0.FlowActionStripeGetCustomer.Action
-        public var params: Auth0.FlowActionStripeGetCustomerParams
+        public let type: Auth0.FlowActionStripeFindCustomers.TypeValue
+        public let action: Auth0.FlowActionStripeFindCustomers.Action
+        public var params: Auth0.FlowActionStripeFindCustomersParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionStripeGetCustomerParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionStripeFindCustomersParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
             self.type = .stripe
-            self.action = .getCustomer
+            self.action = .findCustomers
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionStripeGetCustomer.TypeValue,
-            action: Auth0.FlowActionStripeGetCustomer.Action,
-            params: Auth0.FlowActionStripeGetCustomerParams,
+            type: Auth0.FlowActionStripeFindCustomers.TypeValue,
+            action: Auth0.FlowActionStripeFindCustomers.Action,
+            params: Auth0.FlowActionStripeFindCustomersParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionStripeGetCustomer.TypeValue {
+extension Auth0.FlowActionStripeFindCustomers.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionStripeGetCustomer.Action {
+extension Auth0.FlowActionStripeFindCustomers.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionStripeGetCustomer {
+extension Auth0.FlowActionStripeFindCustomers {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case stripe = "STRIPE"
     }
 }
 
-extension Auth0.FlowActionStripeGetCustomer {
+extension Auth0.FlowActionStripeFindCustomers {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case getCustomer = "GET_CUSTOMER"
+        case findCustomers = "FIND_CUSTOMERS"
     }
 }

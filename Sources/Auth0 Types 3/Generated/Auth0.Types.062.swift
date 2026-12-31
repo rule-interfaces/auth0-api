@@ -5,18 +5,18 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateFlowsVaultConnectionMailchimpOauthCode: Hashable, Sendable, JSON.Coded {
+    public struct CreateFlowsVaultConnectionMailjetApiKey: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public let appId: Auth0.CreateFlowsVaultConnectionMailchimpOauthCode.AppId
-        public var setup: Auth0.FlowsVaultConnectioSetupOauthCode
+        public let appId: Auth0.CreateFlowsVaultConnectionMailjetApiKey.AppId
+        public var setup: Auth0.FlowsVaultConnectioSetupMailjetApiKey
 
-        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupOauthCode) {
+        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupMailjetApiKey) {
             self.name = name
             self.setup = setup
-            self.appId = .mailchimp
+            self.appId = .mailjet
         }
 
-        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionMailchimpOauthCode.AppId, setup: Auth0.FlowsVaultConnectioSetupOauthCode) {
+        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionMailjetApiKey.AppId, setup: Auth0.FlowsVaultConnectioSetupMailjetApiKey) {
             self.name = name
             self.appId = appId
             self.setup = setup
@@ -24,12 +24,12 @@ extension Auth0 {
     }
 }
 
-extension Auth0.CreateFlowsVaultConnectionMailchimpOauthCode.AppId {
+extension Auth0.CreateFlowsVaultConnectionMailjetApiKey.AppId {
     public var description: String { rawValue }
 }
 
-extension Auth0.CreateFlowsVaultConnectionMailchimpOauthCode {
+extension Auth0.CreateFlowsVaultConnectionMailjetApiKey {
     public enum AppId: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mailchimp = "MAILCHIMP"
+        case mailjet = "MAILJET"
     }
 }

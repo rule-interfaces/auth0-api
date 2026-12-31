@@ -4,31 +4,28 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowsVaultConnectioSetupStripeKeyPair: Hashable, Sendable, JSON.Coded {
-        public let type: Auth0.FlowsVaultConnectioSetupStripeKeyPair.TypeValue
-        public var privateKey: String
-        public var publicKey: String
+    public struct FlowsVaultConnectioSetupWebhook: Hashable, Sendable, JSON.Coded {
+        public let type: Auth0.FlowsVaultConnectioSetupWebhook.TypeValue
+        public var url: String
 
-        public init(privateKey: String, publicKey: String) {
-            self.privateKey = privateKey
-            self.publicKey = publicKey
-            self.type = .keyPair
+        public init(url: String) {
+            self.url = url
+            self.type = .webhook
         }
 
-        private init(type: Auth0.FlowsVaultConnectioSetupStripeKeyPair.TypeValue, privateKey: String, publicKey: String) {
+        private init(type: Auth0.FlowsVaultConnectioSetupWebhook.TypeValue, url: String) {
             self.type = type
-            self.privateKey = privateKey
-            self.publicKey = publicKey
+            self.url = url
         }
     }
 }
 
-extension Auth0.FlowsVaultConnectioSetupStripeKeyPair.TypeValue {
+extension Auth0.FlowsVaultConnectioSetupWebhook.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowsVaultConnectioSetupStripeKeyPair {
+extension Auth0.FlowsVaultConnectioSetupWebhook {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case keyPair = "KEY_PAIR"
+        case webhook = "WEBHOOK"
     }
 }

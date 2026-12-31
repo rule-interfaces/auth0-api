@@ -2,14 +2,14 @@ public import Auth0_Types_1
 public import JSON
 
 extension Auth0 {
-    public enum FlowActionPipedriveAddDealParamsOrganizationId: Hashable, Sendable, JSON.Coded {
+    public enum FlowActionPipedriveAddDealParamsPersonId: Hashable, Sendable, JSON.Coded {
         indirect case text(String)
         indirect case number(Double)
         case other(JSON)
     }
 }
 
-extension Auth0.FlowActionPipedriveAddDealParamsOrganizationId {
+extension Auth0.FlowActionPipedriveAddDealParamsPersonId {
     public static var coder: Auth0.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in

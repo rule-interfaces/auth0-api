@@ -1,7 +1,6 @@
 import Auth0_Contracts_4
 public import Auth0_Types
 public import Auth0_Types_5
-public import Auth0_Types_6
 
 extension Auth0.Path.VerifiableCredentials.Verification.Templates {
     public struct Item: Sendable {

@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionStripeCreatePortalSession: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionStripeAddTaxId: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionStripeCreatePortalSession.TypeValue
-        public let action: Auth0.FlowActionStripeCreatePortalSession.Action
-        public var params: Auth0.FlowActionStripeCreatePortalSessionParams
+        public let type: Auth0.FlowActionStripeAddTaxId.TypeValue
+        public let action: Auth0.FlowActionStripeAddTaxId.Action
+        public var params: Auth0.FlowActionStripeAddTaxIdParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionStripeCreatePortalSessionParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionStripeAddTaxIdParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
             self.type = .stripe
-            self.action = .createPortalSession
+            self.action = .addTaxId
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionStripeCreatePortalSession.TypeValue,
-            action: Auth0.FlowActionStripeCreatePortalSession.Action,
-            params: Auth0.FlowActionStripeCreatePortalSessionParams,
+            type: Auth0.FlowActionStripeAddTaxId.TypeValue,
+            action: Auth0.FlowActionStripeAddTaxId.Action,
+            params: Auth0.FlowActionStripeAddTaxIdParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionStripeCreatePortalSession.TypeValue {
+extension Auth0.FlowActionStripeAddTaxId.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionStripeCreatePortalSession.Action {
+extension Auth0.FlowActionStripeAddTaxId.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionStripeCreatePortalSession {
+extension Auth0.FlowActionStripeAddTaxId {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case stripe = "STRIPE"
     }
 }
 
-extension Auth0.FlowActionStripeCreatePortalSession {
+extension Auth0.FlowActionStripeAddTaxId {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case createPortalSession = "CREATE_PORTAL_SESSION"
+        case addTaxId = "ADD_TAX_ID"
     }
 }

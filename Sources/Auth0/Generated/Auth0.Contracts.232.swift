@@ -1,4 +1,4 @@
-public import Auth0_Contracts_4
+import Auth0_Contracts_4
 public import Auth0_Types
 public import Auth0_Types_2
 
@@ -14,9 +14,26 @@ extension Auth0.Path.Tickets {
 
 extension Auth0.Path.Tickets.EmailVerification {
     public func create(
-        _ headers: Auth0Contracts4.Tickets.EmailVerification.Request.CreateHeaders,
-        _ request: Auth0Contracts4.Tickets.EmailVerification.Request.Create
+        userId: String,
+        resultUrl: String? = nil,
+        clientId: String? = nil,
+        organizationId: String? = nil,
+        ttlSec: Int64? = nil,
+        includeEmailInRedirect: Bool? = nil,
+        identity: Auth0.Identity? = nil,
+        auth0CustomDomain: String? = nil
     ) async throws(Auth0.Failure) -> Auth0.VerifyEmailTicketResponseContent {
-        try await self.contract.tickets.emailVerification.create(headers, request)
+        try await self.contract.tickets.emailVerification.create(
+            Auth0Contracts4.Tickets.EmailVerification.Request.CreateHeaders(auth0CustomDomain: auth0CustomDomain),
+            Auth0Contracts4.Tickets.EmailVerification.Request.Create(
+                userId: userId,
+                resultUrl: resultUrl,
+                clientId: clientId,
+                organizationId: organizationId,
+                ttlSec: ttlSec,
+                includeEmailInRedirect: includeEmailInRedirect,
+                identity: identity
+            )
+        )
     }
 }

@@ -8,49 +8,67 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateOrganizationInvitationResponseContent: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var organizationId: String?
-        public var inviter: Auth0.OrganizationInvitationInviter?
-        public var invitee: Auth0.OrganizationInvitationInvitee?
-        public var invitationUrl: String?
+    public struct CreateRateLimitPolicyResponseContent: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let resource: Auth0.CreateRateLimitPolicyResponseContent.Resource
+        public let consumer: Auth0.CreateRateLimitPolicyResponseContent.Consumer
+        public var consumerSelector: String
+        public var configuration: Auth0.RateLimitPolicyConfiguration
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var clientId: String?
-        public var connectionId: String?
-        public var appMetadata: JSON?
-        public var userMetadata: JSON?
-        public var roles: [String]?
-        public var ticketId: String?
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(
-            id: String? = nil,
-            organizationId: String? = nil,
-            inviter: Auth0.OrganizationInvitationInviter? = nil,
-            invitee: Auth0.OrganizationInvitationInvitee? = nil,
-            invitationUrl: String? = nil,
+            id: String,
+            consumerSelector: String,
+            configuration: Auth0.RateLimitPolicyConfiguration,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            clientId: String? = nil,
-            connectionId: String? = nil,
-            appMetadata: JSON? = nil,
-            userMetadata: JSON? = nil,
-            roles: [String]? = nil,
-            ticketId: String? = nil
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {
             self.id = id
-            self.organizationId = organizationId
-            self.inviter = inviter
-            self.invitee = invitee
-            self.invitationUrl = invitationUrl
+            self.consumerSelector = consumerSelector
+            self.configuration = configuration
             self.createdAt = createdAt
-            self.expiresAt = expiresAt
-            self.clientId = clientId
-            self.connectionId = connectionId
-            self.appMetadata = appMetadata
-            self.userMetadata = userMetadata
-            self.roles = roles
-            self.ticketId = ticketId
+            self.updatedAt = updatedAt
+            self.resource = .oauthAuthenticationApi
+            self.consumer = .client
         }
+
+        private init(
+            id: String,
+            resource: Auth0.CreateRateLimitPolicyResponseContent.Resource,
+            consumer: Auth0.CreateRateLimitPolicyResponseContent.Consumer,
+            consumerSelector: String,
+            configuration: Auth0.RateLimitPolicyConfiguration,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        ) {
+            self.id = id
+            self.resource = resource
+            self.consumer = consumer
+            self.consumerSelector = consumerSelector
+            self.configuration = configuration
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+        }
+    }
+}
+
+extension Auth0.CreateRateLimitPolicyResponseContent.Resource {
+    public var description: String { rawValue }
+}
+
+extension Auth0.CreateRateLimitPolicyResponseContent.Consumer {
+    public var description: String { rawValue }
+}
+
+extension Auth0.CreateRateLimitPolicyResponseContent {
+    public enum Resource: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case oauthAuthenticationApi = "oauth_authentication_api"
+    }
+}
+
+extension Auth0.CreateRateLimitPolicyResponseContent {
+    public enum Consumer: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case client
     }
 }

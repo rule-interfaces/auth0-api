@@ -5,17 +5,61 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionGoogleSheetsAddRowParams: Hashable, Sendable, JSON.Coded {
-        public var connectionId: String
-        public var spreadsheetId: String
-        public var sheetId: Auth0.FlowActionGoogleSheetsAddRowParamsSheetId?
-        public var values: [String?]?
+    public struct FlowActionFlowStoreVars: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Auth0.FlowActionFlowStoreVars.TypeValue
+        public let action: Auth0.FlowActionFlowStoreVars.Action
+        public var params: Auth0.FlowActionFlowStoreVarsParams
+        public var alias: String?
+        public var allowFailure: Bool?
+        public var maskOutput: Bool?
 
-        public init(connectionId: String, spreadsheetId: String, sheetId: Auth0.FlowActionGoogleSheetsAddRowParamsSheetId? = nil, values: [String?]? = nil) {
-            self.connectionId = connectionId
-            self.spreadsheetId = spreadsheetId
-            self.sheetId = sheetId
-            self.values = values
+        public init(id: String, params: Auth0.FlowActionFlowStoreVarsParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+            self.id = id
+            self.params = params
+            self.alias = alias
+            self.allowFailure = allowFailure
+            self.maskOutput = maskOutput
+            self.type = .flow
+            self.action = .storeVars
         }
+
+        private init(
+            id: String,
+            type: Auth0.FlowActionFlowStoreVars.TypeValue,
+            action: Auth0.FlowActionFlowStoreVars.Action,
+            params: Auth0.FlowActionFlowStoreVarsParams,
+            alias: String?,
+            allowFailure: Bool?,
+            maskOutput: Bool?
+        ) {
+            self.id = id
+            self.type = type
+            self.action = action
+            self.params = params
+            self.alias = alias
+            self.allowFailure = allowFailure
+            self.maskOutput = maskOutput
+        }
+    }
+}
+
+extension Auth0.FlowActionFlowStoreVars.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Auth0.FlowActionFlowStoreVars.Action {
+    public var description: String { rawValue }
+}
+
+extension Auth0.FlowActionFlowStoreVars {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case flow = "FLOW"
+    }
+}
+
+extension Auth0.FlowActionFlowStoreVars {
+    public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case storeVars = "STORE_VARS"
     }
 }

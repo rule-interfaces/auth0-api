@@ -4,25 +4,28 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResourceServerSubjectTypeAuthorizationUser: Hashable, Sendable, JSON.Coded {
-        public var policy: Auth0.ResourceServerSubjectTypeAuthorizationUser.Policy?
-        @Rest
-        public var additional: [String: JSON]
+    public struct ResourceServerTokenEncryptionKey: Hashable, Sendable, JSON.Coded {
+        public var alg: Auth0.ResourceServerTokenEncryptionKey.Alg
+        public var pem: String
+        public var name: String?
+        public var kid: String?
 
-        public init(policy: Auth0.ResourceServerSubjectTypeAuthorizationUser.Policy? = nil, additional: [String: JSON] = [:]) {
-            self.policy = policy
-            self.additional = additional
+        public init(alg: Auth0.ResourceServerTokenEncryptionKey.Alg, pem: String, name: String? = nil, kid: String? = nil) {
+            self.alg = alg
+            self.pem = pem
+            self.name = name
+            self.kid = kid
         }
     }
 }
 
-extension Auth0.ResourceServerSubjectTypeAuthorizationUser.Policy {
+extension Auth0.ResourceServerTokenEncryptionKey.Alg {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "allow_all": .allowAll
-            case "deny_all": .denyAll
-            case "require_client_grant": .requireClientGrant
+            case "RSA-OAEP-256": .rsaOaep256
+            case "RSA-OAEP-384": .rsaOaep384
+            case "RSA-OAEP-512": .rsaOaep512
             default: .other(rawValue)
             }
     }
@@ -31,19 +34,19 @@ extension Auth0.ResourceServerSubjectTypeAuthorizationUser.Policy {
 
     public var description: String {
         switch self {
-        case .allowAll: "allow_all"
-        case .denyAll: "deny_all"
-        case .requireClientGrant: "require_client_grant"
+        case .rsaOaep256: "RSA-OAEP-256"
+        case .rsaOaep384: "RSA-OAEP-384"
+        case .rsaOaep512: "RSA-OAEP-512"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.ResourceServerSubjectTypeAuthorizationUser {
-    public enum Policy: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case allowAll
-        case denyAll
-        case requireClientGrant
+extension Auth0.ResourceServerTokenEncryptionKey {
+    public enum Alg: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case rsaOaep256
+        case rsaOaep384
+        case rsaOaep512
         case other(String)
     }
 }

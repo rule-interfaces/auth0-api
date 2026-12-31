@@ -4,13 +4,15 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionSendgridSendEmailParamsPerson: Hashable, Sendable, JSON.Coded {
-        public var email: String
-        public var name: String?
+    public struct FlowActionSalesforceUpdateLeadParams: Hashable, Sendable, JSON.Coded {
+        public var connectionId: String
+        public var leadId: String
+        public var payload: JSON?
 
-        public init(email: String, name: String? = nil) {
-            self.email = email
-            self.name = name
+        public init(connectionId: String, leadId: String, payload: JSON? = nil) {
+            self.connectionId = connectionId
+            self.leadId = leadId
+            self.payload = payload
         }
     }
 }

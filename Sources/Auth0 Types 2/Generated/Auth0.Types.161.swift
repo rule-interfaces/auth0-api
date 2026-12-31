@@ -5,21 +5,50 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogStreamSplunkSink: Hashable, Sendable, JSON.Coded {
-        @Named("splunkDomain")
-        public var splunkDomain: String
-        @Named("splunkPort")
-        public var splunkPort: String
-        @Named("splunkToken")
-        public var splunkToken: String
-        @Named("splunkSecure")
-        public var splunkSecure: Bool
+    public struct LogStreamDatadogSink: Hashable, Sendable, JSON.Coded {
+        @Named("datadogApiKey")
+        public var datadogApiKey: String
+        @Named("datadogRegion")
+        public var datadogRegion: Auth0.LogStreamDatadogSink.DatadogRegion
 
-        public init(splunkDomain: String, splunkPort: String, splunkToken: String, splunkSecure: Bool) {
-            self.splunkDomain = splunkDomain
-            self.splunkPort = splunkPort
-            self.splunkToken = splunkToken
-            self.splunkSecure = splunkSecure
+        public init(datadogApiKey: String, datadogRegion: Auth0.LogStreamDatadogSink.DatadogRegion) {
+            self.datadogApiKey = datadogApiKey
+            self.datadogRegion = datadogRegion
         }
+    }
+}
+
+extension Auth0.LogStreamDatadogSink.DatadogRegion {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "us": .us
+            case "eu": .eu
+            case "us3": .us3
+            case "us5": .us5
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .us: "us"
+        case .eu: "eu"
+        case .us3: "us3"
+        case .us5: "us5"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Auth0.LogStreamDatadogSink {
+    public enum DatadogRegion: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case us
+        case eu
+        case us3
+        case us5
+        case other(String)
     }
 }

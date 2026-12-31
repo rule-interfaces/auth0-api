@@ -1,10 +1,8 @@
 public import Auth0_Contracts_3
-public import Auth0_Types
 public import Auth0_Types_1
 public import Auth0_Types_3
 public import Auth0_Types_4
 public import Auth0_Types_5
-public import Auth0_Types_6
 
 extension Auth0.Path {
     public struct Organizations: Sendable {
@@ -43,7 +41,7 @@ extension Auth0.Path.Organizations {
         name: String,
         displayName: String? = nil,
         branding: Auth0.OrganizationBranding? = nil,
-        metadata: [String: String]? = nil,
+        metadata: [String: String?]? = nil,
         enabledConnections: [Auth0.ConnectionForOrganization]? = nil,
         tokenQuota: Auth0.CreateTokenQuota? = nil,
         thirdPartyClientAccess: Auth0Contracts3.Organizations.Request.Create.ThirdPartyClientAccess? = nil,

@@ -5,18 +5,18 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateFlowsVaultConnectionSlackOauthCode: Hashable, Sendable, JSON.Coded {
+    public struct CreateFlowsVaultConnectionStripeKeyPair: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public let appId: Auth0.CreateFlowsVaultConnectionSlackOauthCode.AppId
-        public var setup: Auth0.FlowsVaultConnectioSetupOauthCode
+        public let appId: Auth0.CreateFlowsVaultConnectionStripeKeyPair.AppId
+        public var setup: Auth0.FlowsVaultConnectioSetupStripeKeyPair
 
-        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupOauthCode) {
+        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupStripeKeyPair) {
             self.name = name
             self.setup = setup
-            self.appId = .slack
+            self.appId = .stripe
         }
 
-        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionSlackOauthCode.AppId, setup: Auth0.FlowsVaultConnectioSetupOauthCode) {
+        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionStripeKeyPair.AppId, setup: Auth0.FlowsVaultConnectioSetupStripeKeyPair) {
             self.name = name
             self.appId = appId
             self.setup = setup
@@ -24,12 +24,12 @@ extension Auth0 {
     }
 }
 
-extension Auth0.CreateFlowsVaultConnectionSlackOauthCode.AppId {
+extension Auth0.CreateFlowsVaultConnectionStripeKeyPair.AppId {
     public var description: String { rawValue }
 }
 
-extension Auth0.CreateFlowsVaultConnectionSlackOauthCode {
+extension Auth0.CreateFlowsVaultConnectionStripeKeyPair {
     public enum AppId: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case slack = "SLACK"
+        case stripe = "STRIPE"
     }
 }

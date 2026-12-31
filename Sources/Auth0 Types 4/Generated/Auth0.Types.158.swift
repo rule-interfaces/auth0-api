@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionAuth0SendSms: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionAuth0UpdateUser: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionAuth0SendSms.TypeValue
-        public let action: Auth0.FlowActionAuth0SendSms.Action
-        public var params: Auth0.FlowActionAuth0SendSmsParams
+        public let type: Auth0.FlowActionAuth0UpdateUser.TypeValue
+        public let action: Auth0.FlowActionAuth0UpdateUser.Action
+        public var params: Auth0.FlowActionAuth0UpdateUserParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionAuth0SendSmsParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionAuth0UpdateUserParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
             self.type = .auth0
-            self.action = .sendSms
+            self.action = .updateUser
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionAuth0SendSms.TypeValue,
-            action: Auth0.FlowActionAuth0SendSms.Action,
-            params: Auth0.FlowActionAuth0SendSmsParams,
+            type: Auth0.FlowActionAuth0UpdateUser.TypeValue,
+            action: Auth0.FlowActionAuth0UpdateUser.Action,
+            params: Auth0.FlowActionAuth0UpdateUserParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionAuth0SendSms.TypeValue {
+extension Auth0.FlowActionAuth0UpdateUser.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionAuth0SendSms.Action {
+extension Auth0.FlowActionAuth0UpdateUser.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionAuth0SendSms {
+extension Auth0.FlowActionAuth0UpdateUser {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case auth0 = "AUTH0"
     }
 }
 
-extension Auth0.FlowActionAuth0SendSms {
+extension Auth0.FlowActionAuth0UpdateUser {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case sendSms = "SEND_SMS"
+        case updateUser = "UPDATE_USER"
     }
 }

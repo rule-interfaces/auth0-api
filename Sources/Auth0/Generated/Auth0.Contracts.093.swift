@@ -1,5 +1,4 @@
 public import Auth0_Contracts_2
-public import Auth0_Types
 public import Auth0_Types_2
 public import Auth0_Types_3
 public import Auth0_Types_5

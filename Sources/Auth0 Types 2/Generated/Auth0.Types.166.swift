@@ -4,37 +4,15 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogLocationInfo: Hashable, Sendable, JSON.Coded {
-        public var countryCode: String?
-        public var countryCode3: String?
-        public var countryName: String?
-        public var cityName: String?
-        public var latitude: Double?
-        public var longitude: Double?
-        public var timeZone: String?
-        public var continentCode: String?
+    public struct LogSecurityContext: Hashable, Sendable, JSON.Coded {
+        public var ja3: String?
+        public var ja4: String?
         @Rest
         public var additional: [String: JSON]
 
-        public init(
-            countryCode: String? = nil,
-            countryCode3: String? = nil,
-            countryName: String? = nil,
-            cityName: String? = nil,
-            latitude: Double? = nil,
-            longitude: Double? = nil,
-            timeZone: String? = nil,
-            continentCode: String? = nil,
-            additional: [String: JSON] = [:]
-        ) {
-            self.countryCode = countryCode
-            self.countryCode3 = countryCode3
-            self.countryName = countryName
-            self.cityName = cityName
-            self.latitude = latitude
-            self.longitude = longitude
-            self.timeZone = timeZone
-            self.continentCode = continentCode
+        public init(ja3: String? = nil, ja4: String? = nil, additional: [String: JSON] = [:]) {
+            self.ja3 = ja3
+            self.ja4 = ja4
             self.additional = additional
         }
     }

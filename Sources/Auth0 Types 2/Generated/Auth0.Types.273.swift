@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventOrgDeletedPreviousObject: Hashable, Sendable, JSON.Coded {
+    public struct EventStreamCloudEventOrgDeletedObject: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var name: String?
         public var displayName: String?

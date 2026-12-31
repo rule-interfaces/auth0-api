@@ -5,18 +5,18 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateFlowsVaultConnectionActivecampaignApiKey: Hashable, Sendable, JSON.Coded {
+    public struct CreateFlowsVaultConnectionAirtableApiKey: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public let appId: Auth0.CreateFlowsVaultConnectionActivecampaignApiKey.AppId
-        public var setup: Auth0.FlowsVaultConnectioSetupApiKeyWithBaseUrl
+        public let appId: Auth0.CreateFlowsVaultConnectionAirtableApiKey.AppId
+        public var setup: Auth0.FlowsVaultConnectioSetupApiKey
 
-        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupApiKeyWithBaseUrl) {
+        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupApiKey) {
             self.name = name
             self.setup = setup
-            self.appId = .activecampaign
+            self.appId = .airtable
         }
 
-        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionActivecampaignApiKey.AppId, setup: Auth0.FlowsVaultConnectioSetupApiKeyWithBaseUrl) {
+        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionAirtableApiKey.AppId, setup: Auth0.FlowsVaultConnectioSetupApiKey) {
             self.name = name
             self.appId = appId
             self.setup = setup
@@ -24,12 +24,12 @@ extension Auth0 {
     }
 }
 
-extension Auth0.CreateFlowsVaultConnectionActivecampaignApiKey.AppId {
+extension Auth0.CreateFlowsVaultConnectionAirtableApiKey.AppId {
     public var description: String { rawValue }
 }
 
-extension Auth0.CreateFlowsVaultConnectionActivecampaignApiKey {
+extension Auth0.CreateFlowsVaultConnectionAirtableApiKey {
     public enum AppId: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case activecampaign = "ACTIVECAMPAIGN"
+        case airtable = "AIRTABLE"
     }
 }

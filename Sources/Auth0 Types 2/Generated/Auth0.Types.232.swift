@@ -4,22 +4,22 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SegmentEndsWithExpression: Hashable, Sendable, JSON.Coded {
-        public var endsWith: [String]
+    public struct SegmentContainsExpression: Hashable, Sendable, JSON.Coded {
+        public var contains: [String]
 
-        public init(endsWith: [String]) {
-            self.endsWith = endsWith
+        public init(contains: [String]) {
+            self.contains = contains
         }
     }
 }
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SegmentExistsExpression: Hashable, Sendable, JSON.Coded {
-        public var exists: Bool
+    public struct SegmentStartsWithExpression: Hashable, Sendable, JSON.Coded {
+        public var startsWith: [String]
 
-        public init(exists: Bool) {
-            self.exists = exists
+        public init(startsWith: [String]) {
+            self.startsWith = startsWith
         }
     }
 }

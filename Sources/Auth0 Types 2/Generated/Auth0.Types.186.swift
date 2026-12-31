@@ -4,19 +4,19 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResourceServerSubjectTypeAuthorizationAnonymousUser: Hashable, Sendable, JSON.Coded {
-        public var policy: Auth0.ResourceServerSubjectTypeAuthorizationAnonymousUser.Policy?
+    public struct ResourceServerSubjectTypeAuthorizationClient: Hashable, Sendable, JSON.Coded {
+        public var policy: Auth0.ResourceServerSubjectTypeAuthorizationClient.Policy?
         @Rest
         public var additional: [String: JSON]
 
-        public init(policy: Auth0.ResourceServerSubjectTypeAuthorizationAnonymousUser.Policy? = nil, additional: [String: JSON] = [:]) {
+        public init(policy: Auth0.ResourceServerSubjectTypeAuthorizationClient.Policy? = nil, additional: [String: JSON] = [:]) {
             self.policy = policy
             self.additional = additional
         }
     }
 }
 
-extension Auth0.ResourceServerSubjectTypeAuthorizationAnonymousUser.Policy {
+extension Auth0.ResourceServerSubjectTypeAuthorizationClient.Policy {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -37,7 +37,7 @@ extension Auth0.ResourceServerSubjectTypeAuthorizationAnonymousUser.Policy {
     }
 }
 
-extension Auth0.ResourceServerSubjectTypeAuthorizationAnonymousUser {
+extension Auth0.ResourceServerSubjectTypeAuthorizationClient {
     public enum Policy: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case denyAll
         case requireClientGrant

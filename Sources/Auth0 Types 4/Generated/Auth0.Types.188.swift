@@ -5,61 +5,75 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionXmlParseXml: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Auth0.FlowActionXmlParseXml.TypeValue
-        public let action: Auth0.FlowActionXmlParseXml.Action
-        public var params: Auth0.FlowActionXmlParseXmlParams
-        public var alias: String?
-        public var allowFailure: Bool?
-        public var maskOutput: Bool?
+    public struct FlowActionWhatsappSendMessageParams: Hashable, Sendable, JSON.Coded {
+        public var connectionId: String
+        public var senderId: String
+        public var recipientNumber: String
+        public var type: Auth0.FlowActionWhatsappSendMessageParams.TypeValue
+        public var payload: Auth0.FlowActionWhatsappSendMessageParamsPayload
 
-        public init(id: String, params: Auth0.FlowActionXmlParseXmlParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
-            self.id = id
-            self.params = params
-            self.alias = alias
-            self.allowFailure = allowFailure
-            self.maskOutput = maskOutput
-            self.type = .xml
-            self.action = .parseXml
-        }
-
-        private init(
-            id: String,
-            type: Auth0.FlowActionXmlParseXml.TypeValue,
-            action: Auth0.FlowActionXmlParseXml.Action,
-            params: Auth0.FlowActionXmlParseXmlParams,
-            alias: String?,
-            allowFailure: Bool?,
-            maskOutput: Bool?
+        public init(
+            connectionId: String,
+            senderId: String,
+            recipientNumber: String,
+            type: Auth0.FlowActionWhatsappSendMessageParams.TypeValue,
+            payload: Auth0.FlowActionWhatsappSendMessageParamsPayload
         ) {
-            self.id = id
+            self.connectionId = connectionId
+            self.senderId = senderId
+            self.recipientNumber = recipientNumber
             self.type = type
-            self.action = action
-            self.params = params
-            self.alias = alias
-            self.allowFailure = allowFailure
-            self.maskOutput = maskOutput
+            self.payload = payload
         }
     }
 }
 
-extension Auth0.FlowActionXmlParseXml.TypeValue {
-    public var description: String { rawValue }
-}
+extension Auth0.FlowActionWhatsappSendMessageParams.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "AUDIO": .audio
+            case "CONTACTS": .contacts
+            case "DOCUMENT": .document
+            case "IMAGE": .image
+            case "INTERACTIVE": .interactive
+            case "LOCATION": .location
+            case "STICKER": .sticker
+            case "TEMPLATE": .template
+            case "TEXT": .text
+            default: .other(rawValue)
+            }
+    }
 
-extension Auth0.FlowActionXmlParseXml.Action {
-    public var description: String { rawValue }
-}
+    public var rawValue: String { description }
 
-extension Auth0.FlowActionXmlParseXml {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case xml = "XML"
+    public var description: String {
+        switch self {
+        case .audio: "AUDIO"
+        case .contacts: "CONTACTS"
+        case .document: "DOCUMENT"
+        case .image: "IMAGE"
+        case .interactive: "INTERACTIVE"
+        case .location: "LOCATION"
+        case .sticker: "STICKER"
+        case .template: "TEMPLATE"
+        case .text: "TEXT"
+        case .other(let value): value
+        }
     }
 }
 
-extension Auth0.FlowActionXmlParseXml {
-    public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case parseXml = "PARSE_XML"
+extension Auth0.FlowActionWhatsappSendMessageParams {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case audio
+        case contacts
+        case document
+        case image
+        case interactive
+        case location
+        case sticker
+        case template
+        case text
+        case other(String)
     }
 }

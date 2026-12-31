@@ -4,32 +4,40 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RotateSigningKeysResponseContent: Hashable, Sendable, JSON.Coded {
-        public var cert: String
-        public var kid: String
-        @Rest
-        public var additional: [String: JSON]
+    public struct NetworkAclKey: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var name: String
+        public let alg: Auth0.NetworkAclKey.Alg
+        public var fingerprint: String
+        public var createdAt: String
+        public var updatedAt: String
 
-        public init(cert: String, kid: String, additional: [String: JSON] = [:]) {
-            self.cert = cert
-            self.kid = kid
-            self.additional = additional
+        public init(id: String, name: String, fingerprint: String, createdAt: String, updatedAt: String) {
+            self.id = id
+            self.name = name
+            self.fingerprint = fingerprint
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.alg = .hmacSha256
+        }
+
+        private init(id: String, name: String, alg: Auth0.NetworkAclKey.Alg, fingerprint: String, createdAt: String, updatedAt: String) {
+            self.id = id
+            self.name = name
+            self.alg = alg
+            self.fingerprint = fingerprint
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
         }
     }
 }
 
-extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct RevokedSigningKeysResponseContent: Hashable, Sendable, JSON.Coded {
-        public var cert: String
-        public var kid: String
-        @Rest
-        public var additional: [String: JSON]
+extension Auth0.NetworkAclKey.Alg {
+    public var description: String { rawValue }
+}
 
-        public init(cert: String, kid: String, additional: [String: JSON] = [:]) {
-            self.cert = cert
-            self.kid = kid
-            self.additional = additional
-        }
+extension Auth0.NetworkAclKey {
+    public enum Alg: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case hmacSha256 = "hmac-sha256"
     }
 }

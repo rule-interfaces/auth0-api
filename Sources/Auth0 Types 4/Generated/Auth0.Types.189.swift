@@ -5,13 +5,61 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormFlowConfig: Hashable, Sendable, JSON.Coded {
-        public var flowId: String
-        public var nextNode: Auth0.FormNodePointer?
+    public struct FlowActionXmlParseXml: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Auth0.FlowActionXmlParseXml.TypeValue
+        public let action: Auth0.FlowActionXmlParseXml.Action
+        public var params: Auth0.FlowActionXmlParseXmlParams
+        public var alias: String?
+        public var allowFailure: Bool?
+        public var maskOutput: Bool?
 
-        public init(flowId: String, nextNode: Auth0.FormNodePointer? = nil) {
-            self.flowId = flowId
-            self.nextNode = nextNode
+        public init(id: String, params: Auth0.FlowActionXmlParseXmlParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+            self.id = id
+            self.params = params
+            self.alias = alias
+            self.allowFailure = allowFailure
+            self.maskOutput = maskOutput
+            self.type = .xml
+            self.action = .parseXml
         }
+
+        private init(
+            id: String,
+            type: Auth0.FlowActionXmlParseXml.TypeValue,
+            action: Auth0.FlowActionXmlParseXml.Action,
+            params: Auth0.FlowActionXmlParseXmlParams,
+            alias: String?,
+            allowFailure: Bool?,
+            maskOutput: Bool?
+        ) {
+            self.id = id
+            self.type = type
+            self.action = action
+            self.params = params
+            self.alias = alias
+            self.allowFailure = allowFailure
+            self.maskOutput = maskOutput
+        }
+    }
+}
+
+extension Auth0.FlowActionXmlParseXml.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Auth0.FlowActionXmlParseXml.Action {
+    public var description: String { rawValue }
+}
+
+extension Auth0.FlowActionXmlParseXml {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case xml = "XML"
+    }
+}
+
+extension Auth0.FlowActionXmlParseXml {
+    public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case parseXml = "PARSE_XML"
     }
 }

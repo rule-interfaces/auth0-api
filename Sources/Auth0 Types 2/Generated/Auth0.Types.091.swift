@@ -4,28 +4,26 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GetSupplementalSignalsResponseContent: Hashable, Sendable, JSON.Coded {
-        public var akamaiEnabled: Bool?
-        @Rest
-        public var additional: [String: JSON]
+    public struct ThirdPartyClientAccessConfig: Hashable, Sendable, JSON.Coded {
+        public var allowConfiguration: Bool
 
-        public init(akamaiEnabled: Bool? = nil, additional: [String: JSON] = [:]) {
-            self.akamaiEnabled = akamaiEnabled
-            self.additional = additional
+        public init(allowConfiguration: Bool) {
+            self.allowConfiguration = allowConfiguration
         }
     }
 }
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PatchSupplementalSignalsResponseContent: Hashable, Sendable, JSON.Coded {
-        public var akamaiEnabled: Bool?
-        @Rest
-        public var additional: [String: JSON]
+    public struct SelfServiceProfileSsoTicketEnabledFeatures: Hashable, Sendable, JSON.Coded {
+        public var sso: Bool?
+        public var domainVerification: Bool?
+        public var provisioning: Bool?
 
-        public init(akamaiEnabled: Bool? = nil, additional: [String: JSON] = [:]) {
-            self.akamaiEnabled = akamaiEnabled
-            self.additional = additional
+        public init(sso: Bool? = nil, domainVerification: Bool? = nil, provisioning: Bool? = nil) {
+            self.sso = sso
+            self.domainVerification = domainVerification
+            self.provisioning = provisioning
         }
     }
 }

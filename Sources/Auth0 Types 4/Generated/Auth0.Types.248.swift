@@ -5,17 +5,17 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormWidgetGMapsAddress: Hashable, Sendable, JSON.Coded {
+    public struct FormWidgetAuth0VerifiableCredentials: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let category: Auth0.FormWidgetGMapsAddress.Category
-        public let type: Auth0.FormWidgetGMapsAddress.TypeValue
-        public var config: Auth0.FormWidgetGMapsAddressConfig
+        public let category: Auth0.FormWidgetAuth0VerifiableCredentials.Category
+        public let type: Auth0.FormWidgetAuth0VerifiableCredentials.TypeValue
+        public var config: Auth0.FormWidgetAuth0VerifiableCredentialsConfig
         public var label: String?
         public var hint: String?
         public var required: Bool?
         public var sensitive: Bool?
 
-        public init(id: String, config: Auth0.FormWidgetGMapsAddressConfig, label: String? = nil, hint: String? = nil, required: Bool? = nil, sensitive: Bool? = nil) {
+        public init(id: String, config: Auth0.FormWidgetAuth0VerifiableCredentialsConfig, label: String? = nil, hint: String? = nil, required: Bool? = nil, sensitive: Bool? = nil) {
             self.id = id
             self.config = config
             self.label = label
@@ -23,14 +23,14 @@ extension Auth0 {
             self.required = required
             self.sensitive = sensitive
             self.category = .widget
-            self.type = .gmapsAddress
+            self.type = .auth0VerifiableCredentials
         }
 
         private init(
             id: String,
-            category: Auth0.FormWidgetGMapsAddress.Category,
-            type: Auth0.FormWidgetGMapsAddress.TypeValue,
-            config: Auth0.FormWidgetGMapsAddressConfig,
+            category: Auth0.FormWidgetAuth0VerifiableCredentials.Category,
+            type: Auth0.FormWidgetAuth0VerifiableCredentials.TypeValue,
+            config: Auth0.FormWidgetAuth0VerifiableCredentialsConfig,
             label: String?,
             hint: String?,
             required: Bool?,
@@ -48,22 +48,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FormWidgetGMapsAddress.Category {
+extension Auth0.FormWidgetAuth0VerifiableCredentials.Category {
     public var description: String { rawValue }
 }
 
-extension Auth0.FormWidgetGMapsAddress.TypeValue {
+extension Auth0.FormWidgetAuth0VerifiableCredentials.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FormWidgetGMapsAddress {
+extension Auth0.FormWidgetAuth0VerifiableCredentials {
     public enum Category: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case widget = "WIDGET"
     }
 }
 
-extension Auth0.FormWidgetGMapsAddress {
+extension Auth0.FormWidgetAuth0VerifiableCredentials {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case gmapsAddress = "GMAPS_ADDRESS"
+        case auth0VerifiableCredentials = "AUTH0_VERIFIABLE_CREDENTIALS"
     }
 }

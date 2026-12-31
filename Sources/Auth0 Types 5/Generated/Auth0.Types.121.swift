@@ -1,65 +1,42 @@
 public import Auth0_Types_1
+public import Auth0_Types_2
 public import Auth0_Types_4
 public import JSON
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionWhatsappSendMessage: Hashable, Sendable, JSON.Coded {
+    public struct FormFlow: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionWhatsappSendMessage.TypeValue
-        public let action: Auth0.FlowActionWhatsappSendMessage.Action
-        public var params: Auth0.FlowActionWhatsappSendMessageParams
+        public let type: Auth0.FormFlow.TypeValue
+        public var config: Auth0.FormFlowConfig
+        public var coordinates: Auth0.FormNodeCoordinates?
         public var alias: String?
-        public var allowFailure: Bool?
-        public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionWhatsappSendMessageParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, config: Auth0.FormFlowConfig, coordinates: Auth0.FormNodeCoordinates? = nil, alias: String? = nil) {
             self.id = id
-            self.params = params
+            self.config = config
+            self.coordinates = coordinates
             self.alias = alias
-            self.allowFailure = allowFailure
-            self.maskOutput = maskOutput
-            self.type = .whatsapp
-            self.action = .sendMessage
+            self.type = .flow
         }
 
-        private init(
-            id: String,
-            type: Auth0.FlowActionWhatsappSendMessage.TypeValue,
-            action: Auth0.FlowActionWhatsappSendMessage.Action,
-            params: Auth0.FlowActionWhatsappSendMessageParams,
-            alias: String?,
-            allowFailure: Bool?,
-            maskOutput: Bool?
-        ) {
+        private init(id: String, type: Auth0.FormFlow.TypeValue, config: Auth0.FormFlowConfig, coordinates: Auth0.FormNodeCoordinates?, alias: String?) {
             self.id = id
             self.type = type
-            self.action = action
-            self.params = params
+            self.config = config
+            self.coordinates = coordinates
             self.alias = alias
-            self.allowFailure = allowFailure
-            self.maskOutput = maskOutput
         }
     }
 }
 
-extension Auth0.FlowActionWhatsappSendMessage.TypeValue {
+extension Auth0.FormFlow.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionWhatsappSendMessage.Action {
-    public var description: String { rawValue }
-}
-
-extension Auth0.FlowActionWhatsappSendMessage {
+extension Auth0.FormFlow {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case whatsapp = "WHATSAPP"
-    }
-}
-
-extension Auth0.FlowActionWhatsappSendMessage {
-    public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case sendMessage = "SEND_MESSAGE"
+        case flow = "FLOW"
     }
 }

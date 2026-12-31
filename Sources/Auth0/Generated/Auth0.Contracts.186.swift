@@ -1,5 +1,4 @@
 public import Auth0_Contracts_3
-public import Auth0_Types
 public import Auth0_Types_4
 
 extension Auth0.Path.Organizations.Item {

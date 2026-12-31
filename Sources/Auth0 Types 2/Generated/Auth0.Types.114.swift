@@ -4,24 +4,46 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TwilioProviderCredentials: Hashable, Sendable, JSON.Coded {
-        public var authToken: String
+    public struct TwilioProviderConfiguration: Hashable, Sendable, JSON.Coded {
+        public var sid: String
+        public var deliveryMethods: [Auth0.TwilioProviderConfiguration.DeliveryMethods]
+        public var defaultFrom: String?
+        public var mssid: String?
 
-        public init(authToken: String) {
-            self.authToken = authToken
+        public init(sid: String, deliveryMethods: [Auth0.TwilioProviderConfiguration.DeliveryMethods], defaultFrom: String? = nil, mssid: String? = nil) {
+            self.sid = sid
+            self.deliveryMethods = deliveryMethods
+            self.defaultFrom = defaultFrom
+            self.mssid = mssid
         }
     }
 }
 
-extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct PhoneTemplateBody: Hashable, Sendable, JSON.Coded {
-        public var text: String?
-        public var voice: String?
+extension Auth0.TwilioProviderConfiguration.DeliveryMethods {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "text": .text
+            case "voice": .voice
+            default: .other(rawValue)
+            }
+    }
 
-        public init(text: String? = nil, voice: String? = nil) {
-            self.text = text
-            self.voice = voice
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .text: "text"
+        case .voice: "voice"
+        case .other(let value): value
         }
+    }
+}
+
+extension Auth0.TwilioProviderConfiguration {
+    public enum DeliveryMethods: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case text
+        case voice
+        case other(String)
     }
 }

@@ -3,7 +3,6 @@ public import Auth0_Types_1
 public import Auth0_Types_2
 public import Auth0_Types_3
 public import Auth0_Types_4
-public import Auth0_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -140,12 +139,13 @@ extension Auth0Contracts1.Connections.Request {
         public var isDomainConnection: Bool?
         public var showAsButton: Bool?
         public var realms: [String]?
-        public var metadata: [String: String]?
+        public var metadata: [String: String?]?
         public var authentication: Auth0.ConnectionAuthenticationPurpose?
         public var connectedAccounts: Auth0.ConnectionConnectedAccountsPurpose?
         public var crossAppAccessRequestingApp: Auth0.CrossAppAccessRequestingApp?
         public var crossAppAccessResourceApp: Auth0.CreateCrossAppAccessResourceApp?
 
+        @inline(never)
         public init(
             name: String,
             strategy: Auth0Contracts1.Connections.Request.Create.Strategy,
@@ -155,7 +155,7 @@ extension Auth0Contracts1.Connections.Request {
             isDomainConnection: Bool? = nil,
             showAsButton: Bool? = nil,
             realms: [String]? = nil,
-            metadata: [String: String]? = nil,
+            metadata: [String: String?]? = nil,
             authentication: Auth0.ConnectionAuthenticationPurpose? = nil,
             connectedAccounts: Auth0.ConnectionConnectedAccountsPurpose? = nil,
             crossAppAccessRequestingApp: Auth0.CrossAppAccessRequestingApp? = nil,
@@ -200,12 +200,13 @@ extension Auth0Contracts1.Connections.Request {
         public var isDomainConnection: Bool?
         public var showAsButton: Bool?
         public var realms: [String]?
-        public var metadata: [String: String]?
+        public var metadata: [String: String?]?
         public var authentication: Auth0.ConnectionAuthenticationPurpose?
         public var connectedAccounts: Auth0.ConnectionConnectedAccountsPurpose?
         public var crossAppAccessRequestingApp: Auth0.CrossAppAccessRequestingApp?
         public var crossAppAccessResourceApp: Auth0.UpdateCrossAppAccessResourceApp?
 
+        @inline(never)
         public init(
             displayName: String? = nil,
             options: Auth0.UpdateConnectionOptions? = nil,
@@ -213,7 +214,7 @@ extension Auth0Contracts1.Connections.Request {
             isDomainConnection: Bool? = nil,
             showAsButton: Bool? = nil,
             realms: [String]? = nil,
-            metadata: [String: String]? = nil,
+            metadata: [String: String?]? = nil,
             authentication: Auth0.ConnectionAuthenticationPurpose? = nil,
             connectedAccounts: Auth0.ConnectionConnectedAccountsPurpose? = nil,
             crossAppAccessRequestingApp: Auth0.CrossAppAccessRequestingApp? = nil,

@@ -5,37 +5,54 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionStripeCreateCustomerParams: Hashable, Sendable, JSON.Coded {
-        public var connectionId: String
-        public var taxId: Auth0.FlowActionStripeTaxId?
-        public var name: String?
-        public var description: String?
-        public var email: String?
-        public var phone: String?
-        public var taxExempt: String?
-        public var address: Auth0.FlowActionStripeAddress?
-        public var metadata: [String: String]?
+    public struct FlowActionSlackPostMessageParamsAttachment: Hashable, Sendable, JSON.Coded {
+        public var color: Auth0.FlowActionSlackPostMessageParamsAttachment.Color?
+        public var pretext: String?
+        public var text: String?
+        public var fields: [Auth0.FlowActionSlackPostMessageParamsAttachmentField]?
 
         public init(
-            connectionId: String,
-            taxId: Auth0.FlowActionStripeTaxId? = nil,
-            name: String? = nil,
-            description: String? = nil,
-            email: String? = nil,
-            phone: String? = nil,
-            taxExempt: String? = nil,
-            address: Auth0.FlowActionStripeAddress? = nil,
-            metadata: [String: String]? = nil
+            color: Auth0.FlowActionSlackPostMessageParamsAttachment.Color? = nil,
+            pretext: String? = nil,
+            text: String? = nil,
+            fields: [Auth0.FlowActionSlackPostMessageParamsAttachmentField]? = nil
         ) {
-            self.connectionId = connectionId
-            self.taxId = taxId
-            self.name = name
-            self.description = description
-            self.email = email
-            self.phone = phone
-            self.taxExempt = taxExempt
-            self.address = address
-            self.metadata = metadata
+            self.color = color
+            self.pretext = pretext
+            self.text = text
+            self.fields = fields
         }
+    }
+}
+
+extension Auth0.FlowActionSlackPostMessageParamsAttachment.Color {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "GOOD": .good
+            case "WARNING": .warning
+            case "DANGER": .danger
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .good: "GOOD"
+        case .warning: "WARNING"
+        case .danger: "DANGER"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Auth0.FlowActionSlackPostMessageParamsAttachment {
+    public enum Color: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case good
+        case warning
+        case danger
+        case other(String)
     }
 }

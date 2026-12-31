@@ -5,18 +5,18 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateFlowsVaultConnectionTwilioApiKey: Hashable, Sendable, JSON.Coded {
+    public struct CreateFlowsVaultConnectionWhatsappToken: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public let appId: Auth0.CreateFlowsVaultConnectionTwilioApiKey.AppId
-        public var setup: Auth0.FlowsVaultConnectioSetupTwilioApiKey
+        public let appId: Auth0.CreateFlowsVaultConnectionWhatsappToken.AppId
+        public var setup: Auth0.FlowsVaultConnectioSetupToken
 
-        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupTwilioApiKey) {
+        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupToken) {
             self.name = name
             self.setup = setup
-            self.appId = .twilio
+            self.appId = .whatsapp
         }
 
-        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionTwilioApiKey.AppId, setup: Auth0.FlowsVaultConnectioSetupTwilioApiKey) {
+        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionWhatsappToken.AppId, setup: Auth0.FlowsVaultConnectioSetupToken) {
             self.name = name
             self.appId = appId
             self.setup = setup
@@ -24,12 +24,12 @@ extension Auth0 {
     }
 }
 
-extension Auth0.CreateFlowsVaultConnectionTwilioApiKey.AppId {
+extension Auth0.CreateFlowsVaultConnectionWhatsappToken.AppId {
     public var description: String { rawValue }
 }
 
-extension Auth0.CreateFlowsVaultConnectionTwilioApiKey {
+extension Auth0.CreateFlowsVaultConnectionWhatsappToken {
     public enum AppId: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case twilio = "TWILIO"
+        case whatsapp = "WHATSAPP"
     }
 }

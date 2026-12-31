@@ -43,7 +43,7 @@ extension Auth0Contracts3.Jobs.VerificationEmail {
 }
 
 extension Auth0Contracts3.Jobs.VerificationEmail.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var auth0CustomDomain: String?
 
         public init(auth0CustomDomain: String? = nil) {

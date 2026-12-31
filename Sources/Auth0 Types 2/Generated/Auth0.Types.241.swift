@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionAuth0MakeCallParams: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionAuth0SendSmsParams: Hashable, Sendable, JSON.Coded {
         public var to: String
         public var message: String
         public var from: String?

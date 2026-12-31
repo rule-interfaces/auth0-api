@@ -1,84 +1,83 @@
 public import Auth0_Types_1
-public import Auth0_Types_2
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateEventStreamTestEventResponseContent: Hashable, Sendable, JSON.Coded {
+    public struct CreateExperimentResponseContent: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var eventStreamId: String
-        public let status: Auth0.CreateEventStreamTestEventResponseContent.Status
-        public var eventType: Auth0.CreateEventStreamTestEventResponseContent.EventType
-        public var attempts: [Auth0.EventStreamDeliveryAttempt]
-        public var event: Auth0.EventStreamCloudEvent?
+        public var name: String
+        public var featureFlagId: String
+        public var authenticationFlow: String
+        public var allocationStrategy: Auth0.CreateExperimentResponseContent.AllocationStrategy
+        public var status: Auth0.CreateExperimentResponseContent.Status
+        public var isValid: Bool
+        public var allocations: [Auth0.AllocationItem]
+        public var editableFields: [String]
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var description: String?
+        public var featureFlagName: String?
+        public var defaultConfig: Auth0.CreateExperimentResponseContent.DefaultConfig?
+        public var featureFlagSnapshot: JSON?
+        public var levels: [Int64]?
+        public var currentLevel: Int64?
+        public var startedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var endedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(
             id: String,
-            eventStreamId: String,
-            eventType: Auth0.CreateEventStreamTestEventResponseContent.EventType,
-            attempts: [Auth0.EventStreamDeliveryAttempt],
-            event: Auth0.EventStreamCloudEvent? = nil
+            name: String,
+            featureFlagId: String,
+            authenticationFlow: String,
+            allocationStrategy: Auth0.CreateExperimentResponseContent.AllocationStrategy,
+            status: Auth0.CreateExperimentResponseContent.Status,
+            isValid: Bool,
+            allocations: [Auth0.AllocationItem],
+            editableFields: [String],
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            description: String? = nil,
+            featureFlagName: String? = nil,
+            defaultConfig: Auth0.CreateExperimentResponseContent.DefaultConfig? = nil,
+            featureFlagSnapshot: JSON? = nil,
+            levels: [Int64]? = nil,
+            currentLevel: Int64? = nil,
+            startedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            endedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {
             self.id = id
-            self.eventStreamId = eventStreamId
-            self.eventType = eventType
-            self.attempts = attempts
-            self.event = event
-            self.status = .failed
-        }
-
-        private init(
-            id: String,
-            eventStreamId: String,
-            status: Auth0.CreateEventStreamTestEventResponseContent.Status,
-            eventType: Auth0.CreateEventStreamTestEventResponseContent.EventType,
-            attempts: [Auth0.EventStreamDeliveryAttempt],
-            event: Auth0.EventStreamCloudEvent?
-        ) {
-            self.id = id
-            self.eventStreamId = eventStreamId
+            self.name = name
+            self.featureFlagId = featureFlagId
+            self.authenticationFlow = authenticationFlow
+            self.allocationStrategy = allocationStrategy
             self.status = status
-            self.eventType = eventType
-            self.attempts = attempts
-            self.event = event
+            self.isValid = isValid
+            self.allocations = allocations
+            self.editableFields = editableFields
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.description = description
+            self.featureFlagName = featureFlagName
+            self.defaultConfig = defaultConfig
+            self.featureFlagSnapshot = featureFlagSnapshot
+            self.levels = levels
+            self.currentLevel = currentLevel
+            self.startedAt = startedAt
+            self.endedAt = endedAt
         }
     }
 }
 
-extension Auth0.CreateEventStreamTestEventResponseContent.Status {
-    public var description: String { rawValue }
-}
-
-extension Auth0.CreateEventStreamTestEventResponseContent.EventType {
+extension Auth0.CreateExperimentResponseContent.AllocationStrategy {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "connection.created": .connectionCreated
-            case "connection.deleted": .connectionDeleted
-            case "connection.updated": .connectionUpdated
-            case "group.created": .groupCreated
-            case "group.deleted": .groupDeleted
-            case "group.member.added": .groupMemberAdded
-            case "group.member.deleted": .groupMemberDeleted
-            case "group.role.assigned": .groupRoleAssigned
-            case "group.role.deleted": .groupRoleDeleted
-            case "group.updated": .groupUpdated
-            case "organization.connection.added": .organizationConnectionAdded
-            case "organization.connection.removed": .organizationConnectionRemoved
-            case "organization.connection.updated": .organizationConnectionUpdated
-            case "organization.created": .organizationCreated
-            case "organization.deleted": .organizationDeleted
-            case "organization.group.role.assigned": .organizationGroupRoleAssigned
-            case "organization.group.role.deleted": .organizationGroupRoleDeleted
-            case "organization.member.added": .organizationMemberAdded
-            case "organization.member.deleted": .organizationMemberDeleted
-            case "organization.member.role.assigned": .organizationMemberRoleAssigned
-            case "organization.member.role.deleted": .organizationMemberRoleDeleted
-            case "organization.updated": .organizationUpdated
-            case "user.created": .userCreated
-            case "user.deleted": .userDeleted
-            case "user.updated": .userUpdated
+            case "percentage": .percentage
+            case "segment": .segment
             default: .other(rawValue)
             }
     }
@@ -87,69 +86,84 @@ extension Auth0.CreateEventStreamTestEventResponseContent.EventType {
 
     public var description: String {
         switch self {
-        case .connectionCreated: "connection.created"
-        case .connectionDeleted: "connection.deleted"
-        case .connectionUpdated: "connection.updated"
-        case .groupCreated: "group.created"
-        case .groupDeleted: "group.deleted"
-        case .groupMemberAdded: "group.member.added"
-        case .groupMemberDeleted: "group.member.deleted"
-        case .groupRoleAssigned: "group.role.assigned"
-        case .groupRoleDeleted: "group.role.deleted"
-        case .groupUpdated: "group.updated"
-        case .organizationConnectionAdded: "organization.connection.added"
-        case .organizationConnectionRemoved: "organization.connection.removed"
-        case .organizationConnectionUpdated: "organization.connection.updated"
-        case .organizationCreated: "organization.created"
-        case .organizationDeleted: "organization.deleted"
-        case .organizationGroupRoleAssigned: "organization.group.role.assigned"
-        case .organizationGroupRoleDeleted: "organization.group.role.deleted"
-        case .organizationMemberAdded: "organization.member.added"
-        case .organizationMemberDeleted: "organization.member.deleted"
-        case .organizationMemberRoleAssigned: "organization.member.role.assigned"
-        case .organizationMemberRoleDeleted: "organization.member.role.deleted"
-        case .organizationUpdated: "organization.updated"
-        case .userCreated: "user.created"
-        case .userDeleted: "user.deleted"
-        case .userUpdated: "user.updated"
+        case .percentage: "percentage"
+        case .segment: "segment"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.CreateEventStreamTestEventResponseContent {
-    public enum Status: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case failed
+extension Auth0.CreateExperimentResponseContent.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "draft": .draft
+            case "active": .active
+            case "paused": .paused
+            case "completed": .completed
+            case "archived": .archived
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .draft: "draft"
+        case .active: "active"
+        case .paused: "paused"
+        case .completed: "completed"
+        case .archived: "archived"
+        case .other(let value): value
+        }
     }
 }
 
-extension Auth0.CreateEventStreamTestEventResponseContent {
-    public enum EventType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case connectionCreated
-        case connectionDeleted
-        case connectionUpdated
-        case groupCreated
-        case groupDeleted
-        case groupMemberAdded
-        case groupMemberDeleted
-        case groupRoleAssigned
-        case groupRoleDeleted
-        case groupUpdated
-        case organizationConnectionAdded
-        case organizationConnectionRemoved
-        case organizationConnectionUpdated
-        case organizationCreated
-        case organizationDeleted
-        case organizationGroupRoleAssigned
-        case organizationGroupRoleDeleted
-        case organizationMemberAdded
-        case organizationMemberDeleted
-        case organizationMemberRoleAssigned
-        case organizationMemberRoleDeleted
-        case organizationUpdated
-        case userCreated
-        case userDeleted
-        case userUpdated
+extension Auth0.CreateExperimentResponseContent.DefaultConfig {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "tenant": .tenant
+            case "flag": .flag
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .tenant: "tenant"
+        case .flag: "flag"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Auth0.CreateExperimentResponseContent {
+    public enum AllocationStrategy: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case percentage
+        case segment
+        case other(String)
+    }
+}
+
+extension Auth0.CreateExperimentResponseContent {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case draft
+        case active
+        case paused
+        case completed
+        case archived
+        case other(String)
+    }
+}
+
+extension Auth0.CreateExperimentResponseContent {
+    public enum DefaultConfig: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case tenant
+        case flag
         case other(String)
     }
 }

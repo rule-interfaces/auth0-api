@@ -7,40 +7,31 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ActionModuleListItem: Hashable, Sendable, JSON.Coded {
+    public struct ActionModuleVersion: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var name: String?
+        public var moduleId: String?
+        public var versionNumber: Int64?
         public var code: String?
-        public var dependencies: [Auth0.ActionModuleDependency]?
         public var secrets: [Auth0.ActionModuleSecret]?
-        public var actionsUsingModuleTotal: Int64?
-        public var allChangesPublished: Bool?
-        public var latestVersionNumber: Int64?
+        public var dependencies: [Auth0.ActionModuleDependency]?
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(
             id: String? = nil,
-            name: String? = nil,
+            moduleId: String? = nil,
+            versionNumber: Int64? = nil,
             code: String? = nil,
-            dependencies: [Auth0.ActionModuleDependency]? = nil,
             secrets: [Auth0.ActionModuleSecret]? = nil,
-            actionsUsingModuleTotal: Int64? = nil,
-            allChangesPublished: Bool? = nil,
-            latestVersionNumber: Int64? = nil,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+            dependencies: [Auth0.ActionModuleDependency]? = nil,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {
             self.id = id
-            self.name = name
+            self.moduleId = moduleId
+            self.versionNumber = versionNumber
             self.code = code
-            self.dependencies = dependencies
             self.secrets = secrets
-            self.actionsUsingModuleTotal = actionsUsingModuleTotal
-            self.allChangesPublished = allChangesPublished
-            self.latestVersionNumber = latestVersionNumber
+            self.dependencies = dependencies
             self.createdAt = createdAt
-            self.updatedAt = updatedAt
         }
     }
 }

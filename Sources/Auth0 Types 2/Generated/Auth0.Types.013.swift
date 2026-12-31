@@ -4,16 +4,16 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateClientGrantResponseContent: Hashable, Sendable, JSON.Coded {
+    public struct GetClientGrantResponseContent: Hashable, Sendable, JSON.Coded {
         public var id: String?
         public var clientId: String?
         public var audience: String?
         public var scope: [String]?
-        public var organizationUsage: Auth0.UpdateClientGrantResponseContent.OrganizationUsage?
+        public var organizationUsage: Auth0.GetClientGrantResponseContent.OrganizationUsage?
         public var allowAnyOrganization: Bool?
         public var defaultFor: String?
         public var isSystem: Bool?
-        public var subjectType: Auth0.UpdateClientGrantResponseContent.SubjectType?
+        public var subjectType: Auth0.GetClientGrantResponseContent.SubjectType?
         public var authorizationDetailsTypes: [String]?
         public var allowAllScopes: Bool?
 
@@ -22,11 +22,11 @@ extension Auth0 {
             clientId: String? = nil,
             audience: String? = nil,
             scope: [String]? = nil,
-            organizationUsage: Auth0.UpdateClientGrantResponseContent.OrganizationUsage? = nil,
+            organizationUsage: Auth0.GetClientGrantResponseContent.OrganizationUsage? = nil,
             allowAnyOrganization: Bool? = nil,
             defaultFor: String? = nil,
             isSystem: Bool? = nil,
-            subjectType: Auth0.UpdateClientGrantResponseContent.SubjectType? = nil,
+            subjectType: Auth0.GetClientGrantResponseContent.SubjectType? = nil,
             authorizationDetailsTypes: [String]? = nil,
             allowAllScopes: Bool? = nil
         ) {
@@ -45,7 +45,7 @@ extension Auth0 {
     }
 }
 
-extension Auth0.UpdateClientGrantResponseContent.OrganizationUsage {
+extension Auth0.GetClientGrantResponseContent.OrganizationUsage {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -68,7 +68,7 @@ extension Auth0.UpdateClientGrantResponseContent.OrganizationUsage {
     }
 }
 
-extension Auth0.UpdateClientGrantResponseContent.SubjectType {
+extension Auth0.GetClientGrantResponseContent.SubjectType {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -91,7 +91,7 @@ extension Auth0.UpdateClientGrantResponseContent.SubjectType {
     }
 }
 
-extension Auth0.UpdateClientGrantResponseContent {
+extension Auth0.GetClientGrantResponseContent {
     public enum OrganizationUsage: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case deny
         case allow
@@ -100,7 +100,7 @@ extension Auth0.UpdateClientGrantResponseContent {
     }
 }
 
-extension Auth0.UpdateClientGrantResponseContent {
+extension Auth0.GetClientGrantResponseContent {
     public enum SubjectType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case client
         case user

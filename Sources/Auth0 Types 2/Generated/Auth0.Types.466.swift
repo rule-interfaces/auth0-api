@@ -4,43 +4,13 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormFieldFileConfigStorage: Hashable, Sendable, JSON.Coded {
-        public var type: Auth0.FormFieldFileConfigStorage.TypeValue
-        @Rest
-        public var additional: [String: JSON]
+    public struct FormFieldDropdownConfigOption: Hashable, Sendable, JSON.Coded {
+        public var value: String
+        public var label: String
 
-        public init(type: Auth0.FormFieldFileConfigStorage.TypeValue, additional: [String: JSON] = [:]) {
-            self.type = type
-            self.additional = additional
+        public init(value: String, label: String) {
+            self.value = value
+            self.label = label
         }
-    }
-}
-
-extension Auth0.FormFieldFileConfigStorage.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "MANAGED": .managed
-            case "CUSTOM": .custom
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .managed: "MANAGED"
-        case .custom: "CUSTOM"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.FormFieldFileConfigStorage {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case managed
-        case custom
-        case other(String)
     }
 }

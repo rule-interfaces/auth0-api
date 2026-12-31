@@ -5,18 +5,15 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionHubspotUpsertContactParams: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionHubspotEnrollContactParams: Hashable, Sendable, JSON.Coded {
         public var connectionId: String
         public var email: String
-        public var properties: [Auth0.FlowActionHubspotUpsertContactParamsProperty]?
-        @Rest
-        public var additional: [String: JSON]
+        public var workflowId: Auth0.FlowActionHubspotEnrollContactParamsWorkflowId
 
-        public init(connectionId: String, email: String, properties: [Auth0.FlowActionHubspotUpsertContactParamsProperty]? = nil, additional: [String: JSON] = [:]) {
+        public init(connectionId: String, email: String, workflowId: Auth0.FlowActionHubspotEnrollContactParamsWorkflowId) {
             self.connectionId = connectionId
             self.email = email
-            self.properties = properties
-            self.additional = additional
+            self.workflowId = workflowId
         }
     }
 }

@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionAuth0GetUser: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionAuth0CreateUser: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionAuth0GetUser.TypeValue
-        public let action: Auth0.FlowActionAuth0GetUser.Action
-        public var params: Auth0.FlowActionAuth0GetUserParams
+        public let type: Auth0.FlowActionAuth0CreateUser.TypeValue
+        public let action: Auth0.FlowActionAuth0CreateUser.Action
+        public var params: Auth0.FlowActionAuth0CreateUserParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionAuth0GetUserParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionAuth0CreateUserParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
             self.type = .auth0
-            self.action = .getUser
+            self.action = .createUser
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionAuth0GetUser.TypeValue,
-            action: Auth0.FlowActionAuth0GetUser.Action,
-            params: Auth0.FlowActionAuth0GetUserParams,
+            type: Auth0.FlowActionAuth0CreateUser.TypeValue,
+            action: Auth0.FlowActionAuth0CreateUser.Action,
+            params: Auth0.FlowActionAuth0CreateUserParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionAuth0GetUser.TypeValue {
+extension Auth0.FlowActionAuth0CreateUser.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionAuth0GetUser.Action {
+extension Auth0.FlowActionAuth0CreateUser.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionAuth0GetUser {
+extension Auth0.FlowActionAuth0CreateUser {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case auth0 = "AUTH0"
     }
 }
 
-extension Auth0.FlowActionAuth0GetUser {
+extension Auth0.FlowActionAuth0CreateUser {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case getUser = "GET_USER"
+        case createUser = "CREATE_USER"
     }
 }

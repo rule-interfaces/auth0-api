@@ -7,10 +7,10 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ImportEncryptionKeyResponseContent: Hashable, Sendable, JSON.Coded {
+    public struct GetEncryptionKeyResponseContent: Hashable, Sendable, JSON.Coded {
         public var kid: String
-        public var type: Auth0.ImportEncryptionKeyResponseContent.TypeValue
-        public var state: Auth0.ImportEncryptionKeyResponseContent.State
+        public var type: Auth0.GetEncryptionKeyResponseContent.TypeValue
+        public var state: Auth0.GetEncryptionKeyResponseContent.State
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var parentKid: String?
@@ -18,8 +18,8 @@ extension Auth0 {
 
         public init(
             kid: String,
-            type: Auth0.ImportEncryptionKeyResponseContent.TypeValue,
-            state: Auth0.ImportEncryptionKeyResponseContent.State,
+            type: Auth0.GetEncryptionKeyResponseContent.TypeValue,
+            state: Auth0.GetEncryptionKeyResponseContent.State,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             parentKid: String? = nil,
@@ -36,7 +36,7 @@ extension Auth0 {
     }
 }
 
-extension Auth0.ImportEncryptionKeyResponseContent.TypeValue {
+extension Auth0.GetEncryptionKeyResponseContent.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -61,7 +61,7 @@ extension Auth0.ImportEncryptionKeyResponseContent.TypeValue {
     }
 }
 
-extension Auth0.ImportEncryptionKeyResponseContent.State {
+extension Auth0.GetEncryptionKeyResponseContent.State {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -86,7 +86,7 @@ extension Auth0.ImportEncryptionKeyResponseContent.State {
     }
 }
 
-extension Auth0.ImportEncryptionKeyResponseContent {
+extension Auth0.GetEncryptionKeyResponseContent {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case customerProvidedRootKey
         case environmentRootKey
@@ -96,7 +96,7 @@ extension Auth0.ImportEncryptionKeyResponseContent {
     }
 }
 
-extension Auth0.ImportEncryptionKeyResponseContent {
+extension Auth0.GetEncryptionKeyResponseContent {
     public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case preActivation
         case active

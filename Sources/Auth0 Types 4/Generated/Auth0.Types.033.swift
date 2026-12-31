@@ -18,7 +18,7 @@ extension Auth0 {
         public var isDefault: Bool?
         public var customClientIpHeader: String?
         public var tlsPolicy: String?
-        public var domainMetadata: [String: String]?
+        public var domainMetadata: [String: String?]?
         public var certificate: Auth0.DomainCertificate?
         public var relyingPartyIdentifier: Coder::Coder.Text<Domain::Domain>?
 
@@ -32,7 +32,7 @@ extension Auth0 {
             isDefault: Bool? = nil,
             customClientIpHeader: String? = nil,
             tlsPolicy: String? = nil,
-            domainMetadata: [String: String]? = nil,
+            domainMetadata: [String: String?]? = nil,
             certificate: Auth0.DomainCertificate? = nil,
             relyingPartyIdentifier: Coder::Coder.Text<Domain::Domain>? = nil
         ) {

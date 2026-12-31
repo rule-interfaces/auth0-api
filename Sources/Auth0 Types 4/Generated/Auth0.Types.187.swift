@@ -5,75 +5,61 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionWhatsappSendMessageParams: Hashable, Sendable, JSON.Coded {
-        public var connectionId: String
-        public var senderId: String
-        public var recipientNumber: String
-        public var type: Auth0.FlowActionWhatsappSendMessageParams.TypeValue
-        public var payload: Auth0.FlowActionWhatsappSendMessageParamsPayload
+    public struct FlowActionTwilioSendSms: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Auth0.FlowActionTwilioSendSms.TypeValue
+        public let action: Auth0.FlowActionTwilioSendSms.Action
+        public var params: Auth0.FlowActionTwilioSendSmsParams
+        public var alias: String?
+        public var allowFailure: Bool?
+        public var maskOutput: Bool?
 
-        public init(
-            connectionId: String,
-            senderId: String,
-            recipientNumber: String,
-            type: Auth0.FlowActionWhatsappSendMessageParams.TypeValue,
-            payload: Auth0.FlowActionWhatsappSendMessageParamsPayload
+        public init(id: String, params: Auth0.FlowActionTwilioSendSmsParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+            self.id = id
+            self.params = params
+            self.alias = alias
+            self.allowFailure = allowFailure
+            self.maskOutput = maskOutput
+            self.type = .twilio
+            self.action = .sendSms
+        }
+
+        private init(
+            id: String,
+            type: Auth0.FlowActionTwilioSendSms.TypeValue,
+            action: Auth0.FlowActionTwilioSendSms.Action,
+            params: Auth0.FlowActionTwilioSendSmsParams,
+            alias: String?,
+            allowFailure: Bool?,
+            maskOutput: Bool?
         ) {
-            self.connectionId = connectionId
-            self.senderId = senderId
-            self.recipientNumber = recipientNumber
+            self.id = id
             self.type = type
-            self.payload = payload
+            self.action = action
+            self.params = params
+            self.alias = alias
+            self.allowFailure = allowFailure
+            self.maskOutput = maskOutput
         }
     }
 }
 
-extension Auth0.FlowActionWhatsappSendMessageParams.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "AUDIO": .audio
-            case "CONTACTS": .contacts
-            case "DOCUMENT": .document
-            case "IMAGE": .image
-            case "INTERACTIVE": .interactive
-            case "LOCATION": .location
-            case "STICKER": .sticker
-            case "TEMPLATE": .template
-            case "TEXT": .text
-            default: .other(rawValue)
-            }
-    }
+extension Auth0.FlowActionTwilioSendSms.TypeValue {
+    public var description: String { rawValue }
+}
 
-    public var rawValue: String { description }
+extension Auth0.FlowActionTwilioSendSms.Action {
+    public var description: String { rawValue }
+}
 
-    public var description: String {
-        switch self {
-        case .audio: "AUDIO"
-        case .contacts: "CONTACTS"
-        case .document: "DOCUMENT"
-        case .image: "IMAGE"
-        case .interactive: "INTERACTIVE"
-        case .location: "LOCATION"
-        case .sticker: "STICKER"
-        case .template: "TEMPLATE"
-        case .text: "TEXT"
-        case .other(let value): value
-        }
+extension Auth0.FlowActionTwilioSendSms {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case twilio = "TWILIO"
     }
 }
 
-extension Auth0.FlowActionWhatsappSendMessageParams {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case audio
-        case contacts
-        case document
-        case image
-        case interactive
-        case location
-        case sticker
-        case template
-        case text
-        case other(String)
+extension Auth0.FlowActionTwilioSendSms {
+    public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case sendSms = "SEND_SMS"
     }
 }

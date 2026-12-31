@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionMailjetSendEmail: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionBigqueryInsertRows: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionMailjetSendEmail.TypeValue
-        public let action: Auth0.FlowActionMailjetSendEmail.Action
-        public var params: Auth0.FlowActionMailjetSendEmailParams
+        public let type: Auth0.FlowActionBigqueryInsertRows.TypeValue
+        public let action: Auth0.FlowActionBigqueryInsertRows.Action
+        public var params: Auth0.FlowActionBigqueryInsertRowsParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionMailjetSendEmailParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionBigqueryInsertRowsParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
-            self.type = .mailjet
-            self.action = .sendEmail
+            self.type = .bigquery
+            self.action = .insertRows
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionMailjetSendEmail.TypeValue,
-            action: Auth0.FlowActionMailjetSendEmail.Action,
-            params: Auth0.FlowActionMailjetSendEmailParams,
+            type: Auth0.FlowActionBigqueryInsertRows.TypeValue,
+            action: Auth0.FlowActionBigqueryInsertRows.Action,
+            params: Auth0.FlowActionBigqueryInsertRowsParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionMailjetSendEmail.TypeValue {
+extension Auth0.FlowActionBigqueryInsertRows.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionMailjetSendEmail.Action {
+extension Auth0.FlowActionBigqueryInsertRows.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionMailjetSendEmail {
+extension Auth0.FlowActionBigqueryInsertRows {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mailjet = "MAILJET"
+        case bigquery = "BIGQUERY"
     }
 }
 
-extension Auth0.FlowActionMailjetSendEmail {
+extension Auth0.FlowActionBigqueryInsertRows {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case sendEmail = "SEND_EMAIL"
+        case insertRows = "INSERT_ROWS"
     }
 }

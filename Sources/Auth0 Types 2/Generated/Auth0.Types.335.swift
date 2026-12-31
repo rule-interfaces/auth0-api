@@ -4,14 +4,24 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectUser: Hashable, Sendable, JSON.Coded {
-        public var userId: String
-        @Rest
-        public var additional: [String: JSON]
+    public struct EventStreamCloudEventOrgMemberRoleDeletedObjectRole: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var name: String
 
-        public init(userId: String, additional: [String: JSON] = [:]) {
-            self.userId = userId
-            self.additional = additional
+        public init(id: String, name: String) {
+            self.id = id
+            self.name = name
+        }
+    }
+}
+
+extension Auth0 {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectOrganization: Hashable, Sendable, JSON.Coded {
+        public var id: String
+
+        public init(id: String) {
+            self.id = id
         }
     }
 }

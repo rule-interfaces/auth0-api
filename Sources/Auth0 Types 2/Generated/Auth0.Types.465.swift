@@ -4,13 +4,15 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormFieldDropdownConfigOption: Hashable, Sendable, JSON.Coded {
-        public var value: String
-        public var label: String
+    public struct FormFieldChoiceConfigAllowOther: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
+        public var label: String?
+        public var placeholder: String?
 
-        public init(value: String, label: String) {
-            self.value = value
+        public init(enabled: Bool? = nil, label: String? = nil, placeholder: String? = nil) {
+            self.enabled = enabled
             self.label = label
+            self.placeholder = placeholder
         }
     }
 }

@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionJsonSerializeJson: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionOtpVerifyCode: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionJsonSerializeJson.TypeValue
-        public let action: Auth0.FlowActionJsonSerializeJson.Action
-        public var params: Auth0.FlowActionJsonSerializeJsonParams
+        public let type: Auth0.FlowActionOtpVerifyCode.TypeValue
+        public let action: Auth0.FlowActionOtpVerifyCode.Action
+        public var params: Auth0.FlowActionOtpVerifyCodeParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionJsonSerializeJsonParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionOtpVerifyCodeParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
-            self.type = .json
-            self.action = .serializeJson
+            self.type = .otp
+            self.action = .verifyCode
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionJsonSerializeJson.TypeValue,
-            action: Auth0.FlowActionJsonSerializeJson.Action,
-            params: Auth0.FlowActionJsonSerializeJsonParams,
+            type: Auth0.FlowActionOtpVerifyCode.TypeValue,
+            action: Auth0.FlowActionOtpVerifyCode.Action,
+            params: Auth0.FlowActionOtpVerifyCodeParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionJsonSerializeJson.TypeValue {
+extension Auth0.FlowActionOtpVerifyCode.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionJsonSerializeJson.Action {
+extension Auth0.FlowActionOtpVerifyCode.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionJsonSerializeJson {
+extension Auth0.FlowActionOtpVerifyCode {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case json = "JSON"
+        case otp = "OTP"
     }
 }
 
-extension Auth0.FlowActionJsonSerializeJson {
+extension Auth0.FlowActionOtpVerifyCode {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case serializeJson = "SERIALIZE_JSON"
+        case verifyCode = "VERIFY_CODE"
     }
 }

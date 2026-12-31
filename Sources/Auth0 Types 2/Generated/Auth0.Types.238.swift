@@ -4,26 +4,19 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionAuth0CreateUserParams: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionAirtableUpdateRecordParams: Hashable, Sendable, JSON.Coded {
         public var connectionId: String
-        public var payload: JSON
+        public var baseId: String
+        public var tableName: String
+        public var recordId: String
+        public var fields: JSON?
 
-        public init(connectionId: String, payload: JSON) {
+        public init(connectionId: String, baseId: String, tableName: String, recordId: String, fields: JSON? = nil) {
             self.connectionId = connectionId
-            self.payload = payload
-        }
-    }
-}
-
-extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionAuth0GetUserParams: Hashable, Sendable, JSON.Coded {
-        public var connectionId: String
-        public var userId: String
-
-        public init(connectionId: String, userId: String) {
-            self.connectionId = connectionId
-            self.userId = userId
+            self.baseId = baseId
+            self.tableName = tableName
+            self.recordId = recordId
+            self.fields = fields
         }
     }
 }

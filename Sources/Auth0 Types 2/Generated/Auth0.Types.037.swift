@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateGuardianFactorDuoSettingsResponseContent: Hashable, Sendable, JSON.Coded {
+    public struct GetGuardianFactorDuoSettingsResponseContent: Hashable, Sendable, JSON.Coded {
         public var ikey: String?
         public var skey: String?
         public var host: String?
@@ -19,13 +19,15 @@ extension Auth0 {
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GetEmailFactorSettingsResponseContent: Hashable, Sendable, JSON.Coded {
-        public var otpLength: Int64
-        public var otpExpirationTime: Int64
+    public struct SetGuardianFactorDuoSettingsResponseContent: Hashable, Sendable, JSON.Coded {
+        public var ikey: String?
+        public var skey: String?
+        public var host: String?
 
-        public init(otpLength: Int64, otpExpirationTime: Int64) {
-            self.otpLength = otpLength
-            self.otpExpirationTime = otpExpirationTime
+        public init(ikey: String? = nil, skey: String? = nil, host: String? = nil) {
+            self.ikey = ikey
+            self.skey = skey
+            self.host = host
         }
     }
 }

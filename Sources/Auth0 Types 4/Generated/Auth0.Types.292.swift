@@ -5,17 +5,17 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormFieldDropdownConfig: Hashable, Sendable, JSON.Coded {
+    public struct FormFieldChoiceConfig: Hashable, Sendable, JSON.Coded {
         public var multiple: Bool?
-        public var options: [Auth0.FormFieldDropdownConfigOption]?
+        public var options: [Auth0.FormFieldChoiceConfigOption]?
+        public var allowOther: Auth0.FormFieldChoiceConfigAllowOther?
         public var defaultValue: JSON?
-        public var placeholder: String?
 
-        public init(multiple: Bool? = nil, options: [Auth0.FormFieldDropdownConfigOption]? = nil, defaultValue: JSON? = nil, placeholder: String? = nil) {
+        public init(multiple: Bool? = nil, options: [Auth0.FormFieldChoiceConfigOption]? = nil, allowOther: Auth0.FormFieldChoiceConfigAllowOther? = nil, defaultValue: JSON? = nil) {
             self.multiple = multiple
             self.options = options
+            self.allowOther = allowOther
             self.defaultValue = defaultValue
-            self.placeholder = placeholder
         }
     }
 }

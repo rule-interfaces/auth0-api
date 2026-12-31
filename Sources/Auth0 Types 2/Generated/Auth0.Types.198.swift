@@ -1,41 +1,31 @@
 public import Auth0_Types_1
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TokenExchangeProfileResponseContent: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var name: String?
-        public var subjectTokenType: String?
-        public var actionId: String?
-        public var type: String?
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Rest
-        public var additional: [String: JSON]
+    public struct XssProtectionConfig: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
+        public var mode: String?
+        public var reportUri: String?
 
-        public init(
-            id: String? = nil,
-            name: String? = nil,
-            subjectTokenType: String? = nil,
-            actionId: String? = nil,
-            type: String? = nil,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            additional: [String: JSON] = [:]
-        ) {
-            self.id = id
-            self.name = name
-            self.subjectTokenType = subjectTokenType
-            self.actionId = actionId
-            self.type = type
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.additional = additional
+        public init(enabled: Bool? = nil, mode: String? = nil, reportUri: String? = nil) {
+            self.enabled = enabled
+            self.mode = mode
+            self.reportUri = reportUri
+        }
+    }
+}
+
+extension Auth0 {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct TenantSettingsSessionsAnonymous: Hashable, Sendable, JSON.Coded {
+        public var lifetimeInMinutes: Int64?
+        public var activateCookie: Bool?
+
+        public init(lifetimeInMinutes: Int64? = nil, activateCookie: Bool? = nil) {
+            self.lifetimeInMinutes = lifetimeInMinutes
+            self.activateCookie = activateCookie
         }
     }
 }

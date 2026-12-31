@@ -1,21 +1,34 @@
 public import Auth0_Types_1
+public import Auth0_Types_2
 public import Auth0_Types_4
 public import JSON
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ListUserRolesOffsetPaginatedResponseContent: Hashable, Sendable, JSON.Coded {
-        public var start: Double?
-        public var limit: Double?
-        public var total: Double?
-        public var roles: [Auth0.Role]?
+    public struct IntegrationRelease: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var trigger: Auth0.ActionTrigger?
+        public var semver: Auth0.IntegrationSemVer?
+        public var requiredSecrets: [Auth0.IntegrationRequiredParam]?
+        public var requiredConfiguration: [Auth0.IntegrationRequiredParam]?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(start: Double? = nil, limit: Double? = nil, total: Double? = nil, roles: [Auth0.Role]? = nil) {
-            self.start = start
-            self.limit = limit
-            self.total = total
-            self.roles = roles
+        public init(
+            id: String? = nil,
+            trigger: Auth0.ActionTrigger? = nil,
+            semver: Auth0.IntegrationSemVer? = nil,
+            requiredSecrets: [Auth0.IntegrationRequiredParam]? = nil,
+            requiredConfiguration: [Auth0.IntegrationRequiredParam]? = nil,
+            additional: [String: JSON] = [:]
+        ) {
+            self.id = id
+            self.trigger = trigger
+            self.semver = semver
+            self.requiredSecrets = requiredSecrets
+            self.requiredConfiguration = requiredConfiguration
+            self.additional = additional
         }
     }
 }

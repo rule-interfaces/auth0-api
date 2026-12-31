@@ -4,36 +4,20 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormBlockResendButtonConfig: Hashable, Sendable, JSON.Coded {
-        public var activeText: String
-        public var buttonText: String
-        public var waitingText: String
-        public var flowId: String
-        public var textAlignment: Auth0.FormBlockResendButtonConfig.TextAlignment?
-        public var maxAttempts: Double?
-        public var waitingTime: Double?
+    public struct FormBlockImageConfig: Hashable, Sendable, JSON.Coded {
+        public var src: String
+        public var position: Auth0.FormBlockImageConfig.Position?
+        public var height: Double?
 
-        public init(
-            activeText: String,
-            buttonText: String,
-            waitingText: String,
-            flowId: String,
-            textAlignment: Auth0.FormBlockResendButtonConfig.TextAlignment? = nil,
-            maxAttempts: Double? = nil,
-            waitingTime: Double? = nil
-        ) {
-            self.activeText = activeText
-            self.buttonText = buttonText
-            self.waitingText = waitingText
-            self.flowId = flowId
-            self.textAlignment = textAlignment
-            self.maxAttempts = maxAttempts
-            self.waitingTime = waitingTime
+        public init(src: String, position: Auth0.FormBlockImageConfig.Position? = nil, height: Double? = nil) {
+            self.src = src
+            self.position = position
+            self.height = height
         }
     }
 }
 
-extension Auth0.FormBlockResendButtonConfig.TextAlignment {
+extension Auth0.FormBlockImageConfig.Position {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -56,8 +40,8 @@ extension Auth0.FormBlockResendButtonConfig.TextAlignment {
     }
 }
 
-extension Auth0.FormBlockResendButtonConfig {
-    public enum TextAlignment: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+extension Auth0.FormBlockImageConfig {
+    public enum Position: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case left
         case center
         case right

@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SetGuardianFactorsProviderPushNotificationSnsResponseContent: Hashable, Sendable, JSON.Coded {
+    public struct GetGuardianFactorsProviderSnsResponseContent: Hashable, Sendable, JSON.Coded {
         public var awsAccessKeyId: String?
         public var awsSecretAccessKey: String?
         public var awsRegion: String?

@@ -6,41 +6,50 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogStreamHttpSink: Hashable, Sendable, JSON.Coded {
-        @Named("httpEndpoint")
-        public var httpEndpoint: String
-        @Named("httpAuthorization")
-        public var httpAuthorization: String?
-        @Named("httpContentFormat")
-        public var httpContentFormat: Auth0.LogStreamHttpSink.HttpContentFormat?
-        @Named("httpContentType")
-        public var httpContentType: String?
-        @Named("httpCustomHeaders")
-        public var httpCustomHeaders: [Auth0.HttpCustomHeader]?
+    public struct LogStreamMixpanelResponseSchema: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var name: String?
+        public var status: Auth0.LogStreamMixpanelResponseSchema.Status?
+        public var type: String?
+        @Named("isPriority")
+        public var isPriority: Bool?
+        public var filters: [Auth0.LogStreamFilter]?
+        public var piiConfig: Auth0.LogStreamPiiConfig?
+        public var sink: Auth0.LogStreamMixpanelSink?
+        @Rest
+        public var additional: [String: JSON]
 
         public init(
-            httpEndpoint: String,
-            httpAuthorization: String? = nil,
-            httpContentFormat: Auth0.LogStreamHttpSink.HttpContentFormat? = nil,
-            httpContentType: String? = nil,
-            httpCustomHeaders: [Auth0.HttpCustomHeader]? = nil
+            id: String? = nil,
+            name: String? = nil,
+            status: Auth0.LogStreamMixpanelResponseSchema.Status? = nil,
+            type: String? = nil,
+            isPriority: Bool? = nil,
+            filters: [Auth0.LogStreamFilter]? = nil,
+            piiConfig: Auth0.LogStreamPiiConfig? = nil,
+            sink: Auth0.LogStreamMixpanelSink? = nil,
+            additional: [String: JSON] = [:]
         ) {
-            self.httpEndpoint = httpEndpoint
-            self.httpAuthorization = httpAuthorization
-            self.httpContentFormat = httpContentFormat
-            self.httpContentType = httpContentType
-            self.httpCustomHeaders = httpCustomHeaders
+            self.id = id
+            self.name = name
+            self.status = status
+            self.type = type
+            self.isPriority = isPriority
+            self.filters = filters
+            self.piiConfig = piiConfig
+            self.sink = sink
+            self.additional = additional
         }
     }
 }
 
-extension Auth0.LogStreamHttpSink.HttpContentFormat {
+extension Auth0.LogStreamMixpanelResponseSchema.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "JSONARRAY": .jsonarray
-            case "JSONLINES": .jsonlines
-            case "JSONOBJECT": .jsonobject
+            case "active": .active
+            case "paused": .paused
+            case "suspended": .suspended
             default: .other(rawValue)
             }
     }
@@ -49,19 +58,19 @@ extension Auth0.LogStreamHttpSink.HttpContentFormat {
 
     public var description: String {
         switch self {
-        case .jsonarray: "JSONARRAY"
-        case .jsonlines: "JSONLINES"
-        case .jsonobject: "JSONOBJECT"
+        case .active: "active"
+        case .paused: "paused"
+        case .suspended: "suspended"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.LogStreamHttpSink {
-    public enum HttpContentFormat: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case jsonarray
-        case jsonlines
-        case jsonobject
+extension Auth0.LogStreamMixpanelResponseSchema {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case paused
+        case suspended
         case other(String)
     }
 }

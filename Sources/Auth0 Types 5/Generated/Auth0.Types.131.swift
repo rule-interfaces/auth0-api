@@ -5,17 +5,17 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ListOrganizationMemberRolesOffsetPaginatedResponseContent: Hashable, Sendable, JSON.Coded {
+    public struct ListOrganizationMembersOffsetPaginatedResponseContent: Hashable, Sendable, JSON.Coded {
         public var start: Double?
         public var limit: Double?
         public var total: Double?
-        public var roles: [Auth0.Role]?
+        public var members: [Auth0.OrganizationMember]?
 
-        public init(start: Double? = nil, limit: Double? = nil, total: Double? = nil, roles: [Auth0.Role]? = nil) {
+        public init(start: Double? = nil, limit: Double? = nil, total: Double? = nil, members: [Auth0.OrganizationMember]? = nil) {
             self.start = start
             self.limit = limit
             self.total = total
-            self.roles = roles
+            self.members = members
         }
     }
 }

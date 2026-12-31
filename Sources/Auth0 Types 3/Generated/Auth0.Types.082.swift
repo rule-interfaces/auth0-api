@@ -4,32 +4,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventConnectionCreatedObject4: Hashable, Sendable, JSON.Coded {
+    public struct EventStreamCloudEventConnectionCreatedObject5: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var name: String
-        public let strategy: Auth0.EventStreamCloudEventConnectionCreatedObject4.Strategy
-        public var authentication: Auth0.EventStreamCloudEventConnectionCreatedObject4Authentication?
-        public var connectedAccounts: Auth0.EventStreamCloudEventConnectionCreatedObject4ConnectedAccounts?
+        public let strategy: Auth0.EventStreamCloudEventConnectionCreatedObject5.Strategy
+        public var authentication: Auth0.EventStreamCloudEventConnectionCreatedObject5Authentication?
+        public var connectedAccounts: Auth0.EventStreamCloudEventConnectionCreatedObject5ConnectedAccounts?
         public var displayName: String?
         public var enabledClients: [String]?
         public var isDomainConnection: Bool?
         public var metadata: JSON?
         public var realms: [String]?
-        public var options: Auth0.EventStreamCloudEventConnectionCreatedObject4Options?
-        public var showAsButton: Bool?
+        public var options: Auth0.EventStreamCloudEventConnectionCreatedObject5Options?
 
         public init(
             id: String,
             name: String,
-            authentication: Auth0.EventStreamCloudEventConnectionCreatedObject4Authentication? = nil,
-            connectedAccounts: Auth0.EventStreamCloudEventConnectionCreatedObject4ConnectedAccounts? = nil,
+            authentication: Auth0.EventStreamCloudEventConnectionCreatedObject5Authentication? = nil,
+            connectedAccounts: Auth0.EventStreamCloudEventConnectionCreatedObject5ConnectedAccounts? = nil,
             displayName: String? = nil,
             enabledClients: [String]? = nil,
             isDomainConnection: Bool? = nil,
             metadata: JSON? = nil,
             realms: [String]? = nil,
-            options: Auth0.EventStreamCloudEventConnectionCreatedObject4Options? = nil,
-            showAsButton: Bool? = nil
+            options: Auth0.EventStreamCloudEventConnectionCreatedObject5Options? = nil
         ) {
             self.id = id
             self.name = name
@@ -41,23 +39,21 @@ extension Auth0 {
             self.metadata = metadata
             self.realms = realms
             self.options = options
-            self.showAsButton = showAsButton
-            self.strategy = .adfs
+            self.strategy = .ad
         }
 
         private init(
             id: String,
             name: String,
-            strategy: Auth0.EventStreamCloudEventConnectionCreatedObject4.Strategy,
-            authentication: Auth0.EventStreamCloudEventConnectionCreatedObject4Authentication?,
-            connectedAccounts: Auth0.EventStreamCloudEventConnectionCreatedObject4ConnectedAccounts?,
+            strategy: Auth0.EventStreamCloudEventConnectionCreatedObject5.Strategy,
+            authentication: Auth0.EventStreamCloudEventConnectionCreatedObject5Authentication?,
+            connectedAccounts: Auth0.EventStreamCloudEventConnectionCreatedObject5ConnectedAccounts?,
             displayName: String?,
             enabledClients: [String]?,
             isDomainConnection: Bool?,
             metadata: JSON?,
             realms: [String]?,
-            options: Auth0.EventStreamCloudEventConnectionCreatedObject4Options?,
-            showAsButton: Bool?
+            options: Auth0.EventStreamCloudEventConnectionCreatedObject5Options?
         ) {
             self.id = id
             self.name = name
@@ -70,17 +66,16 @@ extension Auth0 {
             self.metadata = metadata
             self.realms = realms
             self.options = options
-            self.showAsButton = showAsButton
         }
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionCreatedObject4.Strategy {
+extension Auth0.EventStreamCloudEventConnectionCreatedObject5.Strategy {
     public var description: String { rawValue }
 }
 
-extension Auth0.EventStreamCloudEventConnectionCreatedObject4 {
+extension Auth0.EventStreamCloudEventConnectionCreatedObject5 {
     public enum Strategy: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case adfs
+        case ad
     }
 }

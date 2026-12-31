@@ -1,92 +1,41 @@
 public import Auth0_Types_1
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SetUserAuthenticationMethods: Hashable, Sendable, JSON.Coded {
-        public var type: Auth0.SetUserAuthenticationMethods.TypeValue
-        public var preferredAuthenticationMethod: Auth0.SetUserAuthenticationMethods.PreferredAuthenticationMethod?
+    public struct GetTokenExchangeProfileResponseContent: Hashable, Sendable, JSON.Coded {
+        public var id: String?
         public var name: String?
-        public var phoneNumber: String?
-        public var email: String?
-        public var totpSecret: String?
+        public var subjectTokenType: String?
+        public var actionId: String?
+        public var type: String?
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Rest
+        public var additional: [String: JSON]
 
         public init(
-            type: Auth0.SetUserAuthenticationMethods.TypeValue,
-            preferredAuthenticationMethod: Auth0.SetUserAuthenticationMethods.PreferredAuthenticationMethod? = nil,
+            id: String? = nil,
             name: String? = nil,
-            phoneNumber: String? = nil,
-            email: String? = nil,
-            totpSecret: String? = nil
+            subjectTokenType: String? = nil,
+            actionId: String? = nil,
+            type: String? = nil,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            additional: [String: JSON] = [:]
         ) {
-            self.type = type
-            self.preferredAuthenticationMethod = preferredAuthenticationMethod
+            self.id = id
             self.name = name
-            self.phoneNumber = phoneNumber
-            self.email = email
-            self.totpSecret = totpSecret
+            self.subjectTokenType = subjectTokenType
+            self.actionId = actionId
+            self.type = type
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.additional = additional
         }
-    }
-}
-
-extension Auth0.SetUserAuthenticationMethods.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "phone": .phone
-            case "email": .email
-            case "totp": .totp
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .phone: "phone"
-        case .email: "email"
-        case .totp: "totp"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.SetUserAuthenticationMethods.PreferredAuthenticationMethod {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "voice": .voice
-            case "sms": .sms
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .voice: "voice"
-        case .sms: "sms"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.SetUserAuthenticationMethods {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case phone
-        case email
-        case totp
-        case other(String)
-    }
-}
-
-extension Auth0.SetUserAuthenticationMethods {
-    public enum PreferredAuthenticationMethod: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case voice
-        case sms
-        case other(String)
     }
 }

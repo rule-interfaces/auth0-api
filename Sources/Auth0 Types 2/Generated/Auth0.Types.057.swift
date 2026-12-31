@@ -4,16 +4,16 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SetGuardianFactorsProviderSmsResponseContent: Hashable, Sendable, JSON.Coded {
-        public var provider: Auth0.SetGuardianFactorsProviderSmsResponseContent.Provider?
+    public struct GetGuardianFactorsProviderSmsResponseContent: Hashable, Sendable, JSON.Coded {
+        public var provider: Auth0.GetGuardianFactorsProviderSmsResponseContent.Provider?
 
-        public init(provider: Auth0.SetGuardianFactorsProviderSmsResponseContent.Provider? = nil) {
+        public init(provider: Auth0.GetGuardianFactorsProviderSmsResponseContent.Provider? = nil) {
             self.provider = provider
         }
     }
 }
 
-extension Auth0.SetGuardianFactorsProviderSmsResponseContent.Provider {
+extension Auth0.GetGuardianFactorsProviderSmsResponseContent.Provider {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -36,7 +36,7 @@ extension Auth0.SetGuardianFactorsProviderSmsResponseContent.Provider {
     }
 }
 
-extension Auth0.SetGuardianFactorsProviderSmsResponseContent {
+extension Auth0.GetGuardianFactorsProviderSmsResponseContent {
     public enum Provider: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case auth0
         case twilio

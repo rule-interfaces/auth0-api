@@ -4,16 +4,16 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SetGuardianFactorsProviderPushNotificationResponseContent: Hashable, Sendable, JSON.Coded {
-        public var provider: Auth0.SetGuardianFactorsProviderPushNotificationResponseContent.Provider?
+    public struct GetGuardianFactorsProviderPushNotificationResponseContent: Hashable, Sendable, JSON.Coded {
+        public var provider: Auth0.GetGuardianFactorsProviderPushNotificationResponseContent.Provider?
 
-        public init(provider: Auth0.SetGuardianFactorsProviderPushNotificationResponseContent.Provider? = nil) {
+        public init(provider: Auth0.GetGuardianFactorsProviderPushNotificationResponseContent.Provider? = nil) {
             self.provider = provider
         }
     }
 }
 
-extension Auth0.SetGuardianFactorsProviderPushNotificationResponseContent.Provider {
+extension Auth0.GetGuardianFactorsProviderPushNotificationResponseContent.Provider {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -36,7 +36,7 @@ extension Auth0.SetGuardianFactorsProviderPushNotificationResponseContent.Provid
     }
 }
 
-extension Auth0.SetGuardianFactorsProviderPushNotificationResponseContent {
+extension Auth0.GetGuardianFactorsProviderPushNotificationResponseContent {
     public enum Provider: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case guardian
         case sns

@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionSalesforceUpdateLead: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionSalesforceSearchLeads: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionSalesforceUpdateLead.TypeValue
-        public let action: Auth0.FlowActionSalesforceUpdateLead.Action
-        public var params: Auth0.FlowActionSalesforceUpdateLeadParams
+        public let type: Auth0.FlowActionSalesforceSearchLeads.TypeValue
+        public let action: Auth0.FlowActionSalesforceSearchLeads.Action
+        public var params: Auth0.FlowActionSalesforceSearchLeadsParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionSalesforceUpdateLeadParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionSalesforceSearchLeadsParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
             self.type = .salesforce
-            self.action = .updateLead
+            self.action = .searchLeads
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionSalesforceUpdateLead.TypeValue,
-            action: Auth0.FlowActionSalesforceUpdateLead.Action,
-            params: Auth0.FlowActionSalesforceUpdateLeadParams,
+            type: Auth0.FlowActionSalesforceSearchLeads.TypeValue,
+            action: Auth0.FlowActionSalesforceSearchLeads.Action,
+            params: Auth0.FlowActionSalesforceSearchLeadsParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionSalesforceUpdateLead.TypeValue {
+extension Auth0.FlowActionSalesforceSearchLeads.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionSalesforceUpdateLead.Action {
+extension Auth0.FlowActionSalesforceSearchLeads.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionSalesforceUpdateLead {
+extension Auth0.FlowActionSalesforceSearchLeads {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case salesforce = "SALESFORCE"
     }
 }
 
-extension Auth0.FlowActionSalesforceUpdateLead {
+extension Auth0.FlowActionSalesforceSearchLeads {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case updateLead = "UPDATE_LEAD"
+        case searchLeads = "SEARCH_LEADS"
     }
 }

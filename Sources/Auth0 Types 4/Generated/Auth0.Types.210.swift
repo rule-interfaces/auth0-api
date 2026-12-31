@@ -5,9 +5,9 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionStripeUpdateCustomerParams: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionStripeCreateCustomerParams: Hashable, Sendable, JSON.Coded {
         public var connectionId: String
-        public var id: String
+        public var taxId: Auth0.FlowActionStripeTaxId?
         public var name: String?
         public var description: String?
         public var email: String?
@@ -18,7 +18,7 @@ extension Auth0 {
 
         public init(
             connectionId: String,
-            id: String,
+            taxId: Auth0.FlowActionStripeTaxId? = nil,
             name: String? = nil,
             description: String? = nil,
             email: String? = nil,
@@ -28,7 +28,7 @@ extension Auth0 {
             metadata: [String: String]? = nil
         ) {
             self.connectionId = connectionId
-            self.id = id
+            self.taxId = taxId
             self.name = name
             self.description = description
             self.email = email

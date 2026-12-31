@@ -5,20 +5,20 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormBlockImage: Hashable, Sendable, JSON.Coded {
+    public struct FormBlockHtml: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let category: Auth0.FormBlockImage.Category
-        public let type: Auth0.FormBlockImage.TypeValue
-        public var config: Auth0.FormBlockImageConfig?
+        public let category: Auth0.FormBlockHtml.Category
+        public let type: Auth0.FormBlockHtml.TypeValue
+        public var config: Auth0.FormBlockHtmlConfig?
 
-        public init(id: String, config: Auth0.FormBlockImageConfig? = nil) {
+        public init(id: String, config: Auth0.FormBlockHtmlConfig? = nil) {
             self.id = id
             self.config = config
             self.category = .block
-            self.type = .image
+            self.type = .html
         }
 
-        private init(id: String, category: Auth0.FormBlockImage.Category, type: Auth0.FormBlockImage.TypeValue, config: Auth0.FormBlockImageConfig?) {
+        private init(id: String, category: Auth0.FormBlockHtml.Category, type: Auth0.FormBlockHtml.TypeValue, config: Auth0.FormBlockHtmlConfig?) {
             self.id = id
             self.category = category
             self.type = type
@@ -27,22 +27,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FormBlockImage.Category {
+extension Auth0.FormBlockHtml.Category {
     public var description: String { rawValue }
 }
 
-extension Auth0.FormBlockImage.TypeValue {
+extension Auth0.FormBlockHtml.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FormBlockImage {
+extension Auth0.FormBlockHtml {
     public enum Category: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case block = "BLOCK"
     }
 }
 
-extension Auth0.FormBlockImage {
+extension Auth0.FormBlockHtml {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case image = "IMAGE"
+        case html = "HTML"
     }
 }

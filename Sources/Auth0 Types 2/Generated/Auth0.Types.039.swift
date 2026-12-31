@@ -4,40 +4,13 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GetGuardianFactorPhoneMessageTypesResponseContent: Hashable, Sendable, JSON.Coded {
-        public var messageTypes: [Auth0.GetGuardianFactorPhoneMessageTypesResponseContent.MessageTypes]?
+    public struct SetEmailFactorSettingsResponseContent: Hashable, Sendable, JSON.Coded {
+        public var otpLength: Int64
+        public var otpExpirationTime: Int64
 
-        public init(messageTypes: [Auth0.GetGuardianFactorPhoneMessageTypesResponseContent.MessageTypes]? = nil) {
-            self.messageTypes = messageTypes
+        public init(otpLength: Int64, otpExpirationTime: Int64) {
+            self.otpLength = otpLength
+            self.otpExpirationTime = otpExpirationTime
         }
-    }
-}
-
-extension Auth0.GetGuardianFactorPhoneMessageTypesResponseContent.MessageTypes {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "sms": .sms
-            case "voice": .voice
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .sms: "sms"
-        case .voice: "voice"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.GetGuardianFactorPhoneMessageTypesResponseContent {
-    public enum MessageTypes: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case sms
-        case voice
-        case other(String)
     }
 }

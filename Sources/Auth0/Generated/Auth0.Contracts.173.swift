@@ -1,5 +1,4 @@
 public import Auth0_Contracts_3
-public import Auth0_Types
 public import Auth0_Types_4
 public import Auth0_Types_5
 
@@ -21,7 +20,7 @@ extension Auth0.Path.Organizations.Item {
         displayName: String? = nil,
         name: String? = nil,
         branding: Auth0.OrganizationBranding? = nil,
-        metadata: [String: String]? = nil,
+        metadata: [String: String?]? = nil,
         tokenQuota: Auth0.UpdateTokenQuota? = nil,
         thirdPartyClientAccess: Auth0Contracts3.Organizations.Request.Update.ThirdPartyClientAccess? = nil,
         isAppEntitlementActive: Bool? = nil

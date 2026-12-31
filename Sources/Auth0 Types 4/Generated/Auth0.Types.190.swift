@@ -5,11 +5,13 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NetworkAclHttpMessageSignature: Hashable, Sendable, JSON.Coded {
-        public var keys: [Auth0.NetworkAclHttpMessageSignatureKey]
+    public struct FormFlowConfig: Hashable, Sendable, JSON.Coded {
+        public var flowId: String
+        public var nextNode: Auth0.FormNodePointer?
 
-        public init(keys: [Auth0.NetworkAclHttpMessageSignatureKey]) {
-            self.keys = keys
+        public init(flowId: String, nextNode: Auth0.FormNodePointer? = nil) {
+            self.flowId = flowId
+            self.nextNode = nextNode
         }
     }
 }

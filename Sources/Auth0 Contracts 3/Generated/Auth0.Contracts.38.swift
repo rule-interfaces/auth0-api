@@ -3,7 +3,6 @@ public import Auth0_Types_1
 public import Auth0_Types_3
 public import Auth0_Types_4
 public import Auth0_Types_5
-public import Auth0_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -122,7 +121,7 @@ extension Auth0Contracts3.Organizations.Request {
         public var name: String
         public var displayName: String?
         public var branding: Auth0.OrganizationBranding?
-        public var metadata: [String: String]?
+        public var metadata: [String: String?]?
         public var enabledConnections: [Auth0.ConnectionForOrganization]?
         public var tokenQuota: Auth0.CreateTokenQuota?
         public var thirdPartyClientAccess: Auth0Contracts3.Organizations.Request.Create.ThirdPartyClientAccess?
@@ -132,7 +131,7 @@ extension Auth0Contracts3.Organizations.Request {
             name: String,
             displayName: String? = nil,
             branding: Auth0.OrganizationBranding? = nil,
-            metadata: [String: String]? = nil,
+            metadata: [String: String?]? = nil,
             enabledConnections: [Auth0.ConnectionForOrganization]? = nil,
             tokenQuota: Auth0.CreateTokenQuota? = nil,
             thirdPartyClientAccess: Auth0Contracts3.Organizations.Request.Create.ThirdPartyClientAccess? = nil,
@@ -156,7 +155,7 @@ extension Auth0Contracts3.Organizations.Request {
         public var displayName: String?
         public var name: String?
         public var branding: Auth0.OrganizationBranding?
-        public var metadata: [String: String]?
+        public var metadata: [String: String?]?
         public var tokenQuota: Auth0.UpdateTokenQuota?
         public var thirdPartyClientAccess: Auth0Contracts3.Organizations.Request.Update.ThirdPartyClientAccess?
         public var isAppEntitlementActive: Bool?
@@ -165,7 +164,7 @@ extension Auth0Contracts3.Organizations.Request {
             displayName: String? = nil,
             name: String? = nil,
             branding: Auth0.OrganizationBranding? = nil,
-            metadata: [String: String]? = nil,
+            metadata: [String: String?]? = nil,
             tokenQuota: Auth0.UpdateTokenQuota? = nil,
             thirdPartyClientAccess: Auth0Contracts3.Organizations.Request.Update.ThirdPartyClientAccess? = nil,
             isAppEntitlementActive: Bool? = nil

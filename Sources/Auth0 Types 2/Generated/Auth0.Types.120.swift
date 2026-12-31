@@ -1,52 +1,96 @@
 public import Auth0_Types_1
 public import Coder
-public import IETF_RFC_4291
-public import IETF_RFC_791
+public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_4291
-import JSON_IETF_RFC_791
+import JSON_IETF_RFC_3339
+public import JSON_Macros
 
 extension Auth0 {
-    public enum TokenVaultPrivilegedAccessIpAllowlistEntry: Hashable, Sendable, JSON.Coded {
-        indirect case ipv4(Coder::Coder.Text<IETF.RFC.`791`.IPv4.Address>)
-        indirect case ipv6(Coder::Coder.Text<IETF.RFC.`4291`.IPv6.Address>)
-        indirect case cidr(String)
-        indirect case ipv6Cidr(String)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PublicKeyCredential: Hashable, Sendable, JSON.Coded {
+        public let credentialType: Auth0.PublicKeyCredential.CredentialType
+        public var pem: String
+        public var name: String?
+        public var alg: Auth0.PublicKeyCredential.Alg?
+        public var parseExpiryFromCert: Bool?
+        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var kid: String?
+
+        public init(
+            pem: String,
+            name: String? = nil,
+            alg: Auth0.PublicKeyCredential.Alg? = nil,
+            parseExpiryFromCert: Bool? = nil,
+            expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            kid: String? = nil
+        ) {
+            self.pem = pem
+            self.name = name
+            self.alg = alg
+            self.parseExpiryFromCert = parseExpiryFromCert
+            self.expiresAt = expiresAt
+            self.kid = kid
+            self.credentialType = .publicKey
+        }
+
+        private init(
+            credentialType: Auth0.PublicKeyCredential.CredentialType,
+            pem: String,
+            name: String?,
+            alg: Auth0.PublicKeyCredential.Alg?,
+            parseExpiryFromCert: Bool?,
+            expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?,
+            kid: String?
+        ) {
+            self.credentialType = credentialType
+            self.pem = pem
+            self.name = name
+            self.alg = alg
+            self.parseExpiryFromCert = parseExpiryFromCert
+            self.expiresAt = expiresAt
+            self.kid = kid
+        }
     }
 }
 
-extension Auth0.TokenVaultPrivilegedAccessIpAllowlistEntry {
-    public static var coder: Auth0.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString {
-                    do throws(JSON.Error) {
-                        return .ipv4(try Coder::Coder.Text<IETF.RFC.`791`.IPv4.Address>.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isString {
-                    do throws(JSON.Error) {
-                        return .ipv6(try Coder::Coder.Text<IETF.RFC.`4291`.IPv6.Address>.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isString {
-                    do throws(JSON.Error) {
-                        return .cidr(try String.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isString { return .ipv6Cidr(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .ipv4(let value): try Coder::Coder.Text<IETF.RFC.`791`.IPv4.Address>.coder.json(value)
-                case .ipv6(let value): try Coder::Coder.Text<IETF.RFC.`4291`.IPv6.Address>.coder.json(value)
-                case .cidr(let value): try String.coder.json(value)
-                case .ipv6Cidr(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
+extension Auth0.PublicKeyCredential.CredentialType {
+    public var description: String { rawValue }
+}
+
+extension Auth0.PublicKeyCredential.Alg {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "RS256": .rs256
+            case "RS384": .rs384
+            case "PS256": .ps256
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .rs256: "RS256"
+        case .rs384: "RS384"
+        case .ps256: "PS256"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Auth0.PublicKeyCredential {
+    public enum CredentialType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case publicKey = "public_key"
+    }
+}
+
+extension Auth0.PublicKeyCredential {
+    public enum Alg: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case rs256
+        case rs384
+        case ps256
+        case other(String)
     }
 }

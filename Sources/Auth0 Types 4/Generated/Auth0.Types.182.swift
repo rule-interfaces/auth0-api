@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionStripeDeleteTaxId: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionStripeCreatePortalSession: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionStripeDeleteTaxId.TypeValue
-        public let action: Auth0.FlowActionStripeDeleteTaxId.Action
-        public var params: Auth0.FlowActionStripeDeleteTaxIdParams
+        public let type: Auth0.FlowActionStripeCreatePortalSession.TypeValue
+        public let action: Auth0.FlowActionStripeCreatePortalSession.Action
+        public var params: Auth0.FlowActionStripeCreatePortalSessionParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionStripeDeleteTaxIdParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionStripeCreatePortalSessionParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
             self.type = .stripe
-            self.action = .deleteTaxId
+            self.action = .createPortalSession
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionStripeDeleteTaxId.TypeValue,
-            action: Auth0.FlowActionStripeDeleteTaxId.Action,
-            params: Auth0.FlowActionStripeDeleteTaxIdParams,
+            type: Auth0.FlowActionStripeCreatePortalSession.TypeValue,
+            action: Auth0.FlowActionStripeCreatePortalSession.Action,
+            params: Auth0.FlowActionStripeCreatePortalSessionParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionStripeDeleteTaxId.TypeValue {
+extension Auth0.FlowActionStripeCreatePortalSession.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionStripeDeleteTaxId.Action {
+extension Auth0.FlowActionStripeCreatePortalSession.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionStripeDeleteTaxId {
+extension Auth0.FlowActionStripeCreatePortalSession {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case stripe = "STRIPE"
     }
 }
 
-extension Auth0.FlowActionStripeDeleteTaxId {
+extension Auth0.FlowActionStripeCreatePortalSession {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case deleteTaxId = "DELETE_TAX_ID"
+        case createPortalSession = "CREATE_PORTAL_SESSION"
     }
 }

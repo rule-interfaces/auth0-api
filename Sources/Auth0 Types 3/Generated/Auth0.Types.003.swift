@@ -4,44 +4,23 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BrandingThemeIdentifiers: Hashable, Sendable, JSON.Coded {
-        public var loginDisplay: Auth0.BrandingThemeIdentifiers.LoginDisplay
-        public var otpAutocomplete: Bool
-        public var phoneDisplay: Auth0.BrandingThemeIdentifiersPhoneDisplay
+    public struct ClientOIDCBackchannelLogoutSettings: Hashable, Sendable, JSON.Coded {
+        public var backchannelLogoutUrls: [String]?
+        public var backchannelLogoutInitiators: Auth0.ClientOIDCBackchannelLogoutInitiators?
+        public var backchannelLogoutSessionMetadata: Auth0.ClientOIDCBackchannelLogoutSessionMetadata?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(loginDisplay: Auth0.BrandingThemeIdentifiers.LoginDisplay, otpAutocomplete: Bool, phoneDisplay: Auth0.BrandingThemeIdentifiersPhoneDisplay) {
-            self.loginDisplay = loginDisplay
-            self.otpAutocomplete = otpAutocomplete
-            self.phoneDisplay = phoneDisplay
+        public init(
+            backchannelLogoutUrls: [String]? = nil,
+            backchannelLogoutInitiators: Auth0.ClientOIDCBackchannelLogoutInitiators? = nil,
+            backchannelLogoutSessionMetadata: Auth0.ClientOIDCBackchannelLogoutSessionMetadata? = nil,
+            additional: [String: JSON] = [:]
+        ) {
+            self.backchannelLogoutUrls = backchannelLogoutUrls
+            self.backchannelLogoutInitiators = backchannelLogoutInitiators
+            self.backchannelLogoutSessionMetadata = backchannelLogoutSessionMetadata
+            self.additional = additional
         }
-    }
-}
-
-extension Auth0.BrandingThemeIdentifiers.LoginDisplay {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "separate": .separate
-            case "unified": .unified
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .separate: "separate"
-        case .unified: "unified"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.BrandingThemeIdentifiers {
-    public enum LoginDisplay: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case separate
-        case unified
-        case other(String)
     }
 }

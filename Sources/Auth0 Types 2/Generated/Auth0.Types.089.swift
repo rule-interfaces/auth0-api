@@ -4,45 +4,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SelfServiceProfileSsoTicketDomainAliasesConfig: Hashable, Sendable, JSON.Coded {
-        public var domainVerification: Auth0.SelfServiceProfileSsoTicketDomainAliasesConfig.DomainVerification
-        public var pendingDomains: [String]?
+    public struct SelfServiceProfileUserAttribute: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var description: String
+        public var isOptional: Bool
 
-        public init(domainVerification: Auth0.SelfServiceProfileSsoTicketDomainAliasesConfig.DomainVerification, pendingDomains: [String]? = nil) {
-            self.domainVerification = domainVerification
-            self.pendingDomains = pendingDomains
+        public init(name: String, description: String, isOptional: Bool) {
+            self.name = name
+            self.description = description
+            self.isOptional = isOptional
         }
     }
 }
 
-extension Auth0.SelfServiceProfileSsoTicketDomainAliasesConfig.DomainVerification {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "none": .none
-            case "optional": .optional
-            case "required": .required
-            default: .other(rawValue)
-            }
-    }
+extension Auth0 {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SelfServiceProfileSsoTicketEnabledOrganization: Hashable, Sendable, JSON.Coded {
+        public var organizationId: String
+        public var assignMembershipOnLogin: Bool?
+        public var showAsButton: Bool?
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .none: "none"
-        case .optional: "optional"
-        case .required: "required"
-        case .other(let value): value
+        public init(organizationId: String, assignMembershipOnLogin: Bool? = nil, showAsButton: Bool? = nil) {
+            self.organizationId = organizationId
+            self.assignMembershipOnLogin = assignMembershipOnLogin
+            self.showAsButton = showAsButton
         }
-    }
-}
-
-extension Auth0.SelfServiceProfileSsoTicketDomainAliasesConfig {
-    public enum DomainVerification: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case none
-        case optional
-        case required
-        case other(String)
     }
 }

@@ -1,5 +1,4 @@
 public import Auth0_Contracts_2
-public import Auth0_Types
 public import Auth0_Types_2
 
 extension Auth0.Path.Guardian.Factors.Sms {

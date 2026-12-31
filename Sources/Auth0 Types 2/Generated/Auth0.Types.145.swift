@@ -4,31 +4,31 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowsVaultConnectioSetupTwilioApiKey: Hashable, Sendable, JSON.Coded {
-        public let type: Auth0.FlowsVaultConnectioSetupTwilioApiKey.TypeValue
-        public var accountId: String
-        public var apiKey: String
+    public struct FlowsVaultConnectioSetupStripeKeyPair: Hashable, Sendable, JSON.Coded {
+        public let type: Auth0.FlowsVaultConnectioSetupStripeKeyPair.TypeValue
+        public var privateKey: String
+        public var publicKey: String
 
-        public init(accountId: String, apiKey: String) {
-            self.accountId = accountId
-            self.apiKey = apiKey
-            self.type = .apiKey
+        public init(privateKey: String, publicKey: String) {
+            self.privateKey = privateKey
+            self.publicKey = publicKey
+            self.type = .keyPair
         }
 
-        private init(type: Auth0.FlowsVaultConnectioSetupTwilioApiKey.TypeValue, accountId: String, apiKey: String) {
+        private init(type: Auth0.FlowsVaultConnectioSetupStripeKeyPair.TypeValue, privateKey: String, publicKey: String) {
             self.type = type
-            self.accountId = accountId
-            self.apiKey = apiKey
+            self.privateKey = privateKey
+            self.publicKey = publicKey
         }
     }
 }
 
-extension Auth0.FlowsVaultConnectioSetupTwilioApiKey.TypeValue {
+extension Auth0.FlowsVaultConnectioSetupStripeKeyPair.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowsVaultConnectioSetupTwilioApiKey {
+extension Auth0.FlowsVaultConnectioSetupStripeKeyPair {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case apiKey = "API_KEY"
+        case keyPair = "KEY_PAIR"
     }
 }

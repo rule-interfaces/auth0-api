@@ -4,15 +4,15 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateSettingsResponseContent: Hashable, Sendable, JSON.Coded {
-        public var universalLoginExperience: Auth0.UpdateSettingsResponseContent.UniversalLoginExperience?
+    public struct GetSettingsResponseContent: Hashable, Sendable, JSON.Coded {
+        public var universalLoginExperience: Auth0.GetSettingsResponseContent.UniversalLoginExperience?
         public var identifierFirst: Bool?
         public var webauthnPlatformFirstFactor: Bool?
         @Rest
         public var additional: [String: JSON]
 
         public init(
-            universalLoginExperience: Auth0.UpdateSettingsResponseContent.UniversalLoginExperience? = nil,
+            universalLoginExperience: Auth0.GetSettingsResponseContent.UniversalLoginExperience? = nil,
             identifierFirst: Bool? = nil,
             webauthnPlatformFirstFactor: Bool? = nil,
             additional: [String: JSON] = [:]
@@ -25,7 +25,7 @@ extension Auth0 {
     }
 }
 
-extension Auth0.UpdateSettingsResponseContent.UniversalLoginExperience {
+extension Auth0.GetSettingsResponseContent.UniversalLoginExperience {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -46,7 +46,7 @@ extension Auth0.UpdateSettingsResponseContent.UniversalLoginExperience {
     }
 }
 
-extension Auth0.UpdateSettingsResponseContent {
+extension Auth0.GetSettingsResponseContent {
     public enum UniversalLoginExperience: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case new
         case classic

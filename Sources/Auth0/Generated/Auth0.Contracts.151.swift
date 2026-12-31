@@ -1,5 +1,4 @@
 public import Auth0_Contracts_3
-public import Auth0_Types
 public import HTTP
 public import HTTP_Router_Reply
 

@@ -4,27 +4,21 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SelfServiceProfileBrandingColors: Hashable, Sendable, JSON.Coded {
-        public var primary: String
-        @Rest
-        public var additional: [String: JSON]
+    public struct Rule: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        public var id: String?
+        public var enabled: Bool?
+        public var script: String?
+        public var order: Double?
+        public var stage: String?
 
-        public init(primary: String, additional: [String: JSON] = [:]) {
-            self.primary = primary
-            self.additional = additional
-        }
-    }
-}
-
-extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SelfServiceProfileSsoTicketGoogleWorkspaceConfig: Hashable, Sendable, JSON.Coded {
-        public var syncUsers: Bool
-        public var syncGroups: Bool?
-
-        public init(syncUsers: Bool, syncGroups: Bool? = nil) {
-            self.syncUsers = syncUsers
-            self.syncGroups = syncGroups
+        public init(name: String? = nil, id: String? = nil, enabled: Bool? = nil, script: String? = nil, order: Double? = nil, stage: String? = nil) {
+            self.name = name
+            self.id = id
+            self.enabled = enabled
+            self.script = script
+            self.order = order
+            self.stage = stage
         }
     }
 }

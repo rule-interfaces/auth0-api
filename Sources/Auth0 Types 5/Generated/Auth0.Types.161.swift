@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionStripeUpdateCustomer: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionXmlSerializeXml: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionStripeUpdateCustomer.TypeValue
-        public let action: Auth0.FlowActionStripeUpdateCustomer.Action
-        public var params: Auth0.FlowActionStripeUpdateCustomerParams
+        public let type: Auth0.FlowActionXmlSerializeXml.TypeValue
+        public let action: Auth0.FlowActionXmlSerializeXml.Action
+        public var params: Auth0.FlowActionXmlSerializeXmlParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionStripeUpdateCustomerParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionXmlSerializeXmlParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
-            self.type = .stripe
-            self.action = .updateCustomer
+            self.type = .xml
+            self.action = .serializeXml
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionStripeUpdateCustomer.TypeValue,
-            action: Auth0.FlowActionStripeUpdateCustomer.Action,
-            params: Auth0.FlowActionStripeUpdateCustomerParams,
+            type: Auth0.FlowActionXmlSerializeXml.TypeValue,
+            action: Auth0.FlowActionXmlSerializeXml.Action,
+            params: Auth0.FlowActionXmlSerializeXmlParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionStripeUpdateCustomer.TypeValue {
+extension Auth0.FlowActionXmlSerializeXml.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionStripeUpdateCustomer.Action {
+extension Auth0.FlowActionXmlSerializeXml.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionStripeUpdateCustomer {
+extension Auth0.FlowActionXmlSerializeXml {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case stripe = "STRIPE"
+        case xml = "XML"
     }
 }
 
-extension Auth0.FlowActionStripeUpdateCustomer {
+extension Auth0.FlowActionXmlSerializeXml {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case updateCustomer = "UPDATE_CUSTOMER"
+        case serializeXml = "SERIALIZE_XML"
     }
 }

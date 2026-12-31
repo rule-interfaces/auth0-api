@@ -4,10 +4,10 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GetOrganizationDiscoveryDomainResponseContent: Hashable, Sendable, JSON.Coded {
+    public struct GetOrganizationDiscoveryDomainByNameResponseContent: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var domain: String
-        public var status: Auth0.GetOrganizationDiscoveryDomainResponseContent.Status
+        public var status: Auth0.GetOrganizationDiscoveryDomainByNameResponseContent.Status
         public var verificationTxt: String
         public var verificationHost: String
         public var useForOrganizationDiscovery: Bool?
@@ -15,7 +15,7 @@ extension Auth0 {
         public init(
             id: String,
             domain: String,
-            status: Auth0.GetOrganizationDiscoveryDomainResponseContent.Status,
+            status: Auth0.GetOrganizationDiscoveryDomainByNameResponseContent.Status,
             verificationTxt: String,
             verificationHost: String,
             useForOrganizationDiscovery: Bool? = nil
@@ -30,7 +30,7 @@ extension Auth0 {
     }
 }
 
-extension Auth0.GetOrganizationDiscoveryDomainResponseContent.Status {
+extension Auth0.GetOrganizationDiscoveryDomainByNameResponseContent.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -51,7 +51,7 @@ extension Auth0.GetOrganizationDiscoveryDomainResponseContent.Status {
     }
 }
 
-extension Auth0.GetOrganizationDiscoveryDomainResponseContent {
+extension Auth0.GetOrganizationDiscoveryDomainByNameResponseContent {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case pending
         case verified

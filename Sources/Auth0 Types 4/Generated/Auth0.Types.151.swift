@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionActivecampaignUpsertContact: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionActivecampaignListContacts: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionActivecampaignUpsertContact.TypeValue
-        public let action: Auth0.FlowActionActivecampaignUpsertContact.Action
-        public var params: Auth0.FlowActionActivecampaignUpsertContactParams
+        public let type: Auth0.FlowActionActivecampaignListContacts.TypeValue
+        public let action: Auth0.FlowActionActivecampaignListContacts.Action
+        public var params: Auth0.FlowActionActivecampaignListContactsParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionActivecampaignUpsertContactParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionActivecampaignListContactsParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
             self.type = .activecampaign
-            self.action = .upsertContact
+            self.action = .listContacts
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionActivecampaignUpsertContact.TypeValue,
-            action: Auth0.FlowActionActivecampaignUpsertContact.Action,
-            params: Auth0.FlowActionActivecampaignUpsertContactParams,
+            type: Auth0.FlowActionActivecampaignListContacts.TypeValue,
+            action: Auth0.FlowActionActivecampaignListContacts.Action,
+            params: Auth0.FlowActionActivecampaignListContactsParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionActivecampaignUpsertContact.TypeValue {
+extension Auth0.FlowActionActivecampaignListContacts.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionActivecampaignUpsertContact.Action {
+extension Auth0.FlowActionActivecampaignListContacts.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionActivecampaignUpsertContact {
+extension Auth0.FlowActionActivecampaignListContacts {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case activecampaign = "ACTIVECAMPAIGN"
     }
 }
 
-extension Auth0.FlowActionActivecampaignUpsertContact {
+extension Auth0.FlowActionActivecampaignListContacts {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case upsertContact = "UPSERT_CONTACT"
+        case listContacts = "LIST_CONTACTS"
     }
 }

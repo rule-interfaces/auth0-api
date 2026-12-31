@@ -4,31 +4,19 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct X509CertificateCredential: Hashable, Sendable, JSON.Coded {
-        public let credentialType: Auth0.X509CertificateCredential.CredentialType
-        public var pem: String
-        public var name: String?
+    public struct UserPermissionSchema: Hashable, Sendable, JSON.Coded {
+        public var sources: JSON?
+        public var resourceServerIdentifier: String?
+        public var permissionName: String?
+        public var resourceServerName: String?
+        public var description: String?
 
-        public init(pem: String, name: String? = nil) {
-            self.pem = pem
-            self.name = name
-            self.credentialType = .x509Cert
+        public init(sources: JSON? = nil, resourceServerIdentifier: String? = nil, permissionName: String? = nil, resourceServerName: String? = nil, description: String? = nil) {
+            self.sources = sources
+            self.resourceServerIdentifier = resourceServerIdentifier
+            self.permissionName = permissionName
+            self.resourceServerName = resourceServerName
+            self.description = description
         }
-
-        private init(credentialType: Auth0.X509CertificateCredential.CredentialType, pem: String, name: String?) {
-            self.credentialType = credentialType
-            self.pem = pem
-            self.name = name
-        }
-    }
-}
-
-extension Auth0.X509CertificateCredential.CredentialType {
-    public var description: String { rawValue }
-}
-
-extension Auth0.X509CertificateCredential {
-    public enum CredentialType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case x509Cert = "x509_cert"
     }
 }

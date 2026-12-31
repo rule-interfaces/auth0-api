@@ -1,8 +1,8 @@
 public import Auth0_Contracts_1
-public import Auth0_Types
 public import Auth0_Types_1
 public import Auth0_Types_4
 public import Auth0_Types_5
+public import JSON
 
 extension Auth0.Path.Branding.Phone.Templates {
     public struct Item: Sendable {
@@ -25,9 +25,15 @@ extension Auth0.Path.Branding.Phone.Templates.Item {
     public func delete() async throws(Auth0.Failure) { try await self.contract.branding.phone.templates.delete(id: self.id) }
 
     public func `try`(
-        _ headers: Auth0Contracts1.Branding.Phone.Templates.Request.TryHeaders,
-        _ request: Auth0Contracts1.Branding.Phone.Templates.Request.Try
+        to: String,
+        deliveryMethod: Auth0Contracts1.Branding.Phone.Templates.Request.Try.DeliveryMethod? = nil,
+        additional: [String: JSON] = [:],
+        auth0CustomDomain: String? = nil
     ) async throws(Auth0.Failure) -> Auth0.CreatePhoneTemplateTestNotificationResponseContent {
-        try await self.contract.branding.phone.templates.`try`(id: self.id, headers, request)
+        try await self.contract.branding.phone.templates.`try`(
+            id: self.id,
+            Auth0Contracts1.Branding.Phone.Templates.Request.TryHeaders(auth0CustomDomain: auth0CustomDomain),
+            Auth0Contracts1.Branding.Phone.Templates.Request.Try(to: to, deliveryMethod: deliveryMethod, additional: additional)
+        )
     }
 }

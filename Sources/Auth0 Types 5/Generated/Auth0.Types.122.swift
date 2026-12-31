@@ -1,42 +1,77 @@
 public import Auth0_Types_1
 public import Auth0_Types_2
 public import Auth0_Types_4
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormFlow: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Auth0.FormFlow.TypeValue
-        public var config: Auth0.FormFlowConfig
-        public var coordinates: Auth0.FormNodeCoordinates?
-        public var alias: String?
+    public struct LogStreamHttpResponseSchema: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var name: String?
+        public var status: Auth0.LogStreamHttpResponseSchema.Status?
+        public var type: String?
+        @Named("isPriority")
+        public var isPriority: Bool?
+        public var filters: [Auth0.LogStreamFilter]?
+        public var piiConfig: Auth0.LogStreamPiiConfig?
+        public var sink: Auth0.LogStreamHttpSink?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(id: String, config: Auth0.FormFlowConfig, coordinates: Auth0.FormNodeCoordinates? = nil, alias: String? = nil) {
+        public init(
+            id: String? = nil,
+            name: String? = nil,
+            status: Auth0.LogStreamHttpResponseSchema.Status? = nil,
+            type: String? = nil,
+            isPriority: Bool? = nil,
+            filters: [Auth0.LogStreamFilter]? = nil,
+            piiConfig: Auth0.LogStreamPiiConfig? = nil,
+            sink: Auth0.LogStreamHttpSink? = nil,
+            additional: [String: JSON] = [:]
+        ) {
             self.id = id
-            self.config = config
-            self.coordinates = coordinates
-            self.alias = alias
-            self.type = .flow
-        }
-
-        private init(id: String, type: Auth0.FormFlow.TypeValue, config: Auth0.FormFlowConfig, coordinates: Auth0.FormNodeCoordinates?, alias: String?) {
-            self.id = id
+            self.name = name
+            self.status = status
             self.type = type
-            self.config = config
-            self.coordinates = coordinates
-            self.alias = alias
+            self.isPriority = isPriority
+            self.filters = filters
+            self.piiConfig = piiConfig
+            self.sink = sink
+            self.additional = additional
         }
     }
 }
 
-extension Auth0.FormFlow.TypeValue {
-    public var description: String { rawValue }
+extension Auth0.LogStreamHttpResponseSchema.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "active": .active
+            case "paused": .paused
+            case "suspended": .suspended
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .active: "active"
+        case .paused: "paused"
+        case .suspended: "suspended"
+        case .other(let value): value
+        }
+    }
 }
 
-extension Auth0.FormFlow {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case flow = "FLOW"
+extension Auth0.LogStreamHttpResponseSchema {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case paused
+        case suspended
+        case other(String)
     }
 }

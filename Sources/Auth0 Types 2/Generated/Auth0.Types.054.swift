@@ -4,17 +4,43 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GetGuardianFactorsProviderSmsTwilioResponseContent: Hashable, Sendable, JSON.Coded {
-        public var from: String?
-        public var messagingServiceSid: String?
-        public var authToken: String?
-        public var sid: String?
+    public struct SetGuardianFactorsProviderPushNotificationResponseContent: Hashable, Sendable, JSON.Coded {
+        public var provider: Auth0.SetGuardianFactorsProviderPushNotificationResponseContent.Provider?
 
-        public init(from: String? = nil, messagingServiceSid: String? = nil, authToken: String? = nil, sid: String? = nil) {
-            self.from = from
-            self.messagingServiceSid = messagingServiceSid
-            self.authToken = authToken
-            self.sid = sid
+        public init(provider: Auth0.SetGuardianFactorsProviderPushNotificationResponseContent.Provider? = nil) {
+            self.provider = provider
         }
+    }
+}
+
+extension Auth0.SetGuardianFactorsProviderPushNotificationResponseContent.Provider {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "guardian": .guardian
+            case "sns": .sns
+            case "direct": .direct
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .guardian: "guardian"
+        case .sns: "sns"
+        case .direct: "direct"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Auth0.SetGuardianFactorsProviderPushNotificationResponseContent {
+    public enum Provider: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case guardian
+        case sns
+        case direct
+        case other(String)
     }
 }

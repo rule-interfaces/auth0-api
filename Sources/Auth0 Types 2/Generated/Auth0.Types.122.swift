@@ -4,33 +4,28 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LinkedClientConfiguration: Hashable, Sendable, JSON.Coded {
-        public var clientId: String
+    public struct TokenVaultPrivilegedAccessGrant: Hashable, Sendable, JSON.Coded {
+        public var connection: String
+        public var scopes: [String]
 
-        public init(clientId: String) {
-            self.clientId = clientId
+        public init(connection: String, scopes: [String]) {
+            self.connection = connection
+            self.scopes = scopes
         }
     }
 }
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NativeSocialLoginApplePatch: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool?
+    public struct TokenQuotaClientCredentials: Hashable, Sendable, JSON.Coded {
+        public var enforce: Bool?
+        public var perDay: Int64?
+        public var perHour: Int64?
 
-        public init(enabled: Bool? = nil) {
-            self.enabled = enabled
-        }
-    }
-}
-
-extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct NativeSocialLoginFacebookPatch: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool?
-
-        public init(enabled: Bool? = nil) {
-            self.enabled = enabled
+        public init(enforce: Bool? = nil, perDay: Int64? = nil, perHour: Int64? = nil) {
+            self.enforce = enforce
+            self.perDay = perDay
+            self.perHour = perHour
         }
     }
 }

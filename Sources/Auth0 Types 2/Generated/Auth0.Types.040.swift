@@ -4,16 +4,16 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SetGuardianFactorPhoneMessageTypesResponseContent: Hashable, Sendable, JSON.Coded {
-        public var messageTypes: [Auth0.SetGuardianFactorPhoneMessageTypesResponseContent.MessageTypes]?
+    public struct GetGuardianFactorPhoneMessageTypesResponseContent: Hashable, Sendable, JSON.Coded {
+        public var messageTypes: [Auth0.GetGuardianFactorPhoneMessageTypesResponseContent.MessageTypes]?
 
-        public init(messageTypes: [Auth0.SetGuardianFactorPhoneMessageTypesResponseContent.MessageTypes]? = nil) {
+        public init(messageTypes: [Auth0.GetGuardianFactorPhoneMessageTypesResponseContent.MessageTypes]? = nil) {
             self.messageTypes = messageTypes
         }
     }
 }
 
-extension Auth0.SetGuardianFactorPhoneMessageTypesResponseContent.MessageTypes {
+extension Auth0.GetGuardianFactorPhoneMessageTypesResponseContent.MessageTypes {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -34,7 +34,7 @@ extension Auth0.SetGuardianFactorPhoneMessageTypesResponseContent.MessageTypes {
     }
 }
 
-extension Auth0.SetGuardianFactorPhoneMessageTypesResponseContent {
+extension Auth0.GetGuardianFactorPhoneMessageTypesResponseContent {
     public enum MessageTypes: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case sms
         case voice

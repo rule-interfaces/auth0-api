@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionJsonCreateJson: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionHubspotGetContact: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionJsonCreateJson.TypeValue
-        public let action: Auth0.FlowActionJsonCreateJson.Action
-        public var params: Auth0.FlowActionJsonCreateJsonParams
+        public let type: Auth0.FlowActionHubspotGetContact.TypeValue
+        public let action: Auth0.FlowActionHubspotGetContact.Action
+        public var params: Auth0.FlowActionHubspotGetContactParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionJsonCreateJsonParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionHubspotGetContactParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
-            self.type = .json
-            self.action = .createJson
+            self.type = .hubspot
+            self.action = .getContact
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionJsonCreateJson.TypeValue,
-            action: Auth0.FlowActionJsonCreateJson.Action,
-            params: Auth0.FlowActionJsonCreateJsonParams,
+            type: Auth0.FlowActionHubspotGetContact.TypeValue,
+            action: Auth0.FlowActionHubspotGetContact.Action,
+            params: Auth0.FlowActionHubspotGetContactParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionJsonCreateJson.TypeValue {
+extension Auth0.FlowActionHubspotGetContact.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionJsonCreateJson.Action {
+extension Auth0.FlowActionHubspotGetContact.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionJsonCreateJson {
+extension Auth0.FlowActionHubspotGetContact {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case json = "JSON"
+        case hubspot = "HUBSPOT"
     }
 }
 
-extension Auth0.FlowActionJsonCreateJson {
+extension Auth0.FlowActionHubspotGetContact {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case createJson = "CREATE_JSON"
+        case getContact = "GET_CONTACT"
     }
 }

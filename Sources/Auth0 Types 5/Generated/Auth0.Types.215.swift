@@ -19,6 +19,7 @@ extension Auth0 {
         public var options: Auth0.EventStreamCloudEventConnectionUpdatedPreviousObject1Options?
         public var showAsButton: Bool?
 
+        @inline(never)
         public init(
             id: String,
             name: String,

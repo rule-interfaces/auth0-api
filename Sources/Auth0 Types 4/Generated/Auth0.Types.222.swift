@@ -5,11 +5,11 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventOrgMemberAddedPreviousObject: Hashable, Sendable, JSON.Coded {
-        public var organization: Auth0.EventStreamCloudEventOrgMemberAddedPreviousObjectOrganization
-        public var user: Auth0.EventStreamCloudEventOrgMemberAddedPreviousObjectUser
+    public struct EventStreamCloudEventOrgMemberAddedObject: Hashable, Sendable, JSON.Coded {
+        public var organization: Auth0.EventStreamCloudEventOrgMemberAddedObjectOrganization
+        public var user: Auth0.EventStreamCloudEventOrgMemberAddedObjectUser
 
-        public init(organization: Auth0.EventStreamCloudEventOrgMemberAddedPreviousObjectOrganization, user: Auth0.EventStreamCloudEventOrgMemberAddedPreviousObjectUser) {
+        public init(organization: Auth0.EventStreamCloudEventOrgMemberAddedObjectOrganization, user: Auth0.EventStreamCloudEventOrgMemberAddedObjectUser) {
             self.organization = organization
             self.user = user
         }

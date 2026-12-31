@@ -4,13 +4,31 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventOrgUpdatedObjectBrandingColors: Hashable, Sendable, JSON.Coded {
-        public var primary: String?
-        public var pageBackground: String?
+    public struct EventStreamCloudEventOrgGroupRoleDeletedPreviousObjectGroup2: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Auth0.EventStreamCloudEventOrgGroupRoleDeletedPreviousObjectGroup2.TypeValue
+        public var externalId: String?
 
-        public init(primary: String? = nil, pageBackground: String? = nil) {
-            self.primary = primary
-            self.pageBackground = pageBackground
+        public init(id: String, externalId: String? = nil) {
+            self.id = id
+            self.externalId = externalId
+            self.type = .tenant
         }
+
+        private init(id: String, type: Auth0.EventStreamCloudEventOrgGroupRoleDeletedPreviousObjectGroup2.TypeValue, externalId: String?) {
+            self.id = id
+            self.type = type
+            self.externalId = externalId
+        }
+    }
+}
+
+extension Auth0.EventStreamCloudEventOrgGroupRoleDeletedPreviousObjectGroup2.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Auth0.EventStreamCloudEventOrgGroupRoleDeletedPreviousObjectGroup2 {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case tenant
     }
 }

@@ -7,12 +7,12 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GetClientCredentialResponseContent: Hashable, Sendable, JSON.Coded {
+    public struct PostClientCredentialResponseContent: Hashable, Sendable, JSON.Coded {
         public var id: String?
         public var name: String?
         public var kid: String?
-        public var alg: Auth0.GetClientCredentialResponseContent.Alg?
-        public var credentialType: Auth0.GetClientCredentialResponseContent.CredentialType?
+        public var alg: Auth0.PostClientCredentialResponseContent.Alg?
+        public var credentialType: Auth0.PostClientCredentialResponseContent.CredentialType?
         public var subjectDn: String?
         public var thumbprintSha256: String?
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
@@ -25,8 +25,8 @@ extension Auth0 {
             id: String? = nil,
             name: String? = nil,
             kid: String? = nil,
-            alg: Auth0.GetClientCredentialResponseContent.Alg? = nil,
-            credentialType: Auth0.GetClientCredentialResponseContent.CredentialType? = nil,
+            alg: Auth0.PostClientCredentialResponseContent.Alg? = nil,
+            credentialType: Auth0.PostClientCredentialResponseContent.CredentialType? = nil,
             subjectDn: String? = nil,
             thumbprintSha256: String? = nil,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
@@ -49,7 +49,7 @@ extension Auth0 {
     }
 }
 
-extension Auth0.GetClientCredentialResponseContent.Alg {
+extension Auth0.PostClientCredentialResponseContent.Alg {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -72,7 +72,7 @@ extension Auth0.GetClientCredentialResponseContent.Alg {
     }
 }
 
-extension Auth0.GetClientCredentialResponseContent.CredentialType {
+extension Auth0.PostClientCredentialResponseContent.CredentialType {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -95,7 +95,7 @@ extension Auth0.GetClientCredentialResponseContent.CredentialType {
     }
 }
 
-extension Auth0.GetClientCredentialResponseContent {
+extension Auth0.PostClientCredentialResponseContent {
     public enum Alg: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case rs256
         case rs384
@@ -104,7 +104,7 @@ extension Auth0.GetClientCredentialResponseContent {
     }
 }
 
-extension Auth0.GetClientCredentialResponseContent {
+extension Auth0.PostClientCredentialResponseContent {
     public enum CredentialType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case publicKey
         case certSubjectDn

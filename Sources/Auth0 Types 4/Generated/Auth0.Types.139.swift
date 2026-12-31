@@ -5,13 +5,13 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TokenQuotaConfiguration: Hashable, Sendable, JSON.Coded {
-        public var clientCredentials: Auth0.TokenQuotaClientCredentials
+    public struct SessionActorMetadata: Hashable, Sendable, JSON.Coded {
+        public var sub: String
         @Rest
-        public var additional: [String: JSON]
+        public var additional: [String: Auth0.SessionActorClaimValue]
 
-        public init(clientCredentials: Auth0.TokenQuotaClientCredentials, additional: [String: JSON] = [:]) {
-            self.clientCredentials = clientCredentials
+        public init(sub: String, additional: [String: Auth0.SessionActorClaimValue] = [:]) {
+            self.sub = sub
             self.additional = additional
         }
     }

@@ -6,28 +6,28 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogStreamEventGridResponseSchema: Hashable, Sendable, JSON.Coded {
+    public struct LogStreamEventBridgeResponseSchema: Hashable, Sendable, JSON.Coded {
         public var id: String?
         public var name: String?
-        public var status: Auth0.LogStreamEventGridResponseSchema.Status?
+        public var status: Auth0.LogStreamEventBridgeResponseSchema.Status?
         public var type: String?
         @Named("isPriority")
         public var isPriority: Bool?
         public var filters: [Auth0.LogStreamFilter]?
         public var piiConfig: Auth0.LogStreamPiiConfig?
-        public var sink: Auth0.LogStreamEventGridSink?
+        public var sink: Auth0.LogStreamEventBridgeSink?
         @Rest
         public var additional: [String: JSON]
 
         public init(
             id: String? = nil,
             name: String? = nil,
-            status: Auth0.LogStreamEventGridResponseSchema.Status? = nil,
+            status: Auth0.LogStreamEventBridgeResponseSchema.Status? = nil,
             type: String? = nil,
             isPriority: Bool? = nil,
             filters: [Auth0.LogStreamFilter]? = nil,
             piiConfig: Auth0.LogStreamPiiConfig? = nil,
-            sink: Auth0.LogStreamEventGridSink? = nil,
+            sink: Auth0.LogStreamEventBridgeSink? = nil,
             additional: [String: JSON] = [:]
         ) {
             self.id = id
@@ -43,7 +43,7 @@ extension Auth0 {
     }
 }
 
-extension Auth0.LogStreamEventGridResponseSchema.Status {
+extension Auth0.LogStreamEventBridgeResponseSchema.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -66,7 +66,7 @@ extension Auth0.LogStreamEventGridResponseSchema.Status {
     }
 }
 
-extension Auth0.LogStreamEventGridResponseSchema {
+extension Auth0.LogStreamEventBridgeResponseSchema {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case paused

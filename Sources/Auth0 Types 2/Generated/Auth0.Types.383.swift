@@ -4,11 +4,11 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormBlockHtmlConfig: Hashable, Sendable, JSON.Coded {
-        public var content: String?
+    public struct FormBlockDividerConfig: Hashable, Sendable, JSON.Coded {
+        public var text: String?
 
-        public init(content: String? = nil) {
-            self.content = content
+        public init(text: String? = nil) {
+            self.text = text
         }
     }
 }

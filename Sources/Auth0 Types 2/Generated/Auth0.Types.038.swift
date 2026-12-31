@@ -4,7 +4,22 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SetEmailFactorSettingsResponseContent: Hashable, Sendable, JSON.Coded {
+    public struct UpdateGuardianFactorDuoSettingsResponseContent: Hashable, Sendable, JSON.Coded {
+        public var ikey: String?
+        public var skey: String?
+        public var host: String?
+
+        public init(ikey: String? = nil, skey: String? = nil, host: String? = nil) {
+            self.ikey = ikey
+            self.skey = skey
+            self.host = host
+        }
+    }
+}
+
+extension Auth0 {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GetEmailFactorSettingsResponseContent: Hashable, Sendable, JSON.Coded {
         public var otpLength: Int64
         public var otpExpirationTime: Int64
 

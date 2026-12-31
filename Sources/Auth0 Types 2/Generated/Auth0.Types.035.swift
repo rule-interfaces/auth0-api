@@ -1,63 +1,52 @@
 public import Auth0_Types_1
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GetGuardianEnrollmentResponseContent: Hashable, Sendable, JSON.Coded {
+    public struct FormStyle: Hashable, Sendable, JSON.Coded {
+        public var css: String?
+
+        public init(css: String? = nil) {
+            self.css = css
+        }
+    }
+}
+
+extension Auth0 {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GetGroupResponseContent: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var status: Auth0.GetGuardianEnrollmentResponseContent.Status?
-        public var name: String?
-        public var identifier: String?
-        public var phoneNumber: String?
-        public var enrolledAt: String?
-        public var lastAuth: String?
+        public var name: String
+        public var tenantName: String
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var externalId: String?
+        public var connectionId: String?
+        @Rest
+        public var additional: [String: JSON]
 
         public init(
             id: String,
-            status: Auth0.GetGuardianEnrollmentResponseContent.Status? = nil,
-            name: String? = nil,
-            identifier: String? = nil,
-            phoneNumber: String? = nil,
-            enrolledAt: String? = nil,
-            lastAuth: String? = nil
+            name: String,
+            tenantName: String,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            externalId: String? = nil,
+            connectionId: String? = nil,
+            additional: [String: JSON] = [:]
         ) {
             self.id = id
-            self.status = status
             self.name = name
-            self.identifier = identifier
-            self.phoneNumber = phoneNumber
-            self.enrolledAt = enrolledAt
-            self.lastAuth = lastAuth
+            self.tenantName = tenantName
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.externalId = externalId
+            self.connectionId = connectionId
+            self.additional = additional
         }
-    }
-}
-
-extension Auth0.GetGuardianEnrollmentResponseContent.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "pending": .pending
-            case "confirmed": .confirmed
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .pending: "pending"
-        case .confirmed: "confirmed"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.GetGuardianEnrollmentResponseContent {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case pending
-        case confirmed
-        case other(String)
     }
 }

@@ -1,8 +1,6 @@
 public import Auth0_Types_1
 public import Coder
 import Coder_Macros
-import Form_IETF_RFC_3339
-import Form_IETF_RFC_3986
 public import IETF_RFC_3339
 public import IETF_RFC_3986
 public import JSON
@@ -12,24 +10,26 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventConnectionCreatedPreviousObject2Options: Hashable, Sendable, JSON.Coded {
-        public var assertionDecryptionSettings: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2OptionsAssertionDecryptionSettings?
+    public struct EventStreamCloudEventConnectionCreatedPreviousObject3Options: Hashable, Sendable, JSON.Coded {
+        @Named("pingFederateBaseUrl")
+        public var pingFederateBaseUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var assertionDecryptionSettings: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3OptionsAssertionDecryptionSettings?
         public var cert: String?
         public var certRolloverNotification: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("digestAlgorithm")
-        public var digestAlgorithm: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options.DigestAlgorithm?
+        public var digestAlgorithm: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3Options.DigestAlgorithm?
         public var domainAliases: [String]?
         @Named("entityId")
         public var entityId: String?
         public var expires: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var iconUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var idpinitiated: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2OptionsIdpinitiated?
+        public var idpinitiated: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3OptionsIdpinitiated?
         public var nonPersistentAttrs: [String]?
         @Named("protocolBinding")
-        public var protocolBinding: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options.ProtocolBinding?
-        public var setUserRootAttributes: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options.SetUserRootAttributes?
+        public var protocolBinding: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3Options.ProtocolBinding?
+        public var setUserRootAttributes: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3Options.SetUserRootAttributes?
         @Named("signatureAlgorithm")
-        public var signatureAlgorithm: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options.SignatureAlgorithm?
+        public var signatureAlgorithm: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3Options.SignatureAlgorithm?
         @Named("signInEndpoint")
         public var signInEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
         @Named("signingCert")
@@ -40,70 +40,31 @@ extension Auth0 {
         public var tenantDomain: String?
         public var thumbprints: [String]?
         public var upstreamParams: JSON?
-        public var debug: Bool?
-        public var deflate: Bool?
-        @Named("destinationUrl")
-        public var destinationUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        @Named("disableFieldsMapFix")
-        public var disableFieldsMapFix: Bool?
-        @Named("disableSignout")
-        public var disableSignout: Bool?
-        public var discoveryUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        @Named("fieldsMap")
-        public var fieldsMap: JSON?
-        @Named("fieldsMapJsonRaw")
-        public var fieldsMapJsonRaw: String?
-        public var globalTokenRevocationJwtIss: String?
-        public var globalTokenRevocationJwtSub: String?
-        @Named("metadataUrl")
-        public var metadataUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var oidcMetadata: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2OptionsOidcMetadata?
-        @Named("recipientUrl")
-        public var recipientUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        @Named("requestTemplate")
-        public var requestTemplate: String?
-        @Named("signOutEndpoint")
-        public var signOutEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var userIdAttribute: String?
 
         public init(
-            assertionDecryptionSettings: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2OptionsAssertionDecryptionSettings? = nil,
+            pingFederateBaseUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            assertionDecryptionSettings: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3OptionsAssertionDecryptionSettings? = nil,
             cert: String? = nil,
             certRolloverNotification: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            digestAlgorithm: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options.DigestAlgorithm? = nil,
+            digestAlgorithm: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3Options.DigestAlgorithm? = nil,
             domainAliases: [String]? = nil,
             entityId: String? = nil,
             expires: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             iconUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            idpinitiated: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2OptionsIdpinitiated? = nil,
+            idpinitiated: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3OptionsIdpinitiated? = nil,
             nonPersistentAttrs: [String]? = nil,
-            protocolBinding: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options.ProtocolBinding? = nil,
-            setUserRootAttributes: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options.SetUserRootAttributes? = nil,
-            signatureAlgorithm: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options.SignatureAlgorithm? = nil,
+            protocolBinding: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3Options.ProtocolBinding? = nil,
+            setUserRootAttributes: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3Options.SetUserRootAttributes? = nil,
+            signatureAlgorithm: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3Options.SignatureAlgorithm? = nil,
             signInEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
             signingCert: String? = nil,
             signSamlRequest: Bool? = nil,
             subject: JSON? = nil,
             tenantDomain: String? = nil,
             thumbprints: [String]? = nil,
-            upstreamParams: JSON? = nil,
-            debug: Bool? = nil,
-            deflate: Bool? = nil,
-            destinationUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            disableFieldsMapFix: Bool? = nil,
-            disableSignout: Bool? = nil,
-            discoveryUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            fieldsMap: JSON? = nil,
-            fieldsMapJsonRaw: String? = nil,
-            globalTokenRevocationJwtIss: String? = nil,
-            globalTokenRevocationJwtSub: String? = nil,
-            metadataUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            oidcMetadata: Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2OptionsOidcMetadata? = nil,
-            recipientUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            requestTemplate: String? = nil,
-            signOutEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            userIdAttribute: String? = nil
+            upstreamParams: JSON? = nil
         ) {
+            self.pingFederateBaseUrl = pingFederateBaseUrl
             self.assertionDecryptionSettings = assertionDecryptionSettings
             self.cert = cert
             self.certRolloverNotification = certRolloverNotification
@@ -124,27 +85,11 @@ extension Auth0 {
             self.tenantDomain = tenantDomain
             self.thumbprints = thumbprints
             self.upstreamParams = upstreamParams
-            self.debug = debug
-            self.deflate = deflate
-            self.destinationUrl = destinationUrl
-            self.disableFieldsMapFix = disableFieldsMapFix
-            self.disableSignout = disableSignout
-            self.discoveryUrl = discoveryUrl
-            self.fieldsMap = fieldsMap
-            self.fieldsMapJsonRaw = fieldsMapJsonRaw
-            self.globalTokenRevocationJwtIss = globalTokenRevocationJwtIss
-            self.globalTokenRevocationJwtSub = globalTokenRevocationJwtSub
-            self.metadataUrl = metadataUrl
-            self.oidcMetadata = oidcMetadata
-            self.recipientUrl = recipientUrl
-            self.requestTemplate = requestTemplate
-            self.signOutEndpoint = signOutEndpoint
-            self.userIdAttribute = userIdAttribute
         }
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options.DigestAlgorithm {
+extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3Options.DigestAlgorithm {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -165,7 +110,7 @@ extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options.Dig
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options.ProtocolBinding {
+extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3Options.ProtocolBinding {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -186,7 +131,7 @@ extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options.Pro
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options.SetUserRootAttributes {
+extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3Options.SetUserRootAttributes {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -209,7 +154,7 @@ extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options.Set
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options.SignatureAlgorithm {
+extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3Options.SignatureAlgorithm {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -230,7 +175,7 @@ extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options.Sig
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options {
+extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3Options {
     public enum DigestAlgorithm: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case sha1
         case sha256
@@ -238,7 +183,7 @@ extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options {
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options {
+extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3Options {
     public enum ProtocolBinding: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case urnOasisNamesTcSaml20BindingsHttpPost
         case urnOasisNamesTcSaml20BindingsHttpRedirect
@@ -246,7 +191,7 @@ extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options {
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options {
+extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3Options {
     public enum SetUserRootAttributes: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case onEachLogin
         case onFirstLogin
@@ -255,7 +200,7 @@ extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options {
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject2Options {
+extension Auth0.EventStreamCloudEventConnectionCreatedPreviousObject3Options {
     public enum SignatureAlgorithm: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case rsaSha1
         case rsaSha256

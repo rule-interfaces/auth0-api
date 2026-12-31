@@ -3,30 +3,34 @@ public import JSON
 public import JSON_Macros
 
 extension Auth0 {
-    public enum RateLimitPolicyConfiguration: Hashable, Sendable, JSON.Coded {
-        indirect case allow(Auth0.RateLimitPolicyConfiguration.Allow)
-        indirect case object(Auth0.RateLimitPolicyConfiguration.Object)
-        indirect case redirect(Auth0.RateLimitPolicyConfiguration.Redirect)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct UpdateSettingsResponseContent: Hashable, Sendable, JSON.Coded {
+        public var universalLoginExperience: Auth0.UpdateSettingsResponseContent.UniversalLoginExperience?
+        public var identifierFirst: Bool?
+        public var webauthnPlatformFirstFactor: Bool?
+        @Rest
+        public var additional: [String: JSON]
+
+        public init(
+            universalLoginExperience: Auth0.UpdateSettingsResponseContent.UniversalLoginExperience? = nil,
+            identifierFirst: Bool? = nil,
+            webauthnPlatformFirstFactor: Bool? = nil,
+            additional: [String: JSON] = [:]
+        ) {
+            self.universalLoginExperience = universalLoginExperience
+            self.identifierFirst = identifierFirst
+            self.webauthnPlatformFirstFactor = webauthnPlatformFirstFactor
+            self.additional = additional
+        }
     }
 }
 
-extension Auth0.RateLimitPolicyConfiguration.Allow.Action {
-    public var description: String { rawValue }
-}
-
-extension Auth0.RateLimitPolicyConfiguration.Allow {
-    public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case allow
-    }
-}
-
-extension Auth0.RateLimitPolicyConfiguration.Object.Action {
+extension Auth0.UpdateSettingsResponseContent.UniversalLoginExperience {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "block": .block
-            case "log": .log
+            case "new": .new
+            case "classic": .classic
             default: .other(rawValue)
             }
     }
@@ -35,97 +39,17 @@ extension Auth0.RateLimitPolicyConfiguration.Object.Action {
 
     public var description: String {
         switch self {
-        case .block: "block"
-        case .log: "log"
+        case .new: "new"
+        case .classic: "classic"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.RateLimitPolicyConfiguration.Object {
-    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case block
-        case log
+extension Auth0.UpdateSettingsResponseContent {
+    public enum UniversalLoginExperience: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case new
+        case classic
         case other(String)
-    }
-}
-
-extension Auth0.RateLimitPolicyConfiguration.Redirect.Action {
-    public var description: String { rawValue }
-}
-
-extension Auth0.RateLimitPolicyConfiguration.Redirect {
-    public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case redirect
-    }
-}
-
-extension Auth0.RateLimitPolicyConfiguration {
-    public static var coder: Auth0.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["action"] == .string("redirect") { return .redirect(try Auth0.RateLimitPolicyConfiguration.Redirect.coder.parse(json: json)) }
-                if json.isObject && json["action"] == .string("allow") { return .allow(try Auth0.RateLimitPolicyConfiguration.Allow.coder.parse(json: json)) }
-                if json.isObject && Auth0.has(json, ["action", "limit"]) { return .object(try Auth0.RateLimitPolicyConfiguration.Object.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .allow(let value): try Auth0.RateLimitPolicyConfiguration.Allow.coder.json(value)
-                case .object(let value): try Auth0.RateLimitPolicyConfiguration.Object.coder.json(value)
-                case .redirect(let value): try Auth0.RateLimitPolicyConfiguration.Redirect.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension Auth0.RateLimitPolicyConfiguration {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Allow: Hashable, Sendable, JSON.Coded {
-        public let action: Auth0.RateLimitPolicyConfiguration.Allow.Action
-
-        public init() {
-            self.action = .allow
-        }
-
-        private init(action: Auth0.RateLimitPolicyConfiguration.Allow.Action) {
-            self.action = action
-        }
-    }
-}
-
-extension Auth0.RateLimitPolicyConfiguration {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Object: Hashable, Sendable, JSON.Coded {
-        public var action: Auth0.RateLimitPolicyConfiguration.Object.Action
-        public var limit: Int64
-
-        public init(action: Auth0.RateLimitPolicyConfiguration.Object.Action, limit: Int64) {
-            self.action = action
-            self.limit = limit
-        }
-    }
-}
-
-extension Auth0.RateLimitPolicyConfiguration {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Redirect: Hashable, Sendable, JSON.Coded {
-        public let action: Auth0.RateLimitPolicyConfiguration.Redirect.Action
-        public var limit: Int64
-        public var redirectUri: String
-
-        public init(limit: Int64, redirectUri: String) {
-            self.limit = limit
-            self.redirectUri = redirectUri
-            self.action = .redirect
-        }
-
-        private init(action: Auth0.RateLimitPolicyConfiguration.Redirect.Action, limit: Int64, redirectUri: String) {
-            self.action = action
-            self.limit = limit
-            self.redirectUri = redirectUri
-        }
     }
 }

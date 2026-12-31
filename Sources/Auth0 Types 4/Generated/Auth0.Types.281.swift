@@ -6,20 +6,20 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordless: Hashable, Sendable, JSON.Coded {
+    public struct EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterprise: Hashable, Sendable, JSON.Coded {
         public var connection: String
-        public var userId: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordlessUserId
-        public var provider: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordless.Provider
+        public var userId: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterpriseUserId
+        public var provider: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterprise.Provider
         @Named("isSocial")
-        public let isSocial: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordless.IsSocial
+        public let isSocial: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterprise.IsSocial
         @Named("profileData")
-        public var profileData: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordlessProfileData?
+        public var profileData: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterpriseProfileData?
 
         public init(
             connection: String,
-            userId: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordlessUserId,
-            provider: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordless.Provider,
-            profileData: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordlessProfileData? = nil
+            userId: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterpriseUserId,
+            provider: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterprise.Provider,
+            profileData: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterpriseProfileData? = nil
         ) {
             self.connection = connection
             self.userId = userId
@@ -30,10 +30,10 @@ extension Auth0 {
 
         private init(
             connection: String,
-            userId: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordlessUserId,
-            provider: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordless.Provider,
-            isSocial: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordless.IsSocial,
-            profileData: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordlessProfileData?
+            userId: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterpriseUserId,
+            provider: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterprise.Provider,
+            isSocial: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterprise.IsSocial,
+            profileData: Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterpriseProfileData?
         ) {
             self.connection = connection
             self.userId = userId
@@ -44,12 +44,21 @@ extension Auth0 {
     }
 }
 
-extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordless.Provider {
+extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterprise.Provider {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "email": .email
-            case "sms": .sms
+            case "ad": .ad
+            case "adfs": .adfs
+            case "google-apps": .googleApps
+            case "ip": .ip
+            case "office365": .office365
+            case "oidc": .oidc
+            case "okta": .okta
+            case "pingfederate": .pingfederate
+            case "samlp": .samlp
+            case "sharepoint": .sharepoint
+            case "waad": .waad
             default: .other(rawValue)
             }
     }
@@ -58,14 +67,23 @@ extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordless
 
     public var description: String {
         switch self {
-        case .email: "email"
-        case .sms: "sms"
+        case .ad: "ad"
+        case .adfs: "adfs"
+        case .googleApps: "google-apps"
+        case .ip: "ip"
+        case .office365: "office365"
+        case .oidc: "oidc"
+        case .okta: "okta"
+        case .pingfederate: "pingfederate"
+        case .samlp: "samlp"
+        case .sharepoint: "sharepoint"
+        case .waad: "waad"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordless.IsSocial {
+extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterprise.IsSocial {
     public static var coder: Auth0.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -77,15 +95,24 @@ extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordless
     }
 }
 
-extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordless {
+extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterprise {
     public enum Provider: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case email
-        case sms
+        case ad
+        case adfs
+        case googleApps
+        case ip
+        case office365
+        case oidc
+        case okta
+        case pingfederate
+        case samlp
+        case sharepoint
+        case waad
         case other(String)
     }
 }
 
-extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordless {
+extension Auth0.EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterprise {
     public enum IsSocial: Hashable, Sendable, JSON.Coded {
         case `false`
     }

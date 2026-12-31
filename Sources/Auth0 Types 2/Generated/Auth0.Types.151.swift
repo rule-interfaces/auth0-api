@@ -1,29 +1,29 @@
 public import Auth0_Types_1
 public import JSON
-public import JSON_Macros
 
 extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct FormNodeCoordinates: Hashable, Sendable, JSON.Coded {
-        public var x: Int64
-        public var y: Int64
-
-        public init(x: Int64, y: Int64) {
-            self.x = x
-            self.y = y
-        }
+    public enum FormNodePointer: Hashable, Sendable, JSON.Coded {
+        indirect case formsCustomIdentifier(String)
+        indirect case ending(String)
+        case other(JSON)
     }
 }
 
-extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct FormEndingNodeRedirection: Hashable, Sendable, JSON.Coded {
-        public var target: String
-        public var delay: Int64?
-
-        public init(target: String, delay: Int64? = nil) {
-            self.target = target
-            self.delay = delay
-        }
+extension Auth0.FormNodePointer {
+    public static var coder: Auth0.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString && [.string("$ending")].contains(json) { return .ending(try String.coder.parse(json: json)) }
+                if json.isString { return .formsCustomIdentifier(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .formsCustomIdentifier(let value): try String.coder.json(value)
+                case .ending(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

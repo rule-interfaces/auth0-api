@@ -4,13 +4,11 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormFieldBooleanConfigOptions: Hashable, Sendable, JSON.Coded {
-        public var `true`: String?
-        public var `false`: String?
+    public struct FormBlockJumpButtonConfigStyle: Hashable, Sendable, JSON.Coded {
+        public var backgroundColor: String?
 
-        public init(true: String? = nil, false: String? = nil) {
-            self.`true` = `true`
-            self.`false` = `false`
+        public init(backgroundColor: String? = nil) {
+            self.backgroundColor = backgroundColor
         }
     }
 }

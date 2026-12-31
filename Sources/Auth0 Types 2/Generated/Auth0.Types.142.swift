@@ -4,28 +4,31 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowsVaultConnectioSetupToken: Hashable, Sendable, JSON.Coded {
-        public let type: Auth0.FlowsVaultConnectioSetupToken.TypeValue
-        public var token: String
+    public struct FlowsVaultConnectioSetupMailjetApiKey: Hashable, Sendable, JSON.Coded {
+        public let type: Auth0.FlowsVaultConnectioSetupMailjetApiKey.TypeValue
+        public var apiKey: String
+        public var secretKey: String
 
-        public init(token: String) {
-            self.token = token
-            self.type = .token
+        public init(apiKey: String, secretKey: String) {
+            self.apiKey = apiKey
+            self.secretKey = secretKey
+            self.type = .apiKey
         }
 
-        private init(type: Auth0.FlowsVaultConnectioSetupToken.TypeValue, token: String) {
+        private init(type: Auth0.FlowsVaultConnectioSetupMailjetApiKey.TypeValue, apiKey: String, secretKey: String) {
             self.type = type
-            self.token = token
+            self.apiKey = apiKey
+            self.secretKey = secretKey
         }
     }
 }
 
-extension Auth0.FlowsVaultConnectioSetupToken.TypeValue {
+extension Auth0.FlowsVaultConnectioSetupMailjetApiKey.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowsVaultConnectioSetupToken {
+extension Auth0.FlowsVaultConnectioSetupMailjetApiKey {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case token = "TOKEN"
+        case apiKey = "API_KEY"
     }
 }

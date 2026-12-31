@@ -5,24 +5,47 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SignupVerified: Hashable, Sendable, JSON.Coded {
-        public var status: Auth0.SignupVerified.Status?
-        public var verification: Auth0.SignupVerification?
+    public struct IntegrationRequiredParam: Hashable, Sendable, JSON.Coded {
+        public var type: Auth0.IntegrationRequiredParam.TypeValue?
+        public var name: String?
+        public var required: Bool?
+        public var optional: Bool?
+        public var label: String?
+        public var description: String?
+        public var defaultValue: String?
+        public var placeholder: String?
+        public var options: [Auth0.IntegrationRequiredParamOption]?
 
-        public init(status: Auth0.SignupVerified.Status? = nil, verification: Auth0.SignupVerification? = nil) {
-            self.status = status
-            self.verification = verification
+        public init(
+            type: Auth0.IntegrationRequiredParam.TypeValue? = nil,
+            name: String? = nil,
+            required: Bool? = nil,
+            optional: Bool? = nil,
+            label: String? = nil,
+            description: String? = nil,
+            defaultValue: String? = nil,
+            placeholder: String? = nil,
+            options: [Auth0.IntegrationRequiredParamOption]? = nil
+        ) {
+            self.type = type
+            self.name = name
+            self.required = required
+            self.optional = optional
+            self.label = label
+            self.description = description
+            self.defaultValue = defaultValue
+            self.placeholder = placeholder
+            self.options = options
         }
     }
 }
 
-extension Auth0.SignupVerified.Status {
+extension Auth0.IntegrationRequiredParam.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "required": .required
-            case "optional": .optional
-            case "inactive": .inactive
+            case "UNSPECIFIED": .unspecified
+            case "STRING": .string
             default: .other(rawValue)
             }
     }
@@ -31,19 +54,17 @@ extension Auth0.SignupVerified.Status {
 
     public var description: String {
         switch self {
-        case .required: "required"
-        case .optional: "optional"
-        case .inactive: "inactive"
+        case .unspecified: "UNSPECIFIED"
+        case .string: "STRING"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.SignupVerified {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case required
-        case optional
-        case inactive
+extension Auth0.IntegrationRequiredParam {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case unspecified
+        case string
         case other(String)
     }
 }

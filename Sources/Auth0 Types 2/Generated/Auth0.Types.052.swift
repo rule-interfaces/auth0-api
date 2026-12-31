@@ -4,43 +4,25 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GetGuardianFactorsProviderPushNotificationResponseContent: Hashable, Sendable, JSON.Coded {
-        public var provider: Auth0.GetGuardianFactorsProviderPushNotificationResponseContent.Provider?
+    public struct UpdateGuardianFactorsProviderPushNotificationSnsResponseContent: Hashable, Sendable, JSON.Coded {
+        public var awsAccessKeyId: String?
+        public var awsSecretAccessKey: String?
+        public var awsRegion: String?
+        public var snsApnsPlatformApplicationArn: String?
+        public var snsGcmPlatformApplicationArn: String?
 
-        public init(provider: Auth0.GetGuardianFactorsProviderPushNotificationResponseContent.Provider? = nil) {
-            self.provider = provider
+        public init(
+            awsAccessKeyId: String? = nil,
+            awsSecretAccessKey: String? = nil,
+            awsRegion: String? = nil,
+            snsApnsPlatformApplicationArn: String? = nil,
+            snsGcmPlatformApplicationArn: String? = nil
+        ) {
+            self.awsAccessKeyId = awsAccessKeyId
+            self.awsSecretAccessKey = awsSecretAccessKey
+            self.awsRegion = awsRegion
+            self.snsApnsPlatformApplicationArn = snsApnsPlatformApplicationArn
+            self.snsGcmPlatformApplicationArn = snsGcmPlatformApplicationArn
         }
-    }
-}
-
-extension Auth0.GetGuardianFactorsProviderPushNotificationResponseContent.Provider {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "guardian": .guardian
-            case "sns": .sns
-            case "direct": .direct
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .guardian: "guardian"
-        case .sns: "sns"
-        case .direct: "direct"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.GetGuardianFactorsProviderPushNotificationResponseContent {
-    public enum Provider: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case guardian
-        case sns
-        case direct
-        case other(String)
     }
 }

@@ -1,5 +1,4 @@
 public import Auth0_Contracts_2
-public import Auth0_Types
 
 extension Auth0.Path.Guardian {
     public struct Policies: Sendable {

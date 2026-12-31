@@ -1,42 +1,102 @@
 public import Auth0_Types_1
 public import Auth0_Types_2
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserEffectivePermissionRoleSourceResponseContent: Hashable, Sendable, JSON.Coded {
-        public var id: String?
+    public struct UserAuthenticationMethod: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var type: Auth0.UserAuthenticationMethod.TypeValue
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var confirmed: Bool?
         public var name: String?
-        public var description: String?
-        public var type: Auth0.UserEffectivePermissionRoleSourceResponseContent.TypeValue?
-        public var ownerId: Auth0.RoleOwnerId?
-        public var sources: [Auth0.UserEffectivePermissionRoleSourceResponseContent.Sources]?
+        public var authenticationMethods: [Auth0.UserAuthenticationMethodProperties]?
+        public var preferredAuthenticationMethod: Auth0.UserAuthenticationMethod.PreferredAuthenticationMethod?
+        public var linkId: String?
+        public var phoneNumber: String?
+        public var email: String?
+        public var keyId: String?
+        public var publicKey: String?
+        public var enrolledAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var lastAuthAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var credentialDeviceType: String?
+        public var credentialBackedUp: Bool?
+        public var identityUserId: String?
+        public var userAgent: String?
+        public var userHandle: String?
+        public var transports: [String]?
+        public var aaguid: String?
+        public var relyingPartyIdentifier: String?
 
         public init(
-            id: String? = nil,
+            id: String,
+            type: Auth0.UserAuthenticationMethod.TypeValue,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            confirmed: Bool? = nil,
             name: String? = nil,
-            description: String? = nil,
-            type: Auth0.UserEffectivePermissionRoleSourceResponseContent.TypeValue? = nil,
-            ownerId: Auth0.RoleOwnerId? = nil,
-            sources: [Auth0.UserEffectivePermissionRoleSourceResponseContent.Sources]? = nil
+            authenticationMethods: [Auth0.UserAuthenticationMethodProperties]? = nil,
+            preferredAuthenticationMethod: Auth0.UserAuthenticationMethod.PreferredAuthenticationMethod? = nil,
+            linkId: String? = nil,
+            phoneNumber: String? = nil,
+            email: String? = nil,
+            keyId: String? = nil,
+            publicKey: String? = nil,
+            enrolledAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            lastAuthAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            credentialDeviceType: String? = nil,
+            credentialBackedUp: Bool? = nil,
+            identityUserId: String? = nil,
+            userAgent: String? = nil,
+            userHandle: String? = nil,
+            transports: [String]? = nil,
+            aaguid: String? = nil,
+            relyingPartyIdentifier: String? = nil
         ) {
             self.id = id
-            self.name = name
-            self.description = description
             self.type = type
-            self.ownerId = ownerId
-            self.sources = sources
+            self.createdAt = createdAt
+            self.confirmed = confirmed
+            self.name = name
+            self.authenticationMethods = authenticationMethods
+            self.preferredAuthenticationMethod = preferredAuthenticationMethod
+            self.linkId = linkId
+            self.phoneNumber = phoneNumber
+            self.email = email
+            self.keyId = keyId
+            self.publicKey = publicKey
+            self.enrolledAt = enrolledAt
+            self.lastAuthAt = lastAuthAt
+            self.credentialDeviceType = credentialDeviceType
+            self.credentialBackedUp = credentialBackedUp
+            self.identityUserId = identityUserId
+            self.userAgent = userAgent
+            self.userHandle = userHandle
+            self.transports = transports
+            self.aaguid = aaguid
+            self.relyingPartyIdentifier = relyingPartyIdentifier
         }
     }
 }
 
-extension Auth0.UserEffectivePermissionRoleSourceResponseContent.TypeValue {
+extension Auth0.UserAuthenticationMethod.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "tenant": .tenant
-            case "organization": .organization
+            case "recovery-code": .recoveryCode
+            case "totp": .totp
+            case "push": .push
+            case "phone": .phone
+            case "email": .email
+            case "email-verification": .emailVerification
+            case "webauthn-roaming": .webauthnRoaming
+            case "webauthn-platform": .webauthnPlatform
+            case "guardian": .guardian
+            case "passkey": .passkey
+            case "password": .password
             default: .other(rawValue)
             }
     }
@@ -45,19 +105,28 @@ extension Auth0.UserEffectivePermissionRoleSourceResponseContent.TypeValue {
 
     public var description: String {
         switch self {
-        case .tenant: "tenant"
-        case .organization: "organization"
+        case .recoveryCode: "recovery-code"
+        case .totp: "totp"
+        case .push: "push"
+        case .phone: "phone"
+        case .email: "email"
+        case .emailVerification: "email-verification"
+        case .webauthnRoaming: "webauthn-roaming"
+        case .webauthnPlatform: "webauthn-platform"
+        case .guardian: "guardian"
+        case .passkey: "passkey"
+        case .password: "password"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.UserEffectivePermissionRoleSourceResponseContent.Sources {
+extension Auth0.UserAuthenticationMethod.PreferredAuthenticationMethod {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "direct": .direct
-            case "groups": .groups
+            case "voice": .voice
+            case "sms": .sms
             default: .other(rawValue)
             }
     }
@@ -66,25 +135,34 @@ extension Auth0.UserEffectivePermissionRoleSourceResponseContent.Sources {
 
     public var description: String {
         switch self {
-        case .direct: "direct"
-        case .groups: "groups"
+        case .voice: "voice"
+        case .sms: "sms"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.UserEffectivePermissionRoleSourceResponseContent {
+extension Auth0.UserAuthenticationMethod {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case tenant
-        case organization
+        case recoveryCode
+        case totp
+        case push
+        case phone
+        case email
+        case emailVerification
+        case webauthnRoaming
+        case webauthnPlatform
+        case guardian
+        case passkey
+        case password
         case other(String)
     }
 }
 
-extension Auth0.UserEffectivePermissionRoleSourceResponseContent {
-    public enum Sources: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case direct
-        case groups
+extension Auth0.UserAuthenticationMethod {
+    public enum PreferredAuthenticationMethod: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case voice
+        case sms
         case other(String)
     }
 }

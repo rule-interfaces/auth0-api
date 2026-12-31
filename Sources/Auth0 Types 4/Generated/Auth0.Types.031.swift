@@ -14,7 +14,7 @@ extension Auth0 {
         public var enabledClients: [String]?
         public var isDomainConnection: Bool?
         public var showAsButton: Bool?
-        public var metadata: [String: String]?
+        public var metadata: [String: String?]?
         public var authentication: Auth0.ConnectionAuthenticationPurpose?
         public var connectedAccounts: Auth0.ConnectionConnectedAccountsPurpose?
         public var crossAppAccessRequestingApp: Auth0.CrossAppAccessRequestingApp?
@@ -30,7 +30,7 @@ extension Auth0 {
             enabledClients: [String]? = nil,
             isDomainConnection: Bool? = nil,
             showAsButton: Bool? = nil,
-            metadata: [String: String]? = nil,
+            metadata: [String: String?]? = nil,
             authentication: Auth0.ConnectionAuthenticationPurpose? = nil,
             connectedAccounts: Auth0.ConnectionConnectedAccountsPurpose? = nil,
             crossAppAccessRequestingApp: Auth0.CrossAppAccessRequestingApp? = nil,

@@ -5,107 +5,17 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrganizationAllConnectionPost: Hashable, Sendable, JSON.Coded {
-        public var connectionId: String
-        public var organizationConnectionName: String?
-        public var assignMembershipOnLogin: Bool?
-        public var showAsButton: Bool?
-        public var isSignupEnabled: Bool?
-        public var organizationAccessLevel: Auth0.OrganizationAllConnectionPost.OrganizationAccessLevel?
-        public var organizationMemberAccessLevel: Auth0.OrganizationAllConnectionPost.OrganizationMemberAccessLevel?
-        public var isEnabled: Bool?
-        public var connection: Auth0.OrganizationConnectionInformation?
+    public struct ListOrganizationClientGrantsOffsetPaginatedResponseContent: Hashable, Sendable, JSON.Coded {
+        public var start: Double?
+        public var limit: Double?
+        public var total: Double?
+        public var clientGrants: [Auth0.OrganizationClientGrant]?
 
-        public init(
-            connectionId: String,
-            organizationConnectionName: String? = nil,
-            assignMembershipOnLogin: Bool? = nil,
-            showAsButton: Bool? = nil,
-            isSignupEnabled: Bool? = nil,
-            organizationAccessLevel: Auth0.OrganizationAllConnectionPost.OrganizationAccessLevel? = nil,
-            organizationMemberAccessLevel: Auth0.OrganizationAllConnectionPost.OrganizationMemberAccessLevel? = nil,
-            isEnabled: Bool? = nil,
-            connection: Auth0.OrganizationConnectionInformation? = nil
-        ) {
-            self.connectionId = connectionId
-            self.organizationConnectionName = organizationConnectionName
-            self.assignMembershipOnLogin = assignMembershipOnLogin
-            self.showAsButton = showAsButton
-            self.isSignupEnabled = isSignupEnabled
-            self.organizationAccessLevel = organizationAccessLevel
-            self.organizationMemberAccessLevel = organizationMemberAccessLevel
-            self.isEnabled = isEnabled
-            self.connection = connection
+        public init(start: Double? = nil, limit: Double? = nil, total: Double? = nil, clientGrants: [Auth0.OrganizationClientGrant]? = nil) {
+            self.start = start
+            self.limit = limit
+            self.total = total
+            self.clientGrants = clientGrants
         }
-    }
-}
-
-extension Auth0.OrganizationAllConnectionPost.OrganizationAccessLevel {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "none": .none
-            case "readonly": .readonly
-            case "limited": .limited
-            case "full": .full
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .none: "none"
-        case .readonly: "readonly"
-        case .limited: "limited"
-        case .full: "full"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.OrganizationAllConnectionPost.OrganizationMemberAccessLevel {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "none": .none
-            case "readonly": .readonly
-            case "limited": .limited
-            case "full": .full
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .none: "none"
-        case .readonly: "readonly"
-        case .limited: "limited"
-        case .full: "full"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.OrganizationAllConnectionPost {
-    public enum OrganizationAccessLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case none
-        case readonly
-        case limited
-        case full
-        case other(String)
-    }
-}
-
-extension Auth0.OrganizationAllConnectionPost {
-    public enum OrganizationMemberAccessLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case none
-        case readonly
-        case limited
-        case full
-        case other(String)
     }
 }

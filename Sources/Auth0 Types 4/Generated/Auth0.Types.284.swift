@@ -6,33 +6,33 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabase: Hashable, Sendable, JSON.Coded {
+    public struct EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustom: Hashable, Sendable, JSON.Coded {
         public var connection: String
-        public var userId: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabaseUserId
-        public let provider: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabase.Provider
+        public var userId: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustomUserId
+        public let provider: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustom.Provider
         @Named("isSocial")
-        public let isSocial: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabase.IsSocial
+        public let isSocial: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustom.IsSocial
         @Named("profileData")
-        public var profileData: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabaseProfileData?
+        public var profileData: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustomProfileData?
 
         public init(
             connection: String,
-            userId: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabaseUserId,
-            profileData: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabaseProfileData? = nil
+            userId: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustomUserId,
+            profileData: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustomProfileData? = nil
         ) {
             self.connection = connection
             self.userId = userId
             self.profileData = profileData
-            self.provider = .auth0
+            self.provider = .custom
             self.isSocial = .`false`
         }
 
         private init(
             connection: String,
-            userId: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabaseUserId,
-            provider: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabase.Provider,
-            isSocial: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabase.IsSocial,
-            profileData: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabaseProfileData?
+            userId: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustomUserId,
+            provider: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustom.Provider,
+            isSocial: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustom.IsSocial,
+            profileData: Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustomProfileData?
         ) {
             self.connection = connection
             self.userId = userId
@@ -43,11 +43,11 @@ extension Auth0 {
     }
 }
 
-extension Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabase.Provider {
+extension Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustom.Provider {
     public var description: String { rawValue }
 }
 
-extension Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabase.IsSocial {
+extension Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustom.IsSocial {
     public static var coder: Auth0.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -59,13 +59,13 @@ extension Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemData
     }
 }
 
-extension Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabase {
+extension Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustom {
     public enum Provider: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case auth0
+        case custom
     }
 }
 
-extension Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabase {
+extension Auth0.EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustom {
     public enum IsSocial: Hashable, Sendable, JSON.Coded {
         case `false`
     }

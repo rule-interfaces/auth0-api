@@ -4,13 +4,40 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TestCustomDomainResponseContent: Hashable, Sendable, JSON.Coded {
-        public var success: Bool
-        public var message: String?
+    public struct UpdateCrossAppAccessResourceApp: Hashable, Sendable, JSON.Coded {
+        public var status: Auth0.UpdateCrossAppAccessResourceApp.Status
 
-        public init(success: Bool, message: String? = nil) {
-            self.success = success
-            self.message = message
+        public init(status: Auth0.UpdateCrossAppAccessResourceApp.Status) {
+            self.status = status
         }
+    }
+}
+
+extension Auth0.UpdateCrossAppAccessResourceApp.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "enabled": .enabled
+            case "disabled": .disabled
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .enabled: "enabled"
+        case .disabled: "disabled"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Auth0.UpdateCrossAppAccessResourceApp {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case enabled
+        case disabled
+        case other(String)
     }
 }

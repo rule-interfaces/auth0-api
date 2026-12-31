@@ -6,28 +6,28 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogStreamMixpanelResponseSchema: Hashable, Sendable, JSON.Coded {
+    public struct LogStreamSegmentResponseSchema: Hashable, Sendable, JSON.Coded {
         public var id: String?
         public var name: String?
-        public var status: Auth0.LogStreamMixpanelResponseSchema.Status?
+        public var status: Auth0.LogStreamSegmentResponseSchema.Status?
         public var type: String?
         @Named("isPriority")
         public var isPriority: Bool?
         public var filters: [Auth0.LogStreamFilter]?
         public var piiConfig: Auth0.LogStreamPiiConfig?
-        public var sink: Auth0.LogStreamMixpanelSink?
+        public var sink: Auth0.LogStreamSegmentSinkWriteKey?
         @Rest
         public var additional: [String: JSON]
 
         public init(
             id: String? = nil,
             name: String? = nil,
-            status: Auth0.LogStreamMixpanelResponseSchema.Status? = nil,
+            status: Auth0.LogStreamSegmentResponseSchema.Status? = nil,
             type: String? = nil,
             isPriority: Bool? = nil,
             filters: [Auth0.LogStreamFilter]? = nil,
             piiConfig: Auth0.LogStreamPiiConfig? = nil,
-            sink: Auth0.LogStreamMixpanelSink? = nil,
+            sink: Auth0.LogStreamSegmentSinkWriteKey? = nil,
             additional: [String: JSON] = [:]
         ) {
             self.id = id
@@ -43,7 +43,7 @@ extension Auth0 {
     }
 }
 
-extension Auth0.LogStreamMixpanelResponseSchema.Status {
+extension Auth0.LogStreamSegmentResponseSchema.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -66,7 +66,7 @@ extension Auth0.LogStreamMixpanelResponseSchema.Status {
     }
 }
 
-extension Auth0.LogStreamMixpanelResponseSchema {
+extension Auth0.LogStreamSegmentResponseSchema {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case paused

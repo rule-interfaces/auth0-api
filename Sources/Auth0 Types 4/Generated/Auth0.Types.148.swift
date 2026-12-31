@@ -5,13 +5,14 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ConnectionProfileStrategyOverridesProvisioning: Hashable, Sendable, JSON.Coded {
-        public var scim: Auth0.ConnectionProfileProvisioningScim?
-        public var googleWorkspace: Auth0.ConnectionProfileProvisioningGoogleWorkspace?
+    public struct CimdMappedClientAuthenticationMethods: Hashable, Sendable, JSON.Coded {
+        public var privateKeyJwt: Auth0.CimdMappedClientAuthenticationMethodsPrivateKeyJwt?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(scim: Auth0.ConnectionProfileProvisioningScim? = nil, googleWorkspace: Auth0.ConnectionProfileProvisioningGoogleWorkspace? = nil) {
-            self.scim = scim
-            self.googleWorkspace = googleWorkspace
+        public init(privateKeyJwt: Auth0.CimdMappedClientAuthenticationMethodsPrivateKeyJwt? = nil, additional: [String: JSON] = [:]) {
+            self.privateKeyJwt = privateKeyJwt
+            self.additional = additional
         }
     }
 }

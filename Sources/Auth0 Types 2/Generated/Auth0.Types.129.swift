@@ -7,37 +7,31 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowsVaultConnectionSummary: Hashable, Sendable, JSON.Coded {
+    public struct Variation: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var appId: String
+        public var featureFlagId: String
         public var name: String
-        public var ready: Bool
+        public var overrides: [String: JSON]
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var fingerprint: String
-        public var accountName: String?
-        public var refreshedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var description: String?
 
         public init(
             id: String,
-            appId: String,
+            featureFlagId: String,
             name: String,
-            ready: Bool,
+            overrides: [String: JSON],
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            fingerprint: String,
-            accountName: String? = nil,
-            refreshedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+            description: String? = nil
         ) {
             self.id = id
-            self.appId = appId
+            self.featureFlagId = featureFlagId
             self.name = name
-            self.ready = ready
+            self.overrides = overrides
             self.createdAt = createdAt
             self.updatedAt = updatedAt
-            self.fingerprint = fingerprint
-            self.accountName = accountName
-            self.refreshedAt = refreshedAt
+            self.description = description
         }
     }
 }

@@ -1,55 +1,28 @@
 public import Auth0_Types_1
+public import Coder
+public import Email
+import Email_JSON
 public import JSON
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GetSettingsResponseContent: Hashable, Sendable, JSON.Coded {
-        public var universalLoginExperience: Auth0.GetSettingsResponseContent.UniversalLoginExperience?
-        public var identifierFirst: Bool?
-        public var webauthnPlatformFirstFactor: Bool?
-        @Rest
-        public var additional: [String: JSON]
+    public struct OrganizationInvitationInviter: Hashable, Sendable, JSON.Coded {
+        public var name: String
 
-        public init(
-            universalLoginExperience: Auth0.GetSettingsResponseContent.UniversalLoginExperience? = nil,
-            identifierFirst: Bool? = nil,
-            webauthnPlatformFirstFactor: Bool? = nil,
-            additional: [String: JSON] = [:]
-        ) {
-            self.universalLoginExperience = universalLoginExperience
-            self.identifierFirst = identifierFirst
-            self.webauthnPlatformFirstFactor = webauthnPlatformFirstFactor
-            self.additional = additional
+        public init(name: String) {
+            self.name = name
         }
     }
 }
 
-extension Auth0.GetSettingsResponseContent.UniversalLoginExperience {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "new": .new
-            case "classic": .classic
-            default: .other(rawValue)
-            }
-    }
+extension Auth0 {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct OrganizationInvitationInvitee: Hashable, Sendable, JSON.Coded {
+        public var email: Coder::Coder.Text<Email::Email.Address>
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .new: "new"
-        case .classic: "classic"
-        case .other(let value): value
+        public init(email: Coder::Coder.Text<Email::Email.Address>) {
+            self.email = email
         }
-    }
-}
-
-extension Auth0.GetSettingsResponseContent {
-    public enum UniversalLoginExperience: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case new
-        case classic
-        case other(String)
     }
 }

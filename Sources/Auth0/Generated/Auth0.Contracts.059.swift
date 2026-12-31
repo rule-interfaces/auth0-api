@@ -3,7 +3,6 @@ public import Auth0_Types
 public import Auth0_Types_1
 public import Auth0_Types_2
 public import Auth0_Types_4
-public import Auth0_Types_6
 public import HTTP
 public import HTTP_Router_Reply
 
@@ -30,7 +29,7 @@ extension Auth0.Path.Connections.Item {
         isDomainConnection: Bool? = nil,
         showAsButton: Bool? = nil,
         realms: [String]? = nil,
-        metadata: [String: String]? = nil,
+        metadata: [String: String?]? = nil,
         authentication: Auth0.ConnectionAuthenticationPurpose? = nil,
         connectedAccounts: Auth0.ConnectionConnectedAccountsPurpose? = nil,
         crossAppAccessRequestingApp: Auth0.CrossAppAccessRequestingApp? = nil,

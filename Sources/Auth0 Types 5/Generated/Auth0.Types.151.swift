@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionFlowReturnJson: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionHubspotEnrollContact: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionFlowReturnJson.TypeValue
-        public let action: Auth0.FlowActionFlowReturnJson.Action
-        public var params: Auth0.FlowActionFlowReturnJsonParams
+        public let type: Auth0.FlowActionHubspotEnrollContact.TypeValue
+        public let action: Auth0.FlowActionHubspotEnrollContact.Action
+        public var params: Auth0.FlowActionHubspotEnrollContactParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionFlowReturnJsonParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionHubspotEnrollContactParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
-            self.type = .flow
-            self.action = .returnJson
+            self.type = .hubspot
+            self.action = .enrollContact
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionFlowReturnJson.TypeValue,
-            action: Auth0.FlowActionFlowReturnJson.Action,
-            params: Auth0.FlowActionFlowReturnJsonParams,
+            type: Auth0.FlowActionHubspotEnrollContact.TypeValue,
+            action: Auth0.FlowActionHubspotEnrollContact.Action,
+            params: Auth0.FlowActionHubspotEnrollContactParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionFlowReturnJson.TypeValue {
+extension Auth0.FlowActionHubspotEnrollContact.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionFlowReturnJson.Action {
+extension Auth0.FlowActionHubspotEnrollContact.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionFlowReturnJson {
+extension Auth0.FlowActionHubspotEnrollContact {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case flow = "FLOW"
+        case hubspot = "HUBSPOT"
     }
 }
 
-extension Auth0.FlowActionFlowReturnJson {
+extension Auth0.FlowActionHubspotEnrollContact {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case returnJson = "RETURN_JSON"
+        case enrollContact = "ENROLL_CONTACT"
     }
 }

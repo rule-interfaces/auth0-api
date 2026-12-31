@@ -2,7 +2,6 @@ public import Auth0_Types
 public import Auth0_Types_1
 public import Auth0_Types_4
 public import Auth0_Types_5
-public import Auth0_Types_6
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -139,7 +138,7 @@ extension Auth0Contracts1.Branding.Phone.Templates.Request {
 }
 
 extension Auth0Contracts1.Branding.Phone.Templates.Request {
-    public struct TryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct TryHeaders: Hashable, HTTP.Header.Record {
         public var auth0CustomDomain: String?
 
         public init(auth0CustomDomain: String? = nil) {

@@ -4,17 +4,43 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PermissionsResponsePayload: Hashable, Sendable, JSON.Coded {
-        public var resourceServerIdentifier: String?
-        public var permissionName: String?
-        public var resourceServerName: String?
-        public var description: String?
+    public struct ResourceServerSubjectTypeAuthorizationAnonymousUser: Hashable, Sendable, JSON.Coded {
+        public var policy: Auth0.ResourceServerSubjectTypeAuthorizationAnonymousUser.Policy?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(resourceServerIdentifier: String? = nil, permissionName: String? = nil, resourceServerName: String? = nil, description: String? = nil) {
-            self.resourceServerIdentifier = resourceServerIdentifier
-            self.permissionName = permissionName
-            self.resourceServerName = resourceServerName
-            self.description = description
+        public init(policy: Auth0.ResourceServerSubjectTypeAuthorizationAnonymousUser.Policy? = nil, additional: [String: JSON] = [:]) {
+            self.policy = policy
+            self.additional = additional
         }
+    }
+}
+
+extension Auth0.ResourceServerSubjectTypeAuthorizationAnonymousUser.Policy {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "deny_all": .denyAll
+            case "require_client_grant": .requireClientGrant
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .denyAll: "deny_all"
+        case .requireClientGrant: "require_client_grant"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Auth0.ResourceServerSubjectTypeAuthorizationAnonymousUser {
+    public enum Policy: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case denyAll
+        case requireClientGrant
+        case other(String)
     }
 }

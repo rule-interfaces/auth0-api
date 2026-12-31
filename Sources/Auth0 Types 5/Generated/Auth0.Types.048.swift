@@ -11,7 +11,7 @@ extension Auth0 {
         public var name: String?
         public var displayName: String?
         public var branding: Auth0.OrganizationBranding?
-        public var metadata: [String: String]?
+        public var metadata: [String: String?]?
         public var tokenQuota: Auth0.TokenQuota?
         public var thirdPartyClientAccess: Auth0.GetOrganizationByNameResponseContent.ThirdPartyClientAccess?
         public var isAppEntitlementActive: Bool?
@@ -24,7 +24,7 @@ extension Auth0 {
             name: String? = nil,
             displayName: String? = nil,
             branding: Auth0.OrganizationBranding? = nil,
-            metadata: [String: String]? = nil,
+            metadata: [String: String?]? = nil,
             tokenQuota: Auth0.TokenQuota? = nil,
             thirdPartyClientAccess: Auth0.GetOrganizationByNameResponseContent.ThirdPartyClientAccess? = nil,
             isAppEntitlementActive: Bool? = nil,

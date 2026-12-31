@@ -1,34 +1,65 @@
 public import Auth0_Types_1
 public import Auth0_Types_4
 public import JSON
+public import JSON_Macros
 
 extension Auth0 {
-    public enum FlowActionClearbit: Hashable, Sendable, JSON.Coded {
-        indirect case flowActionClearbitFindPerson(Auth0.FlowActionClearbitFindPerson)
-        indirect case flowActionClearbitFindCompany(Auth0.FlowActionClearbitFindCompany)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct FlowActionEmailVerifyEmail: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Auth0.FlowActionEmailVerifyEmail.TypeValue
+        public let action: Auth0.FlowActionEmailVerifyEmail.Action
+        public var params: Auth0.FlowActionEmailVerifyEmailParams
+        public var alias: String?
+        public var allowFailure: Bool?
+        public var maskOutput: Bool?
+
+        public init(id: String, params: Auth0.FlowActionEmailVerifyEmailParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+            self.id = id
+            self.params = params
+            self.alias = alias
+            self.allowFailure = allowFailure
+            self.maskOutput = maskOutput
+            self.type = .email
+            self.action = .verifyEmail
+        }
+
+        private init(
+            id: String,
+            type: Auth0.FlowActionEmailVerifyEmail.TypeValue,
+            action: Auth0.FlowActionEmailVerifyEmail.Action,
+            params: Auth0.FlowActionEmailVerifyEmailParams,
+            alias: String?,
+            allowFailure: Bool?,
+            maskOutput: Bool?
+        ) {
+            self.id = id
+            self.type = type
+            self.action = action
+            self.params = params
+            self.alias = alias
+            self.allowFailure = allowFailure
+            self.maskOutput = maskOutput
+        }
     }
 }
 
-extension Auth0.FlowActionClearbit {
-    public static var coder: Auth0.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("CLEARBIT") && json["action"] == .string("FIND_PERSON") {
-                    return .flowActionClearbitFindPerson(try Auth0.FlowActionClearbitFindPerson.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("CLEARBIT") && json["action"] == .string("FIND_COMPANY") {
-                    return .flowActionClearbitFindCompany(try Auth0.FlowActionClearbitFindCompany.coder.parse(json: json))
-                }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .flowActionClearbitFindPerson(let value): try Auth0.FlowActionClearbitFindPerson.coder.json(value)
-                case .flowActionClearbitFindCompany(let value): try Auth0.FlowActionClearbitFindCompany.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension Auth0.FlowActionEmailVerifyEmail.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Auth0.FlowActionEmailVerifyEmail.Action {
+    public var description: String { rawValue }
+}
+
+extension Auth0.FlowActionEmailVerifyEmail {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case email = "EMAIL"
+    }
+}
+
+extension Auth0.FlowActionEmailVerifyEmail {
+    public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case verifyEmail = "VERIFY_EMAIL"
     }
 }

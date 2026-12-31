@@ -7,71 +7,60 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogStreamHttpResponseSchema: Hashable, Sendable, JSON.Coded {
-        public var id: String?
+    public struct CreateLogStreamHttpRequestBody: Hashable, Sendable, JSON.Coded {
+        public let type: Auth0.CreateLogStreamHttpRequestBody.TypeValue
+        public var sink: Auth0.LogStreamHttpSink
         public var name: String?
-        public var status: Auth0.LogStreamHttpResponseSchema.Status?
-        public var type: String?
         @Named("isPriority")
         public var isPriority: Bool?
         public var filters: [Auth0.LogStreamFilter]?
         public var piiConfig: Auth0.LogStreamPiiConfig?
-        public var sink: Auth0.LogStreamHttpSink?
-        @Rest
-        public var additional: [String: JSON]
+        @Named("startFrom")
+        public var startFrom: String?
 
         public init(
-            id: String? = nil,
+            sink: Auth0.LogStreamHttpSink,
             name: String? = nil,
-            status: Auth0.LogStreamHttpResponseSchema.Status? = nil,
-            type: String? = nil,
             isPriority: Bool? = nil,
             filters: [Auth0.LogStreamFilter]? = nil,
             piiConfig: Auth0.LogStreamPiiConfig? = nil,
-            sink: Auth0.LogStreamHttpSink? = nil,
-            additional: [String: JSON] = [:]
+            startFrom: String? = nil
         ) {
-            self.id = id
+            self.sink = sink
             self.name = name
-            self.status = status
-            self.type = type
             self.isPriority = isPriority
             self.filters = filters
             self.piiConfig = piiConfig
+            self.startFrom = startFrom
+            self.type = .http
+        }
+
+        private init(
+            type: Auth0.CreateLogStreamHttpRequestBody.TypeValue,
+            sink: Auth0.LogStreamHttpSink,
+            name: String?,
+            isPriority: Bool?,
+            filters: [Auth0.LogStreamFilter]?,
+            piiConfig: Auth0.LogStreamPiiConfig?,
+            startFrom: String?
+        ) {
+            self.type = type
             self.sink = sink
-            self.additional = additional
+            self.name = name
+            self.isPriority = isPriority
+            self.filters = filters
+            self.piiConfig = piiConfig
+            self.startFrom = startFrom
         }
     }
 }
 
-extension Auth0.LogStreamHttpResponseSchema.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "active": .active
-            case "paused": .paused
-            case "suspended": .suspended
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .active: "active"
-        case .paused: "paused"
-        case .suspended: "suspended"
-        case .other(let value): value
-        }
-    }
+extension Auth0.CreateLogStreamHttpRequestBody.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension Auth0.LogStreamHttpResponseSchema {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case active
-        case paused
-        case suspended
-        case other(String)
+extension Auth0.CreateLogStreamHttpRequestBody {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case http
     }
 }

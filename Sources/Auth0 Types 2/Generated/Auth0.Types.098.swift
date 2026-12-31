@@ -4,42 +4,22 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TenantSettingsCountryCodes: Hashable, Sendable, JSON.Coded {
-        public var list: [String]?
-        public var mode: Auth0.TenantSettingsCountryCodes.Mode?
+    public struct TenantOIDCLogoutSettings: Hashable, Sendable, JSON.Coded {
+        public var rpLogoutEndSessionEndpointDiscovery: Bool?
 
-        public init(list: [String]? = nil, mode: Auth0.TenantSettingsCountryCodes.Mode? = nil) {
-            self.list = list
-            self.mode = mode
+        public init(rpLogoutEndSessionEndpointDiscovery: Bool? = nil) {
+            self.rpLogoutEndSessionEndpointDiscovery = rpLogoutEndSessionEndpointDiscovery
         }
     }
 }
 
-extension Auth0.TenantSettingsCountryCodes.Mode {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "allow": .allow
-            case "deny": .deny
-            default: .other(rawValue)
-            }
-    }
+extension Auth0 {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct TenantSettingsMTLS: Hashable, Sendable, JSON.Coded {
+        public var enableEndpointAliases: Bool?
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .allow: "allow"
-        case .deny: "deny"
-        case .other(let value): value
+        public init(enableEndpointAliases: Bool? = nil) {
+            self.enableEndpointAliases = enableEndpointAliases
         }
-    }
-}
-
-extension Auth0.TenantSettingsCountryCodes {
-    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case allow
-        case deny
-        case other(String)
     }
 }

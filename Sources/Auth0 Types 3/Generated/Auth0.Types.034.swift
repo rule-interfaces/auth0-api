@@ -1,25 +1,33 @@
 public import Auth0_Types_1
 public import JSON
-public import JSON_Macros
 
 extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ConnectionAuthenticationMethods: Hashable, Sendable, JSON.Coded {
-        public var password: Auth0.ConnectionPasswordAuthenticationMethod?
-        public var passkey: Auth0.ConnectionPasskeyAuthenticationMethod?
-        public var emailOtp: Auth0.ConnectionEmailOtpAuthenticationMethod?
-        public var phoneOtp: Auth0.ConnectionPhoneOtpAuthenticationMethod?
+    public enum ConnectionUpstreamAdditionalProperties: Hashable, Sendable, JSON.Coded {
+        indirect case connectionUpstreamAlias(Auth0.ConnectionUpstreamAlias)
+        indirect case connectionUpstreamValue(Auth0.ConnectionUpstreamValue)
+        case other(JSON)
+    }
+}
 
-        public init(
-            password: Auth0.ConnectionPasswordAuthenticationMethod? = nil,
-            passkey: Auth0.ConnectionPasskeyAuthenticationMethod? = nil,
-            emailOtp: Auth0.ConnectionEmailOtpAuthenticationMethod? = nil,
-            phoneOtp: Auth0.ConnectionPhoneOtpAuthenticationMethod? = nil
-        ) {
-            self.password = password
-            self.passkey = passkey
-            self.emailOtp = emailOtp
-            self.phoneOtp = phoneOtp
-        }
+extension Auth0.ConnectionUpstreamAdditionalProperties {
+    public static var coder: Auth0.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject {
+                    do throws(JSON.Error) {
+                        return .connectionUpstreamAlias(try Auth0.ConnectionUpstreamAlias.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isObject { return .connectionUpstreamValue(try Auth0.ConnectionUpstreamValue.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .connectionUpstreamAlias(let value): try Auth0.ConnectionUpstreamAlias.coder.json(value)
+                case .connectionUpstreamValue(let value): try Auth0.ConnectionUpstreamValue.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

@@ -1,35 +1,32 @@
 public import Auth0_Types_1
+public import Coder
+public import IETF_RFC_3339
 public import JSON
-public import JSON_Macros
+import JSON_IETF_RFC_3339
 
 extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionDeviceMetadata: Hashable, Sendable, JSON.Coded {
-        public var initialUserAgent: String?
-        public var initialIp: String?
-        public var initialAsn: String?
-        public var lastUserAgent: String?
-        public var lastIp: String?
-        public var lastAsn: String?
-        @Rest
-        public var additional: [String: JSON]
+    public enum SessionDate: Hashable, Sendable, JSON.Coded {
+        indirect case text(Coder::Coder.Text<IETF.RFC.`3339`.DateTime>)
+        indirect case object(JSON)
+        case other(JSON)
+    }
+}
 
-        public init(
-            initialUserAgent: String? = nil,
-            initialIp: String? = nil,
-            initialAsn: String? = nil,
-            lastUserAgent: String? = nil,
-            lastIp: String? = nil,
-            lastAsn: String? = nil,
-            additional: [String: JSON] = [:]
-        ) {
-            self.initialUserAgent = initialUserAgent
-            self.initialIp = initialIp
-            self.initialAsn = initialAsn
-            self.lastUserAgent = lastUserAgent
-            self.lastIp = lastIp
-            self.lastAsn = lastAsn
-            self.additional = additional
-        }
+extension Auth0.SessionDate {
+    public static var coder: Auth0.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.coder.parse(json: json)) }
+                if json.isObject { return .object(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.coder.json(value)
+                case .object(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

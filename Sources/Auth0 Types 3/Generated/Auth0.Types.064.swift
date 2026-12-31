@@ -5,18 +5,18 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateFlowsVaultConnectionPipedriveToken: Hashable, Sendable, JSON.Coded {
+    public struct CreateFlowsVaultConnectionPipedriveOauthCode: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public let appId: Auth0.CreateFlowsVaultConnectionPipedriveToken.AppId
-        public var setup: Auth0.FlowsVaultConnectioSetupToken
+        public let appId: Auth0.CreateFlowsVaultConnectionPipedriveOauthCode.AppId
+        public var setup: Auth0.FlowsVaultConnectioSetupOauthCode
 
-        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupToken) {
+        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupOauthCode) {
             self.name = name
             self.setup = setup
             self.appId = .pipedrive
         }
 
-        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionPipedriveToken.AppId, setup: Auth0.FlowsVaultConnectioSetupToken) {
+        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionPipedriveOauthCode.AppId, setup: Auth0.FlowsVaultConnectioSetupOauthCode) {
             self.name = name
             self.appId = appId
             self.setup = setup
@@ -24,11 +24,11 @@ extension Auth0 {
     }
 }
 
-extension Auth0.CreateFlowsVaultConnectionPipedriveToken.AppId {
+extension Auth0.CreateFlowsVaultConnectionPipedriveOauthCode.AppId {
     public var description: String { rawValue }
 }
 
-extension Auth0.CreateFlowsVaultConnectionPipedriveToken {
+extension Auth0.CreateFlowsVaultConnectionPipedriveOauthCode {
     public enum AppId: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case pipedrive = "PIPEDRIVE"
     }

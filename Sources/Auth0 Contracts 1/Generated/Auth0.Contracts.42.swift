@@ -2,7 +2,6 @@ public import Auth0_Types
 public import Auth0_Types_1
 public import Auth0_Types_3
 public import Auth0_Types_4
-public import Auth0_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -107,6 +106,7 @@ extension Auth0Contracts1.ConnectionProfiles.Request {
         public var provisioning: Auth0.ConnectionProfileProvisioning?
         public var crossAppAccessResourceApp: Auth0.ConnectionProfileCrossAppAccessResourceApp?
 
+        @inline(never)
         public init(
             name: String,
             organization: Auth0.ConnectionProfileOrganization? = nil,
@@ -141,6 +141,7 @@ extension Auth0Contracts1.ConnectionProfiles.Request {
         public var provisioning: Auth0.ConnectionProfileProvisioning?
         public var crossAppAccessResourceApp: Auth0.ConnectionProfileCrossAppAccessResourceApp?
 
+        @inline(never)
         public init(
             name: String? = nil,
             organization: Auth0.ConnectionProfileOrganization? = nil,

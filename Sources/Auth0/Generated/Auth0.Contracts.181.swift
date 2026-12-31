@@ -1,7 +1,8 @@
-public import Auth0_Contracts_3
+import Auth0_Contracts_3
 public import Auth0_Types
+public import Auth0_Types_2
 public import Auth0_Types_3
-public import Auth0_Types_6
+public import JSON
 
 extension Auth0.Path.Organizations.Item {
     public struct Invitations: Sendable {
@@ -30,9 +31,31 @@ extension Auth0.Path.Organizations.Item.Invitations {
     }
 
     public func create(
-        _ headers: Auth0Contracts3.Organizations.Invitations.Request.CreateHeaders,
-        _ request: Auth0Contracts3.Organizations.Invitations.Request.Create
+        inviter: Auth0.OrganizationInvitationInviter,
+        invitee: Auth0.OrganizationInvitationInvitee,
+        clientId: String,
+        connectionId: String? = nil,
+        appMetadata: JSON? = nil,
+        userMetadata: JSON? = nil,
+        ttlSec: Int64? = nil,
+        roles: [String]? = nil,
+        sendInvitationEmail: Bool? = nil,
+        auth0CustomDomain: String? = nil
     ) async throws(Auth0.Failure) -> Auth0.CreateOrganizationInvitationResponseContent {
-        try await self.contract.organizations.invitations.create(id: self.id, headers, request)
+        try await self.contract.organizations.invitations.create(
+            id: self.id,
+            Auth0Contracts3.Organizations.Invitations.Request.CreateHeaders(auth0CustomDomain: auth0CustomDomain),
+            Auth0Contracts3.Organizations.Invitations.Request.Create(
+                inviter: inviter,
+                invitee: invitee,
+                clientId: clientId,
+                connectionId: connectionId,
+                appMetadata: appMetadata,
+                userMetadata: userMetadata,
+                ttlSec: ttlSec,
+                roles: roles,
+                sendInvitationEmail: sendInvitationEmail
+            )
+        )
     }
 }

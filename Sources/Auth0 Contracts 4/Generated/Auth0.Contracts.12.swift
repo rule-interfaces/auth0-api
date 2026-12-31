@@ -3,7 +3,6 @@ public import Auth0_Types_1
 public import Auth0_Types_2
 public import Auth0_Types_4
 public import Auth0_Types_5
-public import Auth0_Types_6
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -173,7 +172,7 @@ extension Auth0Contracts4.SelfServiceProfiles.Request {
 }
 
 extension Auth0Contracts4.SelfServiceProfiles.Request {
-    public struct SsoTicketIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SsoTicketIdHeaders: Hashable, HTTP.Header.Record {
         public var auth0CustomDomain: String?
 
         public init(auth0CustomDomain: String? = nil) {

@@ -5,18 +5,18 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateFlowsVaultConnectionClearbitApiKey: Hashable, Sendable, JSON.Coded {
+    public struct CreateFlowsVaultConnectionDocusignOauthCode: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public let appId: Auth0.CreateFlowsVaultConnectionClearbitApiKey.AppId
-        public var setup: Auth0.FlowsVaultConnectioSetupSecretApiKey
+        public let appId: Auth0.CreateFlowsVaultConnectionDocusignOauthCode.AppId
+        public var setup: Auth0.FlowsVaultConnectioSetupOauthCode
 
-        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupSecretApiKey) {
+        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupOauthCode) {
             self.name = name
             self.setup = setup
-            self.appId = .clearbit
+            self.appId = .docusign
         }
 
-        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionClearbitApiKey.AppId, setup: Auth0.FlowsVaultConnectioSetupSecretApiKey) {
+        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionDocusignOauthCode.AppId, setup: Auth0.FlowsVaultConnectioSetupOauthCode) {
             self.name = name
             self.appId = appId
             self.setup = setup
@@ -24,12 +24,12 @@ extension Auth0 {
     }
 }
 
-extension Auth0.CreateFlowsVaultConnectionClearbitApiKey.AppId {
+extension Auth0.CreateFlowsVaultConnectionDocusignOauthCode.AppId {
     public var description: String { rawValue }
 }
 
-extension Auth0.CreateFlowsVaultConnectionClearbitApiKey {
+extension Auth0.CreateFlowsVaultConnectionDocusignOauthCode {
     public enum AppId: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case clearbit = "CLEARBIT"
+        case docusign = "DOCUSIGN"
     }
 }

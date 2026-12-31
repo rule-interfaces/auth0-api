@@ -1,19 +1,29 @@
 public import Auth0_Types_1
 public import JSON
-public import JSON_Macros
 
 extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct LogSecurityContext: Hashable, Sendable, JSON.Coded {
-        public var ja3: String?
-        public var ja4: String?
-        @Rest
-        public var additional: [String: JSON]
+    public enum LogDate: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case logDateObject(JSON)
+        case other(JSON)
+    }
+}
 
-        public init(ja3: String? = nil, ja4: String? = nil, additional: [String: JSON] = [:]) {
-            self.ja3 = ja3
-            self.ja4 = ja4
-            self.additional = additional
-        }
+extension Auth0.LogDate {
+    public static var coder: Auth0.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isObject { return .logDateObject(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .logDateObject(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

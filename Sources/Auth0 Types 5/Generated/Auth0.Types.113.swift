@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionEmailVerifyEmail: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionGoogleSheetsAddRow: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionEmailVerifyEmail.TypeValue
-        public let action: Auth0.FlowActionEmailVerifyEmail.Action
-        public var params: Auth0.FlowActionEmailVerifyEmailParams
+        public let type: Auth0.FlowActionGoogleSheetsAddRow.TypeValue
+        public let action: Auth0.FlowActionGoogleSheetsAddRow.Action
+        public var params: Auth0.FlowActionGoogleSheetsAddRowParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionEmailVerifyEmailParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionGoogleSheetsAddRowParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
-            self.type = .email
-            self.action = .verifyEmail
+            self.type = .googleSheets
+            self.action = .addRow
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionEmailVerifyEmail.TypeValue,
-            action: Auth0.FlowActionEmailVerifyEmail.Action,
-            params: Auth0.FlowActionEmailVerifyEmailParams,
+            type: Auth0.FlowActionGoogleSheetsAddRow.TypeValue,
+            action: Auth0.FlowActionGoogleSheetsAddRow.Action,
+            params: Auth0.FlowActionGoogleSheetsAddRowParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionEmailVerifyEmail.TypeValue {
+extension Auth0.FlowActionGoogleSheetsAddRow.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionEmailVerifyEmail.Action {
+extension Auth0.FlowActionGoogleSheetsAddRow.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionEmailVerifyEmail {
+extension Auth0.FlowActionGoogleSheetsAddRow {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case email = "EMAIL"
+        case googleSheets = "GOOGLE_SHEETS"
     }
 }
 
-extension Auth0.FlowActionEmailVerifyEmail {
+extension Auth0.FlowActionGoogleSheetsAddRow {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case verifyEmail = "VERIFY_EMAIL"
+        case addRow = "ADD_ROW"
     }
 }

@@ -1,81 +1,34 @@
 public import Auth0_Types_1
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AttackProtectionCaptchaPolicyAction: Hashable, Sendable, JSON.Coded {
-        public var activeProviderId: Auth0.AttackProtectionCaptchaPolicyAction.ActiveProviderId?
-        public var simpleCaptcha: JSON?
-        public var authChallenge: Auth0.CaptchaPolicyActionAuthChallenge?
-        public var recaptchaV2: Auth0.CaptchaPolicyActionRecaptchaV2?
-        public var recaptchaEnterprise: Auth0.CaptchaPolicyActionRecaptchaEnterprise?
-        public var hcaptcha: Auth0.CaptchaPolicyActionHcaptcha?
-        public var friendlyCaptcha: Auth0.CaptchaPolicyActionFriendlyCaptcha?
-        public var arkose: Auth0.CaptchaPolicyActionArkose?
+    public struct ActionModuleVersionReference: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var versionNumber: Int64?
+        public var code: String?
+        public var dependencies: [Auth0.ActionModuleDependency]?
+        public var secrets: [Auth0.ActionModuleSecret]?
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(
-            activeProviderId: Auth0.AttackProtectionCaptchaPolicyAction.ActiveProviderId? = nil,
-            simpleCaptcha: JSON? = nil,
-            authChallenge: Auth0.CaptchaPolicyActionAuthChallenge? = nil,
-            recaptchaV2: Auth0.CaptchaPolicyActionRecaptchaV2? = nil,
-            recaptchaEnterprise: Auth0.CaptchaPolicyActionRecaptchaEnterprise? = nil,
-            hcaptcha: Auth0.CaptchaPolicyActionHcaptcha? = nil,
-            friendlyCaptcha: Auth0.CaptchaPolicyActionFriendlyCaptcha? = nil,
-            arkose: Auth0.CaptchaPolicyActionArkose? = nil
+            id: String? = nil,
+            versionNumber: Int64? = nil,
+            code: String? = nil,
+            dependencies: [Auth0.ActionModuleDependency]? = nil,
+            secrets: [Auth0.ActionModuleSecret]? = nil,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {
-            self.activeProviderId = activeProviderId
-            self.simpleCaptcha = simpleCaptcha
-            self.authChallenge = authChallenge
-            self.recaptchaV2 = recaptchaV2
-            self.recaptchaEnterprise = recaptchaEnterprise
-            self.hcaptcha = hcaptcha
-            self.friendlyCaptcha = friendlyCaptcha
-            self.arkose = arkose
+            self.id = id
+            self.versionNumber = versionNumber
+            self.code = code
+            self.dependencies = dependencies
+            self.secrets = secrets
+            self.createdAt = createdAt
         }
-    }
-}
-
-extension Auth0.AttackProtectionCaptchaPolicyAction.ActiveProviderId {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "simple_captcha": .simpleCaptcha
-            case "auth_challenge": .authChallenge
-            case "recaptcha_v2": .recaptchaV2
-            case "recaptcha_enterprise": .recaptchaEnterprise
-            case "hcaptcha": .hcaptcha
-            case "friendly_captcha": .friendlyCaptcha
-            case "arkose": .arkose
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .simpleCaptcha: "simple_captcha"
-        case .authChallenge: "auth_challenge"
-        case .recaptchaV2: "recaptcha_v2"
-        case .recaptchaEnterprise: "recaptcha_enterprise"
-        case .hcaptcha: "hcaptcha"
-        case .friendlyCaptcha: "friendly_captcha"
-        case .arkose: "arkose"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.AttackProtectionCaptchaPolicyAction {
-    public enum ActiveProviderId: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case simpleCaptcha
-        case authChallenge
-        case recaptchaV2
-        case recaptchaEnterprise
-        case hcaptcha
-        case friendlyCaptcha
-        case arkose
-        case other(String)
     }
 }

@@ -4,26 +4,26 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GetGuardianFactorPhoneTemplatesResponseContent: Hashable, Sendable, JSON.Coded {
-        public var enrollmentMessage: String
-        public var verificationMessage: String
+    public struct GetPhoneFactorSettingsResponseContent: Hashable, Sendable, JSON.Coded {
+        public var otpLength: Int64
+        public var otpExpirationTime: Int64
 
-        public init(enrollmentMessage: String, verificationMessage: String) {
-            self.enrollmentMessage = enrollmentMessage
-            self.verificationMessage = verificationMessage
+        public init(otpLength: Int64, otpExpirationTime: Int64) {
+            self.otpLength = otpLength
+            self.otpExpirationTime = otpExpirationTime
         }
     }
 }
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SetGuardianFactorPhoneTemplatesResponseContent: Hashable, Sendable, JSON.Coded {
-        public var enrollmentMessage: String
-        public var verificationMessage: String
+    public struct SetPhoneFactorSettingsResponseContent: Hashable, Sendable, JSON.Coded {
+        public var otpLength: Int64
+        public var otpExpirationTime: Int64
 
-        public init(enrollmentMessage: String, verificationMessage: String) {
-            self.enrollmentMessage = enrollmentMessage
-            self.verificationMessage = verificationMessage
+        public init(otpLength: Int64, otpExpirationTime: Int64) {
+            self.otpLength = otpLength
+            self.otpExpirationTime = otpExpirationTime
         }
     }
 }

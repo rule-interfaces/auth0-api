@@ -8,66 +8,67 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventConnectionUpdatedObject0Options: Hashable, Sendable, JSON.Coded {
+    public struct EventStreamCloudEventConnectionUpdatedObject1Options: Hashable, Sendable, JSON.Coded {
         public var clientId: String
         public var authorizationEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var connectionSettings: Auth0.EventStreamCloudEventConnectionUpdatedObject0OptionsConnectionSettings?
+        public var connectionSettings: Auth0.EventStreamCloudEventConnectionUpdatedObject1OptionsConnectionSettings?
         public var domainAliases: [String]?
-        public var dpopSigningAlg: Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.DpopSigningAlg?
-        public var federatedConnectionsAccessTokens: Auth0.EventStreamCloudEventConnectionUpdatedObject0OptionsFederatedConnectionsAccessTokens?
+        public var dpopSigningAlg: Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.DpopSigningAlg?
+        public var federatedConnectionsAccessTokens: Auth0.EventStreamCloudEventConnectionUpdatedObject1OptionsFederatedConnectionsAccessTokens?
         public var iconUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
         public var idTokenSessionExpirySupported: Bool?
-        public var idTokenSignedResponseAlgs: [Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.IdTokenSignedResponseAlgs]?
+        public var idTokenSignedResponseAlgs: [Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.IdTokenSignedResponseAlgs]?
         public var issuer: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
         public var jwksUri: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
         public var nonPersistentAttrs: [String]?
-        public var oidcMetadata: Auth0.EventStreamCloudEventConnectionUpdatedObject0OptionsOidcMetadata?
-        public var schemaVersion: Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.SchemaVersion?
+        public var oidcMetadata: Auth0.EventStreamCloudEventConnectionUpdatedObject1OptionsOidcMetadata?
+        public var schemaVersion: Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.SchemaVersion?
         public var scope: String?
         public var sendBackChannelNonce: Bool?
-        public var setUserRootAttributes: Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.SetUserRootAttributes?
+        public var setUserRootAttributes: Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.SetUserRootAttributes?
         public var tenantDomain: String?
         public var tokenEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var tokenEndpointAuthMethod: Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.TokenEndpointAuthMethod?
-        public var tokenEndpointAuthSigningAlg: Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.TokenEndpointAuthSigningAlg?
-        public var tokenEndpointJwtcaAudFormat: Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.TokenEndpointJwtcaAudFormat?
+        public var tokenEndpointAuthMethod: Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.TokenEndpointAuthMethod?
+        public var tokenEndpointAuthSigningAlg: Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.TokenEndpointAuthSigningAlg?
+        public var tokenEndpointJwtcaAudFormat: Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.TokenEndpointJwtcaAudFormat?
         public var upstreamParams: JSON?
         @Named("useOauthSpecScope")
         public var useOauthSpecScope: Bool?
         public var userinfoEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var attributeMap: Auth0.EventStreamCloudEventConnectionUpdatedObject0OptionsAttributeMap?
-        public var discoveryUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var type: Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.TypeValue?
+        public var attributeMap: Auth0.EventStreamCloudEventConnectionUpdatedObject1OptionsAttributeMap?
+        public var domain: String?
+        public var type: String?
 
+        @inline(never)
         public init(
             clientId: String,
             authorizationEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            connectionSettings: Auth0.EventStreamCloudEventConnectionUpdatedObject0OptionsConnectionSettings? = nil,
+            connectionSettings: Auth0.EventStreamCloudEventConnectionUpdatedObject1OptionsConnectionSettings? = nil,
             domainAliases: [String]? = nil,
-            dpopSigningAlg: Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.DpopSigningAlg? = nil,
-            federatedConnectionsAccessTokens: Auth0.EventStreamCloudEventConnectionUpdatedObject0OptionsFederatedConnectionsAccessTokens? = nil,
+            dpopSigningAlg: Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.DpopSigningAlg? = nil,
+            federatedConnectionsAccessTokens: Auth0.EventStreamCloudEventConnectionUpdatedObject1OptionsFederatedConnectionsAccessTokens? = nil,
             iconUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
             idTokenSessionExpirySupported: Bool? = nil,
-            idTokenSignedResponseAlgs: [Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.IdTokenSignedResponseAlgs]? = nil,
+            idTokenSignedResponseAlgs: [Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.IdTokenSignedResponseAlgs]? = nil,
             issuer: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
             jwksUri: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
             nonPersistentAttrs: [String]? = nil,
-            oidcMetadata: Auth0.EventStreamCloudEventConnectionUpdatedObject0OptionsOidcMetadata? = nil,
-            schemaVersion: Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.SchemaVersion? = nil,
+            oidcMetadata: Auth0.EventStreamCloudEventConnectionUpdatedObject1OptionsOidcMetadata? = nil,
+            schemaVersion: Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.SchemaVersion? = nil,
             scope: String? = nil,
             sendBackChannelNonce: Bool? = nil,
-            setUserRootAttributes: Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.SetUserRootAttributes? = nil,
+            setUserRootAttributes: Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.SetUserRootAttributes? = nil,
             tenantDomain: String? = nil,
             tokenEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            tokenEndpointAuthMethod: Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.TokenEndpointAuthMethod? = nil,
-            tokenEndpointAuthSigningAlg: Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.TokenEndpointAuthSigningAlg? = nil,
-            tokenEndpointJwtcaAudFormat: Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.TokenEndpointJwtcaAudFormat? = nil,
+            tokenEndpointAuthMethod: Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.TokenEndpointAuthMethod? = nil,
+            tokenEndpointAuthSigningAlg: Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.TokenEndpointAuthSigningAlg? = nil,
+            tokenEndpointJwtcaAudFormat: Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.TokenEndpointJwtcaAudFormat? = nil,
             upstreamParams: JSON? = nil,
             useOauthSpecScope: Bool? = nil,
             userinfoEndpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            attributeMap: Auth0.EventStreamCloudEventConnectionUpdatedObject0OptionsAttributeMap? = nil,
-            discoveryUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            type: Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.TypeValue? = nil
+            attributeMap: Auth0.EventStreamCloudEventConnectionUpdatedObject1OptionsAttributeMap? = nil,
+            domain: String? = nil,
+            type: String? = nil
         ) {
             self.clientId = clientId
             self.authorizationEndpoint = authorizationEndpoint
@@ -95,13 +96,13 @@ extension Auth0 {
             self.useOauthSpecScope = useOauthSpecScope
             self.userinfoEndpoint = userinfoEndpoint
             self.attributeMap = attributeMap
-            self.discoveryUrl = discoveryUrl
+            self.domain = domain
             self.type = type
         }
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.DpopSigningAlg {
+extension Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.DpopSigningAlg {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -126,7 +127,7 @@ extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.DpopSigning
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.IdTokenSignedResponseAlgs {
+extension Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.IdTokenSignedResponseAlgs {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -157,7 +158,7 @@ extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.IdTokenSign
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.SchemaVersion {
+extension Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.SchemaVersion {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -178,7 +179,7 @@ extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.SchemaVersi
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.SetUserRootAttributes {
+extension Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.SetUserRootAttributes {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -201,7 +202,7 @@ extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.SetUserRoot
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.TokenEndpointAuthMethod {
+extension Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.TokenEndpointAuthMethod {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -222,7 +223,7 @@ extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.TokenEndpoi
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.TokenEndpointAuthSigningAlg {
+extension Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.TokenEndpointAuthSigningAlg {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -253,7 +254,7 @@ extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.TokenEndpoi
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.TokenEndpointJwtcaAudFormat {
+extension Auth0.EventStreamCloudEventConnectionUpdatedObject1Options.TokenEndpointJwtcaAudFormat {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -274,28 +275,7 @@ extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.TokenEndpoi
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "back_channel": .backChannel
-            case "front_channel": .frontChannel
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .backChannel: "back_channel"
-        case .frontChannel: "front_channel"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options {
+extension Auth0.EventStreamCloudEventConnectionUpdatedObject1Options {
     public enum DpopSigningAlg: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case es256
         case es384
@@ -305,7 +285,7 @@ extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options {
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options {
+extension Auth0.EventStreamCloudEventConnectionUpdatedObject1Options {
     public enum IdTokenSignedResponseAlgs: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case es256
         case es384
@@ -318,7 +298,7 @@ extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options {
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options {
+extension Auth0.EventStreamCloudEventConnectionUpdatedObject1Options {
     public enum SchemaVersion: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case openidminusOne00
         case oidcV4
@@ -326,7 +306,7 @@ extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options {
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options {
+extension Auth0.EventStreamCloudEventConnectionUpdatedObject1Options {
     public enum SetUserRootAttributes: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case onEachLogin
         case onFirstLogin
@@ -335,7 +315,7 @@ extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options {
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options {
+extension Auth0.EventStreamCloudEventConnectionUpdatedObject1Options {
     public enum TokenEndpointAuthMethod: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case clientSecretPost
         case privateKeyJwt
@@ -343,7 +323,7 @@ extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options {
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options {
+extension Auth0.EventStreamCloudEventConnectionUpdatedObject1Options {
     public enum TokenEndpointAuthSigningAlg: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case es256
         case es384
@@ -356,18 +336,10 @@ extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options {
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options {
+extension Auth0.EventStreamCloudEventConnectionUpdatedObject1Options {
     public enum TokenEndpointJwtcaAudFormat: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case issuer
         case tokenEndpoint
-        case other(String)
-    }
-}
-
-extension Auth0.EventStreamCloudEventConnectionUpdatedObject0Options {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case backChannel
-        case frontChannel
         case other(String)
     }
 }

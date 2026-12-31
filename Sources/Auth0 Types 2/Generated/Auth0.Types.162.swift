@@ -5,24 +5,21 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogStreamSumoSink: Hashable, Sendable, JSON.Coded {
-        @Named("sumoSourceAddress")
-        public var sumoSourceAddress: String
+    public struct LogStreamSplunkSink: Hashable, Sendable, JSON.Coded {
+        @Named("splunkDomain")
+        public var splunkDomain: String
+        @Named("splunkPort")
+        public var splunkPort: String
+        @Named("splunkToken")
+        public var splunkToken: String
+        @Named("splunkSecure")
+        public var splunkSecure: Bool
 
-        public init(sumoSourceAddress: String) {
-            self.sumoSourceAddress = sumoSourceAddress
-        }
-    }
-}
-
-extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct LogStreamSegmentSink: Hashable, Sendable, JSON.Coded {
-        @Named("segmentWriteKey")
-        public var segmentWriteKey: String?
-
-        public init(segmentWriteKey: String? = nil) {
-            self.segmentWriteKey = segmentWriteKey
+        public init(splunkDomain: String, splunkPort: String, splunkToken: String, splunkSecure: Bool) {
+            self.splunkDomain = splunkDomain
+            self.splunkPort = splunkPort
+            self.splunkToken = splunkToken
+            self.splunkSecure = splunkSecure
         }
     }
 }

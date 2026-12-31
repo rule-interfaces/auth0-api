@@ -4,15 +4,31 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RefreshTokenResourceServer: Hashable, Sendable, JSON.Coded {
-        public var audience: String?
-        public var scopes: String?
+    public struct RefreshTokenDevice: Hashable, Sendable, JSON.Coded {
+        public var initialIp: String?
+        public var initialAsn: String?
+        public var initialUserAgent: String?
+        public var lastIp: String?
+        public var lastAsn: String?
+        public var lastUserAgent: String?
         @Rest
         public var additional: [String: JSON]
 
-        public init(audience: String? = nil, scopes: String? = nil, additional: [String: JSON] = [:]) {
-            self.audience = audience
-            self.scopes = scopes
+        public init(
+            initialIp: String? = nil,
+            initialAsn: String? = nil,
+            initialUserAgent: String? = nil,
+            lastIp: String? = nil,
+            lastAsn: String? = nil,
+            lastUserAgent: String? = nil,
+            additional: [String: JSON] = [:]
+        ) {
+            self.initialIp = initialIp
+            self.initialAsn = initialAsn
+            self.initialUserAgent = initialUserAgent
+            self.lastIp = lastIp
+            self.lastAsn = lastAsn
+            self.lastUserAgent = lastUserAgent
             self.additional = additional
         }
     }

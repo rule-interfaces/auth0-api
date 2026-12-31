@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionPipedriveAddOrganization: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionPipedriveAddPerson: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionPipedriveAddOrganization.TypeValue
-        public let action: Auth0.FlowActionPipedriveAddOrganization.Action
-        public var params: Auth0.FlowActionPipedriveAddOrganizationParams
+        public let type: Auth0.FlowActionPipedriveAddPerson.TypeValue
+        public let action: Auth0.FlowActionPipedriveAddPerson.Action
+        public var params: Auth0.FlowActionPipedriveAddPersonParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionPipedriveAddOrganizationParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionPipedriveAddPersonParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
             self.type = .pipedrive
-            self.action = .addOrganization
+            self.action = .addPerson
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionPipedriveAddOrganization.TypeValue,
-            action: Auth0.FlowActionPipedriveAddOrganization.Action,
-            params: Auth0.FlowActionPipedriveAddOrganizationParams,
+            type: Auth0.FlowActionPipedriveAddPerson.TypeValue,
+            action: Auth0.FlowActionPipedriveAddPerson.Action,
+            params: Auth0.FlowActionPipedriveAddPersonParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionPipedriveAddOrganization.TypeValue {
+extension Auth0.FlowActionPipedriveAddPerson.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionPipedriveAddOrganization.Action {
+extension Auth0.FlowActionPipedriveAddPerson.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionPipedriveAddOrganization {
+extension Auth0.FlowActionPipedriveAddPerson {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case pipedrive = "PIPEDRIVE"
     }
 }
 
-extension Auth0.FlowActionPipedriveAddOrganization {
+extension Auth0.FlowActionPipedriveAddPerson {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case addOrganization = "ADD_ORGANIZATION"
+        case addPerson = "ADD_PERSON"
     }
 }

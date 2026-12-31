@@ -37,6 +37,7 @@ extension Auth0 {
         public var ssoIntegration: Auth0.ClientAddonSSOIntegration?
         public var oag: JSON?
 
+        @inline(never)
         public init(
             aws: Auth0.ClientAddonAWS? = nil,
             azureBlob: Auth0.ClientAddonAzureBlob? = nil,

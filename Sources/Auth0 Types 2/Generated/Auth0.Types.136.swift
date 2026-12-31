@@ -4,28 +4,16 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowsVaultConnectioSetupHttpBearer: Hashable, Sendable, JSON.Coded {
-        public let type: Auth0.FlowsVaultConnectioSetupHttpBearer.TypeValue
-        public var token: String
+    public struct FlowsVaultConnectioSetupOauthCode: Hashable, Sendable, JSON.Coded {
+        public var type: String?
+        public var code: String?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(token: String) {
-            self.token = token
-            self.type = .bearer
-        }
-
-        private init(type: Auth0.FlowsVaultConnectioSetupHttpBearer.TypeValue, token: String) {
+        public init(type: String? = nil, code: String? = nil, additional: [String: JSON] = [:]) {
             self.type = type
-            self.token = token
+            self.code = code
+            self.additional = additional
         }
-    }
-}
-
-extension Auth0.FlowsVaultConnectioSetupHttpBearer.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Auth0.FlowsVaultConnectioSetupHttpBearer {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case bearer = "BEARER"
     }
 }

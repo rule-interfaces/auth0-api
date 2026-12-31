@@ -1,57 +1,68 @@
 public import Auth0_Types_1
-public import Auth0_Types_2
 public import Auth0_Types_4
-public import Coder
-public import Domain
 public import JSON
-import JSON_Domain
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NetworkAclMatch: Hashable, Sendable, JSON.Coded {
-        public var asns: [Int64]?
-        public var auth0Managed: [String]?
-        public var geoCountryCodes: [String]?
-        public var geoSubdivisionCodes: [String]?
-        public var ipv4Cidrs: [Auth0.NetworkACLMatchIpv4Cidr]?
-        public var ipv6Cidrs: [Auth0.NetworkACLMatchIpv6Cidr]?
-        public var ja3Fingerprints: [String]?
-        public var ja4Fingerprints: [String]?
-        public var userAgents: [String]?
-        public var hostnames: [Coder::Coder.Text<Domain::Domain>]?
-        public var connectingIpv4Cidrs: [Auth0.NetworkACLMatchConnectingIpv4Cidr]?
-        public var connectingIpv6Cidrs: [Auth0.NetworkACLMatchConnectingIpv6Cidr]?
-        public var httpMessageSignature: Auth0.NetworkAclHttpMessageSignature?
+    public struct SearchOrganization: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var name: String?
+        public var displayName: String?
+        public var branding: Auth0.OrganizationBranding?
+        public var tokenQuota: Auth0.TokenQuota?
+        public var thirdPartyClientAccess: Auth0.SearchOrganization.ThirdPartyClientAccess?
+        public var isAppEntitlementActive: Bool?
+        @Rest
+        public var additional: [String: JSON]
 
         public init(
-            asns: [Int64]? = nil,
-            auth0Managed: [String]? = nil,
-            geoCountryCodes: [String]? = nil,
-            geoSubdivisionCodes: [String]? = nil,
-            ipv4Cidrs: [Auth0.NetworkACLMatchIpv4Cidr]? = nil,
-            ipv6Cidrs: [Auth0.NetworkACLMatchIpv6Cidr]? = nil,
-            ja3Fingerprints: [String]? = nil,
-            ja4Fingerprints: [String]? = nil,
-            userAgents: [String]? = nil,
-            hostnames: [Coder::Coder.Text<Domain::Domain>]? = nil,
-            connectingIpv4Cidrs: [Auth0.NetworkACLMatchConnectingIpv4Cidr]? = nil,
-            connectingIpv6Cidrs: [Auth0.NetworkACLMatchConnectingIpv6Cidr]? = nil,
-            httpMessageSignature: Auth0.NetworkAclHttpMessageSignature? = nil
+            id: String? = nil,
+            name: String? = nil,
+            displayName: String? = nil,
+            branding: Auth0.OrganizationBranding? = nil,
+            tokenQuota: Auth0.TokenQuota? = nil,
+            thirdPartyClientAccess: Auth0.SearchOrganization.ThirdPartyClientAccess? = nil,
+            isAppEntitlementActive: Bool? = nil,
+            additional: [String: JSON] = [:]
         ) {
-            self.asns = asns
-            self.auth0Managed = auth0Managed
-            self.geoCountryCodes = geoCountryCodes
-            self.geoSubdivisionCodes = geoSubdivisionCodes
-            self.ipv4Cidrs = ipv4Cidrs
-            self.ipv6Cidrs = ipv6Cidrs
-            self.ja3Fingerprints = ja3Fingerprints
-            self.ja4Fingerprints = ja4Fingerprints
-            self.userAgents = userAgents
-            self.hostnames = hostnames
-            self.connectingIpv4Cidrs = connectingIpv4Cidrs
-            self.connectingIpv6Cidrs = connectingIpv6Cidrs
-            self.httpMessageSignature = httpMessageSignature
+            self.id = id
+            self.name = name
+            self.displayName = displayName
+            self.branding = branding
+            self.tokenQuota = tokenQuota
+            self.thirdPartyClientAccess = thirdPartyClientAccess
+            self.isAppEntitlementActive = isAppEntitlementActive
+            self.additional = additional
         }
+    }
+}
+
+extension Auth0.SearchOrganization.ThirdPartyClientAccess {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "block": .block
+            case "allow": .allow
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .block: "block"
+        case .allow: "allow"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Auth0.SearchOrganization {
+    public enum ThirdPartyClientAccess: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case block
+        case allow
+        case other(String)
     }
 }

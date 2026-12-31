@@ -1,61 +1,57 @@
 public import Auth0_Types_1
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PostClientCredentialResponseContent: Hashable, Sendable, JSON.Coded {
+    public struct UpdateClientGrantResponseContent: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var name: String?
-        public var kid: String?
-        public var alg: Auth0.PostClientCredentialResponseContent.Alg?
-        public var credentialType: Auth0.PostClientCredentialResponseContent.CredentialType?
-        public var subjectDn: String?
-        public var thumbprintSha256: String?
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Rest
-        public var additional: [String: JSON]
+        public var clientId: String?
+        public var audience: String?
+        public var scope: [String]?
+        public var organizationUsage: Auth0.UpdateClientGrantResponseContent.OrganizationUsage?
+        public var allowAnyOrganization: Bool?
+        public var defaultFor: String?
+        public var isSystem: Bool?
+        public var subjectType: Auth0.UpdateClientGrantResponseContent.SubjectType?
+        public var authorizationDetailsTypes: [String]?
+        public var allowAllScopes: Bool?
 
         public init(
             id: String? = nil,
-            name: String? = nil,
-            kid: String? = nil,
-            alg: Auth0.PostClientCredentialResponseContent.Alg? = nil,
-            credentialType: Auth0.PostClientCredentialResponseContent.CredentialType? = nil,
-            subjectDn: String? = nil,
-            thumbprintSha256: String? = nil,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            additional: [String: JSON] = [:]
+            clientId: String? = nil,
+            audience: String? = nil,
+            scope: [String]? = nil,
+            organizationUsage: Auth0.UpdateClientGrantResponseContent.OrganizationUsage? = nil,
+            allowAnyOrganization: Bool? = nil,
+            defaultFor: String? = nil,
+            isSystem: Bool? = nil,
+            subjectType: Auth0.UpdateClientGrantResponseContent.SubjectType? = nil,
+            authorizationDetailsTypes: [String]? = nil,
+            allowAllScopes: Bool? = nil
         ) {
             self.id = id
-            self.name = name
-            self.kid = kid
-            self.alg = alg
-            self.credentialType = credentialType
-            self.subjectDn = subjectDn
-            self.thumbprintSha256 = thumbprintSha256
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.expiresAt = expiresAt
-            self.additional = additional
+            self.clientId = clientId
+            self.audience = audience
+            self.scope = scope
+            self.organizationUsage = organizationUsage
+            self.allowAnyOrganization = allowAnyOrganization
+            self.defaultFor = defaultFor
+            self.isSystem = isSystem
+            self.subjectType = subjectType
+            self.authorizationDetailsTypes = authorizationDetailsTypes
+            self.allowAllScopes = allowAllScopes
         }
     }
 }
 
-extension Auth0.PostClientCredentialResponseContent.Alg {
+extension Auth0.UpdateClientGrantResponseContent.OrganizationUsage {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "RS256": .rs256
-            case "RS384": .rs384
-            case "PS256": .ps256
+            case "deny": .deny
+            case "allow": .allow
+            case "require": .require
             default: .other(rawValue)
             }
     }
@@ -64,21 +60,21 @@ extension Auth0.PostClientCredentialResponseContent.Alg {
 
     public var description: String {
         switch self {
-        case .rs256: "RS256"
-        case .rs384: "RS384"
-        case .ps256: "PS256"
+        case .deny: "deny"
+        case .allow: "allow"
+        case .require: "require"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.PostClientCredentialResponseContent.CredentialType {
+extension Auth0.UpdateClientGrantResponseContent.SubjectType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "public_key": .publicKey
-            case "cert_subject_dn": .certSubjectDn
-            case "x509_cert": .x509Cert
+            case "client": .client
+            case "user": .user
+            case "anonymous_user": .anonymousUser
             default: .other(rawValue)
             }
     }
@@ -87,28 +83,28 @@ extension Auth0.PostClientCredentialResponseContent.CredentialType {
 
     public var description: String {
         switch self {
-        case .publicKey: "public_key"
-        case .certSubjectDn: "cert_subject_dn"
-        case .x509Cert: "x509_cert"
+        case .client: "client"
+        case .user: "user"
+        case .anonymousUser: "anonymous_user"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.PostClientCredentialResponseContent {
-    public enum Alg: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case rs256
-        case rs384
-        case ps256
+extension Auth0.UpdateClientGrantResponseContent {
+    public enum OrganizationUsage: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case deny
+        case allow
+        case require
         case other(String)
     }
 }
 
-extension Auth0.PostClientCredentialResponseContent {
-    public enum CredentialType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case publicKey
-        case certSubjectDn
-        case x509Cert
+extension Auth0.UpdateClientGrantResponseContent {
+    public enum SubjectType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case client
+        case user
+        case anonymousUser
         case other(String)
     }
 }

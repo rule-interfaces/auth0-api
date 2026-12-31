@@ -6,9 +6,9 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateLogStreamSplunkRequestBody: Hashable, Sendable, JSON.Coded {
-        public let type: Auth0.CreateLogStreamSplunkRequestBody.TypeValue
-        public var sink: Auth0.LogStreamSplunkSink
+    public struct CreateLogStreamSumoRequestBody: Hashable, Sendable, JSON.Coded {
+        public let type: Auth0.CreateLogStreamSumoRequestBody.TypeValue
+        public var sink: Auth0.LogStreamSumoSink
         public var name: String?
         @Named("isPriority")
         public var isPriority: Bool?
@@ -18,7 +18,7 @@ extension Auth0 {
         public var startFrom: String?
 
         public init(
-            sink: Auth0.LogStreamSplunkSink,
+            sink: Auth0.LogStreamSumoSink,
             name: String? = nil,
             isPriority: Bool? = nil,
             filters: [Auth0.LogStreamFilter]? = nil,
@@ -31,12 +31,12 @@ extension Auth0 {
             self.filters = filters
             self.piiConfig = piiConfig
             self.startFrom = startFrom
-            self.type = .splunk
+            self.type = .sumo
         }
 
         private init(
-            type: Auth0.CreateLogStreamSplunkRequestBody.TypeValue,
-            sink: Auth0.LogStreamSplunkSink,
+            type: Auth0.CreateLogStreamSumoRequestBody.TypeValue,
+            sink: Auth0.LogStreamSumoSink,
             name: String?,
             isPriority: Bool?,
             filters: [Auth0.LogStreamFilter]?,
@@ -54,12 +54,12 @@ extension Auth0 {
     }
 }
 
-extension Auth0.CreateLogStreamSplunkRequestBody.TypeValue {
+extension Auth0.CreateLogStreamSumoRequestBody.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.CreateLogStreamSplunkRequestBody {
+extension Auth0.CreateLogStreamSumoRequestBody {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case splunk
+        case sumo
     }
 }

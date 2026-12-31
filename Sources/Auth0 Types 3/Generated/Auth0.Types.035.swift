@@ -1,33 +1,25 @@
 public import Auth0_Types_1
 public import JSON
+public import JSON_Macros
 
 extension Auth0 {
-    public enum ConnectionUpstreamAdditionalProperties: Hashable, Sendable, JSON.Coded {
-        indirect case connectionUpstreamAlias(Auth0.ConnectionUpstreamAlias)
-        indirect case connectionUpstreamValue(Auth0.ConnectionUpstreamValue)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ConnectionPasswordOptions: Hashable, Sendable, JSON.Coded {
+        public var complexity: Auth0.ConnectionPasswordOptionsComplexity?
+        public var dictionary: Auth0.ConnectionPasswordOptionsDictionary?
+        public var history: Auth0.ConnectionPasswordOptionsHistory?
+        public var profileData: Auth0.ConnectionPasswordOptionsProfileData?
 
-extension Auth0.ConnectionUpstreamAdditionalProperties {
-    public static var coder: Auth0.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject {
-                    do throws(JSON.Error) {
-                        return .connectionUpstreamAlias(try Auth0.ConnectionUpstreamAlias.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isObject { return .connectionUpstreamValue(try Auth0.ConnectionUpstreamValue.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .connectionUpstreamAlias(let value): try Auth0.ConnectionUpstreamAlias.coder.json(value)
-                case .connectionUpstreamValue(let value): try Auth0.ConnectionUpstreamValue.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(
+            complexity: Auth0.ConnectionPasswordOptionsComplexity? = nil,
+            dictionary: Auth0.ConnectionPasswordOptionsDictionary? = nil,
+            history: Auth0.ConnectionPasswordOptionsHistory? = nil,
+            profileData: Auth0.ConnectionPasswordOptionsProfileData? = nil
+        ) {
+            self.complexity = complexity
+            self.dictionary = dictionary
+            self.history = history
+            self.profileData = profileData
+        }
     }
 }

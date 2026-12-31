@@ -1,65 +1,34 @@
 public import Auth0_Types_1
 public import Auth0_Types_4
 public import JSON
-public import JSON_Macros
 
 extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionSendgridSendEmail: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Auth0.FlowActionSendgridSendEmail.TypeValue
-        public let action: Auth0.FlowActionSendgridSendEmail.Action
-        public var params: Auth0.FlowActionSendgridSendEmailParams
-        public var alias: String?
-        public var allowFailure: Bool?
-        public var maskOutput: Bool?
-
-        public init(id: String, params: Auth0.FlowActionSendgridSendEmailParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
-            self.id = id
-            self.params = params
-            self.alias = alias
-            self.allowFailure = allowFailure
-            self.maskOutput = maskOutput
-            self.type = .sendgrid
-            self.action = .sendEmail
-        }
-
-        private init(
-            id: String,
-            type: Auth0.FlowActionSendgridSendEmail.TypeValue,
-            action: Auth0.FlowActionSendgridSendEmail.Action,
-            params: Auth0.FlowActionSendgridSendEmailParams,
-            alias: String?,
-            allowFailure: Bool?,
-            maskOutput: Bool?
-        ) {
-            self.id = id
-            self.type = type
-            self.action = action
-            self.params = params
-            self.alias = alias
-            self.allowFailure = allowFailure
-            self.maskOutput = maskOutput
-        }
+    public enum FlowActionTwilio: Hashable, Sendable, JSON.Coded {
+        indirect case flowActionTwilioMakeCall(Auth0.FlowActionTwilioMakeCall)
+        indirect case flowActionTwilioSendSms(Auth0.FlowActionTwilioSendSms)
+        case other(JSON)
     }
 }
 
-extension Auth0.FlowActionSendgridSendEmail.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Auth0.FlowActionSendgridSendEmail.Action {
-    public var description: String { rawValue }
-}
-
-extension Auth0.FlowActionSendgridSendEmail {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case sendgrid = "SENDGRID"
-    }
-}
-
-extension Auth0.FlowActionSendgridSendEmail {
-    public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case sendEmail = "SEND_EMAIL"
+extension Auth0.FlowActionTwilio {
+    public static var coder: Auth0.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("TWILIO") && json["action"] == .string("MAKE_CALL") {
+                    return .flowActionTwilioMakeCall(try Auth0.FlowActionTwilioMakeCall.coder.parse(json: json))
+                }
+                if json.isObject && json["type"] == .string("TWILIO") && json["action"] == .string("SEND_SMS") {
+                    return .flowActionTwilioSendSms(try Auth0.FlowActionTwilioSendSms.coder.parse(json: json))
+                }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .flowActionTwilioMakeCall(let value): try Auth0.FlowActionTwilioMakeCall.coder.json(value)
+                case .flowActionTwilioSendSms(let value): try Auth0.FlowActionTwilioSendSms.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

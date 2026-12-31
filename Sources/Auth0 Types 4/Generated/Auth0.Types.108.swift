@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionTelegramSendMessage: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionMailjetSendEmail: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionTelegramSendMessage.TypeValue
-        public let action: Auth0.FlowActionTelegramSendMessage.Action
-        public var params: Auth0.FlowActionTelegramSendMessageParams
+        public let type: Auth0.FlowActionMailjetSendEmail.TypeValue
+        public let action: Auth0.FlowActionMailjetSendEmail.Action
+        public var params: Auth0.FlowActionMailjetSendEmailParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionTelegramSendMessageParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionMailjetSendEmailParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
-            self.type = .telegram
-            self.action = .sendMessage
+            self.type = .mailjet
+            self.action = .sendEmail
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionTelegramSendMessage.TypeValue,
-            action: Auth0.FlowActionTelegramSendMessage.Action,
-            params: Auth0.FlowActionTelegramSendMessageParams,
+            type: Auth0.FlowActionMailjetSendEmail.TypeValue,
+            action: Auth0.FlowActionMailjetSendEmail.Action,
+            params: Auth0.FlowActionMailjetSendEmailParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionTelegramSendMessage.TypeValue {
+extension Auth0.FlowActionMailjetSendEmail.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionTelegramSendMessage.Action {
+extension Auth0.FlowActionMailjetSendEmail.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionTelegramSendMessage {
+extension Auth0.FlowActionMailjetSendEmail {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case telegram = "TELEGRAM"
+        case mailjet = "MAILJET"
     }
 }
 
-extension Auth0.FlowActionTelegramSendMessage {
+extension Auth0.FlowActionMailjetSendEmail {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case sendMessage = "SEND_MESSAGE"
+        case sendEmail = "SEND_EMAIL"
     }
 }

@@ -1,59 +1,36 @@
 public import Auth0_Types_1
+public import Coder
+public import Email
+import Email_JSON
 public import JSON
-public import JSON_Macros
 
 extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct FormFieldSocial: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let category: Auth0.FormFieldSocial.Category
-        public let type: Auth0.FormFieldSocial.TypeValue
-        public var config: JSON?
-        public var label: String?
-        public var hint: String?
-        public var required: Bool?
-        public var sensitive: Bool?
-
-        public init(id: String, config: JSON? = nil, label: String? = nil, hint: String? = nil, required: Bool? = nil, sensitive: Bool? = nil) {
-            self.id = id
-            self.config = config
-            self.label = label
-            self.hint = hint
-            self.required = required
-            self.sensitive = sensitive
-            self.category = .field
-            self.type = .social
-        }
-
-        private init(id: String, category: Auth0.FormFieldSocial.Category, type: Auth0.FormFieldSocial.TypeValue, config: JSON?, label: String?, hint: String?, required: Bool?, sensitive: Bool?) {
-            self.id = id
-            self.category = category
-            self.type = type
-            self.config = config
-            self.label = label
-            self.hint = hint
-            self.required = required
-            self.sensitive = sensitive
-        }
+    public enum FlowActionAuth0SendEmailParamsFromEmail: Hashable, Sendable, JSON.Coded {
+        indirect case email(Coder::Coder.Text<Email::Email.Address>)
+        indirect case formsExpression(String)
+        case other(JSON)
     }
 }
 
-extension Auth0.FormFieldSocial.Category {
-    public var description: String { rawValue }
-}
-
-extension Auth0.FormFieldSocial.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Auth0.FormFieldSocial {
-    public enum Category: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case field = "FIELD"
-    }
-}
-
-extension Auth0.FormFieldSocial {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case social = "SOCIAL"
+extension Auth0.FlowActionAuth0SendEmailParamsFromEmail {
+    public static var coder: Auth0.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString {
+                    do throws(JSON.Error) {
+                        return .email(try Coder::Coder.Text<Email::Email.Address>.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isString { return .formsExpression(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .email(let value): try Coder::Coder.Text<Email::Email.Address>.coder.json(value)
+                case .formsExpression(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

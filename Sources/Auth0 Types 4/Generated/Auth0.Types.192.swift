@@ -5,15 +5,18 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserAttributeProfileStrategyOverridesMapping: Hashable, Sendable, JSON.Coded {
-        public var oidcMapping: Auth0.UserAttributeProfileOidcMapping?
-        public var samlMapping: [String]?
-        public var scimMapping: String?
+    public struct SessionAuthenticationSignal: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        public var timestamp: Auth0.SessionDate?
+        public var type: String?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(oidcMapping: Auth0.UserAttributeProfileOidcMapping? = nil, samlMapping: [String]? = nil, scimMapping: String? = nil) {
-            self.oidcMapping = oidcMapping
-            self.samlMapping = samlMapping
-            self.scimMapping = scimMapping
+        public init(name: String? = nil, timestamp: Auth0.SessionDate? = nil, type: String? = nil, additional: [String: JSON] = [:]) {
+            self.name = name
+            self.timestamp = timestamp
+            self.type = type
+            self.additional = additional
         }
     }
 }

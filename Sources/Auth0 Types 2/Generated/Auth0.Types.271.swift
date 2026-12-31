@@ -4,28 +4,25 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamWebhookCustomHeaderAuth: Hashable, Sendable, JSON.Coded {
-        public let method: Auth0.EventStreamWebhookCustomHeaderAuth.Method
-        public var headerKey: String
+    public struct EventStreamWebhookBearerAuth: Hashable, Sendable, JSON.Coded {
+        public let method: Auth0.EventStreamWebhookBearerAuth.Method
 
-        public init(headerKey: String) {
-            self.headerKey = headerKey
-            self.method = .customHeader
+        public init() {
+            self.method = .bearer
         }
 
-        private init(method: Auth0.EventStreamWebhookCustomHeaderAuth.Method, headerKey: String) {
+        private init(method: Auth0.EventStreamWebhookBearerAuth.Method) {
             self.method = method
-            self.headerKey = headerKey
         }
     }
 }
 
-extension Auth0.EventStreamWebhookCustomHeaderAuth.Method {
+extension Auth0.EventStreamWebhookBearerAuth.Method {
     public var description: String { rawValue }
 }
 
-extension Auth0.EventStreamWebhookCustomHeaderAuth {
+extension Auth0.EventStreamWebhookBearerAuth {
     public enum Method: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case customHeader = "custom_header"
+        case bearer
     }
 }

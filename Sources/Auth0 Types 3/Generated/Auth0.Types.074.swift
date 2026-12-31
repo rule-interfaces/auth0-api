@@ -5,18 +5,18 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateFlowsVaultConnectionWhatsappToken: Hashable, Sendable, JSON.Coded {
+    public struct CreateFlowsVaultConnectionZapierWebhook: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public let appId: Auth0.CreateFlowsVaultConnectionWhatsappToken.AppId
-        public var setup: Auth0.FlowsVaultConnectioSetupToken
+        public let appId: Auth0.CreateFlowsVaultConnectionZapierWebhook.AppId
+        public var setup: Auth0.FlowsVaultConnectioSetupWebhook
 
-        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupToken) {
+        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupWebhook) {
             self.name = name
             self.setup = setup
-            self.appId = .whatsapp
+            self.appId = .zapier
         }
 
-        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionWhatsappToken.AppId, setup: Auth0.FlowsVaultConnectioSetupToken) {
+        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionZapierWebhook.AppId, setup: Auth0.FlowsVaultConnectioSetupWebhook) {
             self.name = name
             self.appId = appId
             self.setup = setup
@@ -24,12 +24,12 @@ extension Auth0 {
     }
 }
 
-extension Auth0.CreateFlowsVaultConnectionWhatsappToken.AppId {
+extension Auth0.CreateFlowsVaultConnectionZapierWebhook.AppId {
     public var description: String { rawValue }
 }
 
-extension Auth0.CreateFlowsVaultConnectionWhatsappToken {
+extension Auth0.CreateFlowsVaultConnectionZapierWebhook {
     public enum AppId: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case whatsapp = "WHATSAPP"
+        case zapier = "ZAPIER"
     }
 }

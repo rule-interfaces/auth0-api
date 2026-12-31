@@ -2,7 +2,7 @@ public import Auth0_Types_1
 public import JSON
 
 extension Auth0 {
-    public enum EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel: Hashable, Sendable, JSON.Coded {
+    public enum EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationAccessLevel: Hashable, Sendable, JSON.Coded {
         indirect case none(String)
         indirect case readonly(String)
         indirect case limited(String)
@@ -11,7 +11,7 @@ extension Auth0 {
     }
 }
 
-extension Auth0.EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel {
+extension Auth0.EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationAccessLevel {
     public static var coder: Auth0.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in

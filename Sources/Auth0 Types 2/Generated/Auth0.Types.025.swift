@@ -5,8 +5,8 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SetEmailTemplateResponseContent: Hashable, Sendable, JSON.Coded {
-        public var template: Auth0.SetEmailTemplateResponseContent.Template
+    public struct GetEmailTemplateResponseContent: Hashable, Sendable, JSON.Coded {
+        public var template: Auth0.GetEmailTemplateResponseContent.Template?
         public var body: String?
         public var from: String?
         @Named("resultUrl")
@@ -20,7 +20,7 @@ extension Auth0 {
         public var enabled: Bool?
 
         public init(
-            template: Auth0.SetEmailTemplateResponseContent.Template,
+            template: Auth0.GetEmailTemplateResponseContent.Template? = nil,
             body: String? = nil,
             from: String? = nil,
             resultUrl: String? = nil,
@@ -43,7 +43,7 @@ extension Auth0 {
     }
 }
 
-extension Auth0.SetEmailTemplateResponseContent.Template {
+extension Auth0.GetEmailTemplateResponseContent.Template {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -88,7 +88,7 @@ extension Auth0.SetEmailTemplateResponseContent.Template {
     }
 }
 
-extension Auth0.SetEmailTemplateResponseContent {
+extension Auth0.GetEmailTemplateResponseContent {
     public enum Template: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case verifyEmail
         case verifyEmailByCode

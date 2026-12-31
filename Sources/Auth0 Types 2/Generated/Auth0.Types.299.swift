@@ -7,28 +7,38 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventGroupUpdatedObject2: Hashable, Sendable, JSON.Coded {
+    public struct EventStreamCloudEventGroupUpdatedObject1: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var name: String
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public let type: Auth0.EventStreamCloudEventGroupUpdatedObject2.TypeValue
+        public let type: Auth0.EventStreamCloudEventGroupUpdatedObject1.TypeValue
+        public var organizationId: String
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var externalId: String?
 
-        public init(id: String, name: String, createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, externalId: String? = nil) {
+        public init(
+            id: String,
+            name: String,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            organizationId: String,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            externalId: String? = nil
+        ) {
             self.id = id
             self.name = name
             self.createdAt = createdAt
+            self.organizationId = organizationId
             self.updatedAt = updatedAt
             self.externalId = externalId
-            self.type = .tenant
+            self.type = .organization
         }
 
         private init(
             id: String,
             name: String,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            type: Auth0.EventStreamCloudEventGroupUpdatedObject2.TypeValue,
+            type: Auth0.EventStreamCloudEventGroupUpdatedObject1.TypeValue,
+            organizationId: String,
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             externalId: String?
         ) {
@@ -36,18 +46,19 @@ extension Auth0 {
             self.name = name
             self.createdAt = createdAt
             self.type = type
+            self.organizationId = organizationId
             self.updatedAt = updatedAt
             self.externalId = externalId
         }
     }
 }
 
-extension Auth0.EventStreamCloudEventGroupUpdatedObject2.TypeValue {
+extension Auth0.EventStreamCloudEventGroupUpdatedObject1.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.EventStreamCloudEventGroupUpdatedObject2 {
+extension Auth0.EventStreamCloudEventGroupUpdatedObject1 {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case tenant
+        case organization
     }
 }

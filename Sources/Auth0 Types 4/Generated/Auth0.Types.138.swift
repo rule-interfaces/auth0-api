@@ -5,14 +5,15 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionActorMetadata: Hashable, Sendable, JSON.Coded {
-        public var sub: String
-        @Rest
-        public var additional: [String: Auth0.SessionActorClaimValue]
+    public struct SelfServiceProfileSsoTicketConnectionOptions: Hashable, Sendable, JSON.Coded {
+        public var iconUrl: String?
+        public var domainAliases: [String]?
+        public var idpinitiated: Auth0.SelfServiceProfileSsoTicketIdpInitiatedOptions?
 
-        public init(sub: String, additional: [String: Auth0.SessionActorClaimValue] = [:]) {
-            self.sub = sub
-            self.additional = additional
+        public init(iconUrl: String? = nil, domainAliases: [String]? = nil, idpinitiated: Auth0.SelfServiceProfileSsoTicketIdpInitiatedOptions? = nil) {
+            self.iconUrl = iconUrl
+            self.domainAliases = domainAliases
+            self.idpinitiated = idpinitiated
         }
     }
 }

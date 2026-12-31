@@ -4,51 +4,63 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowsVaultConnectionHttpOauthClientCredentialsSetup: Hashable, Sendable, JSON.Coded {
-        public let type: Auth0.FlowsVaultConnectionHttpOauthClientCredentialsSetup.TypeValue
-        public var clientId: String
-        public var clientSecret: String
-        public var tokenEndpoint: String
-        public var audience: String?
-        public var resource: String?
-        public var scope: String?
+    public struct FlowsVaultConnectionHttpApiKeySetup: Hashable, Sendable, JSON.Coded {
+        public let type: Auth0.FlowsVaultConnectionHttpApiKeySetup.TypeValue
+        public var name: String
+        public var value: String
+        public var `in`: Auth0.FlowsVaultConnectionHttpApiKeySetup.In
 
-        public init(clientId: String, clientSecret: String, tokenEndpoint: String, audience: String? = nil, resource: String? = nil, scope: String? = nil) {
-            self.clientId = clientId
-            self.clientSecret = clientSecret
-            self.tokenEndpoint = tokenEndpoint
-            self.audience = audience
-            self.resource = resource
-            self.scope = scope
-            self.type = .oauthClientCredentials
+        public init(name: String, value: String, in: Auth0.FlowsVaultConnectionHttpApiKeySetup.In) {
+            self.name = name
+            self.value = value
+            self.`in` = `in`
+            self.type = .apiKey
         }
 
-        private init(
-            type: Auth0.FlowsVaultConnectionHttpOauthClientCredentialsSetup.TypeValue,
-            clientId: String,
-            clientSecret: String,
-            tokenEndpoint: String,
-            audience: String?,
-            resource: String?,
-            scope: String?
-        ) {
+        private init(type: Auth0.FlowsVaultConnectionHttpApiKeySetup.TypeValue, name: String, value: String, in: Auth0.FlowsVaultConnectionHttpApiKeySetup.In) {
             self.type = type
-            self.clientId = clientId
-            self.clientSecret = clientSecret
-            self.tokenEndpoint = tokenEndpoint
-            self.audience = audience
-            self.resource = resource
-            self.scope = scope
+            self.name = name
+            self.value = value
+            self.`in` = `in`
         }
     }
 }
 
-extension Auth0.FlowsVaultConnectionHttpOauthClientCredentialsSetup.TypeValue {
+extension Auth0.FlowsVaultConnectionHttpApiKeySetup.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowsVaultConnectionHttpOauthClientCredentialsSetup {
+extension Auth0.FlowsVaultConnectionHttpApiKeySetup.In {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "HEADER": .header
+            case "QUERY": .query
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .header: "HEADER"
+        case .query: "QUERY"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Auth0.FlowsVaultConnectionHttpApiKeySetup {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case oauthClientCredentials = "OAUTH_CLIENT_CREDENTIALS"
+        case apiKey = "API_KEY"
+    }
+}
+
+extension Auth0.FlowsVaultConnectionHttpApiKeySetup {
+    public enum In: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case header
+        case query
+        case other(String)
     }
 }

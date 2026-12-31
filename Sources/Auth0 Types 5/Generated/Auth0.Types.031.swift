@@ -16,7 +16,7 @@ extension Auth0 {
         public var verification: Auth0.DomainVerification?
         public var customClientIpHeader: String?
         public var tlsPolicy: String?
-        public var domainMetadata: [String: String]?
+        public var domainMetadata: [String: String?]?
         public var certificate: Auth0.DomainCertificate?
 
         public init(
@@ -30,7 +30,7 @@ extension Auth0 {
             verification: Auth0.DomainVerification? = nil,
             customClientIpHeader: String? = nil,
             tlsPolicy: String? = nil,
-            domainMetadata: [String: String]? = nil,
+            domainMetadata: [String: String?]? = nil,
             certificate: Auth0.DomainCertificate? = nil
         ) {
             self.customDomainId = customDomainId

@@ -1,5 +1,4 @@
 public import Auth0_Contracts_2
-public import Auth0_Types
 public import Auth0_Types_2
 public import Auth0_Types_5
 public import Coder
@@ -21,7 +20,7 @@ extension Auth0.Path.CustomDomains.Item {
 
     public func update(
         customClientIpHeader: Auth0Contracts2.CustomDomains.Request.Update.CustomClientIpHeader? = nil,
-        domainMetadata: [String: String]? = nil,
+        domainMetadata: [String: String?]? = nil,
         relyingPartyIdentifier: Coder::Coder.Text<Domain::Domain>? = nil
     ) async throws(Auth0.Failure) -> Auth0.UpdateCustomDomainResponseContent {
         try await self.contract.customDomains.update(

@@ -5,64 +5,17 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SearchOrganization: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var name: String?
-        public var displayName: String?
-        public var branding: Auth0.OrganizationBranding?
-        public var tokenQuota: Auth0.TokenQuota?
-        public var thirdPartyClientAccess: Auth0.SearchOrganization.ThirdPartyClientAccess?
-        public var isAppEntitlementActive: Bool?
-        @Rest
-        public var additional: [String: JSON]
+    public struct ListOrganizationAllConnectionsOffsetPaginatedResponseContent: Hashable, Sendable, JSON.Coded {
+        public var start: Double?
+        public var limit: Double?
+        public var total: Double?
+        public var connections: [Auth0.OrganizationAllConnectionPost]?
 
-        public init(
-            id: String? = nil,
-            name: String? = nil,
-            displayName: String? = nil,
-            branding: Auth0.OrganizationBranding? = nil,
-            tokenQuota: Auth0.TokenQuota? = nil,
-            thirdPartyClientAccess: Auth0.SearchOrganization.ThirdPartyClientAccess? = nil,
-            isAppEntitlementActive: Bool? = nil,
-            additional: [String: JSON] = [:]
-        ) {
-            self.id = id
-            self.name = name
-            self.displayName = displayName
-            self.branding = branding
-            self.tokenQuota = tokenQuota
-            self.thirdPartyClientAccess = thirdPartyClientAccess
-            self.isAppEntitlementActive = isAppEntitlementActive
-            self.additional = additional
+        public init(start: Double? = nil, limit: Double? = nil, total: Double? = nil, connections: [Auth0.OrganizationAllConnectionPost]? = nil) {
+            self.start = start
+            self.limit = limit
+            self.total = total
+            self.connections = connections
         }
-    }
-}
-
-extension Auth0.SearchOrganization.ThirdPartyClientAccess {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "block": .block
-            case "allow": .allow
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .block: "block"
-        case .allow: "allow"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.SearchOrganization {
-    public enum ThirdPartyClientAccess: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case block
-        case allow
-        case other(String)
     }
 }

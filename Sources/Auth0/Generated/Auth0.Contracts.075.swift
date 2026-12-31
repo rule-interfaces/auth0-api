@@ -1,7 +1,5 @@
 public import Auth0_Contracts_2
-public import Auth0_Types
 public import Auth0_Types_4
-public import Auth0_Types_6
 public import Coder
 public import Domain
 
@@ -31,7 +29,7 @@ extension Auth0.Path.CustomDomains {
         domain: String,
         type: Auth0Contracts2.CustomDomains.Request.Create.TypeValue,
         customClientIpHeader: Auth0Contracts2.CustomDomains.Request.Create.CustomClientIpHeader? = nil,
-        domainMetadata: [String: String]? = nil,
+        domainMetadata: [String: String?]? = nil,
         relyingPartyIdentifier: Coder::Coder.Text<Domain::Domain>? = nil
     ) async throws(Auth0.Failure) -> Auth0.CreateCustomDomainResponseContent {
         try await self.contract.customDomains.create(

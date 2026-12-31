@@ -1,32 +1,20 @@
 public import Auth0_Types_1
 public import JSON
+public import JSON_Macros
 
 extension Auth0 {
-    public enum FlowActionAuth0SendRequestParamsPayload: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case list([JSON])
-        indirect case flowActionAuth0SendRequestParamsPayloadObject(JSON)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct EventStreamCloudEventOrgDeletedPreviousObject: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var name: String?
+        public var displayName: String?
+        public var metadata: JSON?
 
-extension Auth0.FlowActionAuth0SendRequestParamsPayload {
-    public static var coder: Auth0.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(JSON.coder).parse(json: json)) }
-                if json.isObject { return .flowActionAuth0SendRequestParamsPayloadObject(try JSON.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .list(let value): try JSON.Array(JSON.coder).json(value)
-                case .flowActionAuth0SendRequestParamsPayloadObject(let value): try JSON.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(id: String, name: String? = nil, displayName: String? = nil, metadata: JSON? = nil) {
+            self.id = id
+            self.name = name
+            self.displayName = displayName
+            self.metadata = metadata
+        }
     }
 }

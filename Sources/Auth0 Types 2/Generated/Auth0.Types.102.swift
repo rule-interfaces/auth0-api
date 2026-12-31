@@ -1,57 +1,42 @@
 public import Auth0_Types_1
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UsersEnrollment: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var status: Auth0.UsersEnrollment.Status?
-        public var type: String?
+    public struct SetUserAuthenticationMethods: Hashable, Sendable, JSON.Coded {
+        public var type: Auth0.SetUserAuthenticationMethods.TypeValue
+        public var preferredAuthenticationMethod: Auth0.SetUserAuthenticationMethods.PreferredAuthenticationMethod?
         public var name: String?
-        public var identifier: String?
         public var phoneNumber: String?
-        public var authMethod: Auth0.UsersEnrollment.AuthMethod?
-        public var enrolledAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var lastAuth: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Rest
-        public var additional: [String: JSON]
+        public var email: String?
+        public var totpSecret: String?
 
         public init(
-            id: String? = nil,
-            status: Auth0.UsersEnrollment.Status? = nil,
-            type: String? = nil,
+            type: Auth0.SetUserAuthenticationMethods.TypeValue,
+            preferredAuthenticationMethod: Auth0.SetUserAuthenticationMethods.PreferredAuthenticationMethod? = nil,
             name: String? = nil,
-            identifier: String? = nil,
             phoneNumber: String? = nil,
-            authMethod: Auth0.UsersEnrollment.AuthMethod? = nil,
-            enrolledAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            lastAuth: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            additional: [String: JSON] = [:]
+            email: String? = nil,
+            totpSecret: String? = nil
         ) {
-            self.id = id
-            self.status = status
             self.type = type
+            self.preferredAuthenticationMethod = preferredAuthenticationMethod
             self.name = name
-            self.identifier = identifier
             self.phoneNumber = phoneNumber
-            self.authMethod = authMethod
-            self.enrolledAt = enrolledAt
-            self.lastAuth = lastAuth
-            self.additional = additional
+            self.email = email
+            self.totpSecret = totpSecret
         }
     }
 }
 
-extension Auth0.UsersEnrollment.Status {
+extension Auth0.SetUserAuthenticationMethods.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "pending": .pending
-            case "confirmed": .confirmed
+            case "phone": .phone
+            case "email": .email
+            case "totp": .totp
             default: .other(rawValue)
             }
     }
@@ -60,22 +45,20 @@ extension Auth0.UsersEnrollment.Status {
 
     public var description: String {
         switch self {
-        case .pending: "pending"
-        case .confirmed: "confirmed"
+        case .phone: "phone"
+        case .email: "email"
+        case .totp: "totp"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.UsersEnrollment.AuthMethod {
+extension Auth0.SetUserAuthenticationMethods.PreferredAuthenticationMethod {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "authenticator": .authenticator
-            case "guardian": .guardian
+            case "voice": .voice
             case "sms": .sms
-            case "webauthn-platform": .webauthnPlatform
-            case "webauthn-roaming": .webauthnRoaming
             default: .other(rawValue)
             }
     }
@@ -84,31 +67,26 @@ extension Auth0.UsersEnrollment.AuthMethod {
 
     public var description: String {
         switch self {
-        case .authenticator: "authenticator"
-        case .guardian: "guardian"
+        case .voice: "voice"
         case .sms: "sms"
-        case .webauthnPlatform: "webauthn-platform"
-        case .webauthnRoaming: "webauthn-roaming"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.UsersEnrollment {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case pending
-        case confirmed
+extension Auth0.SetUserAuthenticationMethods {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case phone
+        case email
+        case totp
         case other(String)
     }
 }
 
-extension Auth0.UsersEnrollment {
-    public enum AuthMethod: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case authenticator
-        case guardian
+extension Auth0.SetUserAuthenticationMethods {
+    public enum PreferredAuthenticationMethod: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case voice
         case sms
-        case webauthnPlatform
-        case webauthnRoaming
         case other(String)
     }
 }

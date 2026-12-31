@@ -4,34 +4,31 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventGroupRoleDeletedPreviousObjectGroup0: Hashable, Sendable, JSON.Coded {
+    public struct EventStreamCloudEventGroupRoleDeletedObjectGroup2: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.EventStreamCloudEventGroupRoleDeletedPreviousObjectGroup0.TypeValue
-        public var connectionId: String
+        public let type: Auth0.EventStreamCloudEventGroupRoleDeletedObjectGroup2.TypeValue
         public var externalId: String?
 
-        public init(id: String, connectionId: String, externalId: String? = nil) {
+        public init(id: String, externalId: String? = nil) {
             self.id = id
-            self.connectionId = connectionId
             self.externalId = externalId
-            self.type = .connection
+            self.type = .tenant
         }
 
-        private init(id: String, type: Auth0.EventStreamCloudEventGroupRoleDeletedPreviousObjectGroup0.TypeValue, connectionId: String, externalId: String?) {
+        private init(id: String, type: Auth0.EventStreamCloudEventGroupRoleDeletedObjectGroup2.TypeValue, externalId: String?) {
             self.id = id
             self.type = type
-            self.connectionId = connectionId
             self.externalId = externalId
         }
     }
 }
 
-extension Auth0.EventStreamCloudEventGroupRoleDeletedPreviousObjectGroup0.TypeValue {
+extension Auth0.EventStreamCloudEventGroupRoleDeletedObjectGroup2.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.EventStreamCloudEventGroupRoleDeletedPreviousObjectGroup0 {
+extension Auth0.EventStreamCloudEventGroupRoleDeletedObjectGroup2 {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case connection
+        case tenant
     }
 }

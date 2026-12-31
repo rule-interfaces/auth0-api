@@ -1,16 +1,29 @@
 public import Auth0_Types_1
 public import JSON
-public import JSON_Macros
 
 extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionHttpSendRequestParamsBasicAuth: Hashable, Sendable, JSON.Coded {
-        public var username: String?
-        public var password: String?
+    public enum FlowActionGoogleSheetsAddRowParamsSheetId: Hashable, Sendable, JSON.Coded {
+        indirect case integer(Int64)
+        indirect case text(String)
+        case other(JSON)
+    }
+}
 
-        public init(username: String? = nil, password: String? = nil) {
-            self.username = username
-            self.password = password
-        }
+extension Auth0.FlowActionGoogleSheetsAddRowParamsSheetId {
+    public static var coder: Auth0.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isNumber { return .integer(try Int64.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .integer(let value): try Int64.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

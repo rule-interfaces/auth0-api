@@ -13,7 +13,7 @@ extension Auth0Contracts3.Hooks {
             func get(id: String) async throws(Auth0.Failure) -> [String: String]
             func create(id: String, _ request: [String: String]) async throws(Auth0.Failure)
             func update(id: String, _ request: [String: String]) async throws(Auth0.Failure)
-            func delete(id: String) async throws(Auth0.Failure)
+            func delete(id: String, _ request: [String]) async throws(Auth0.Failure)
         }
     }
 }
@@ -59,5 +59,6 @@ extension Auth0Contracts3.Hooks.Secrets.Delete: HTTP.Acknowledged {
         "api/v2/hooks"
         \.id
         "secrets"
+        HTTP.Body.json([String].self)
     }
 }

@@ -4,35 +4,28 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserEffectivePermissionResponseContent: Hashable, Sendable, JSON.Coded {
-        public var resourceServerIdentifier: String?
-        public var permissionName: String?
-        public var resourceServerName: String?
-        public var description: String?
-        public var sources: [Auth0.UserEffectivePermissionResponseContent.Sources]?
+    public struct UserAuthenticationMethodProperties: Hashable, Sendable, JSON.Coded {
+        public var type: Auth0.UserAuthenticationMethodProperties.TypeValue?
+        public var id: String?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(
-            resourceServerIdentifier: String? = nil,
-            permissionName: String? = nil,
-            resourceServerName: String? = nil,
-            description: String? = nil,
-            sources: [Auth0.UserEffectivePermissionResponseContent.Sources]? = nil
-        ) {
-            self.resourceServerIdentifier = resourceServerIdentifier
-            self.permissionName = permissionName
-            self.resourceServerName = resourceServerName
-            self.description = description
-            self.sources = sources
+        public init(type: Auth0.UserAuthenticationMethodProperties.TypeValue? = nil, id: String? = nil, additional: [String: JSON] = [:]) {
+            self.type = type
+            self.id = id
+            self.additional = additional
         }
     }
 }
 
-extension Auth0.UserEffectivePermissionResponseContent.Sources {
+extension Auth0.UserAuthenticationMethodProperties.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "direct": .direct
-            case "roles": .roles
+            case "totp": .totp
+            case "push": .push
+            case "sms": .sms
+            case "voice": .voice
             default: .other(rawValue)
             }
     }
@@ -41,17 +34,21 @@ extension Auth0.UserEffectivePermissionResponseContent.Sources {
 
     public var description: String {
         switch self {
-        case .direct: "direct"
-        case .roles: "roles"
+        case .totp: "totp"
+        case .push: "push"
+        case .sms: "sms"
+        case .voice: "voice"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.UserEffectivePermissionResponseContent {
-    public enum Sources: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case direct
-        case roles
+extension Auth0.UserAuthenticationMethodProperties {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case totp
+        case push
+        case sms
+        case voice
         case other(String)
     }
 }

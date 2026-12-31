@@ -5,20 +5,20 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormBlockResendButton: Hashable, Sendable, JSON.Coded {
+    public struct FormBlockImage: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let category: Auth0.FormBlockResendButton.Category
-        public let type: Auth0.FormBlockResendButton.TypeValue
-        public var config: Auth0.FormBlockResendButtonConfig
+        public let category: Auth0.FormBlockImage.Category
+        public let type: Auth0.FormBlockImage.TypeValue
+        public var config: Auth0.FormBlockImageConfig?
 
-        public init(id: String, config: Auth0.FormBlockResendButtonConfig) {
+        public init(id: String, config: Auth0.FormBlockImageConfig? = nil) {
             self.id = id
             self.config = config
             self.category = .block
-            self.type = .resendButton
+            self.type = .image
         }
 
-        private init(id: String, category: Auth0.FormBlockResendButton.Category, type: Auth0.FormBlockResendButton.TypeValue, config: Auth0.FormBlockResendButtonConfig) {
+        private init(id: String, category: Auth0.FormBlockImage.Category, type: Auth0.FormBlockImage.TypeValue, config: Auth0.FormBlockImageConfig?) {
             self.id = id
             self.category = category
             self.type = type
@@ -27,22 +27,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FormBlockResendButton.Category {
+extension Auth0.FormBlockImage.Category {
     public var description: String { rawValue }
 }
 
-extension Auth0.FormBlockResendButton.TypeValue {
+extension Auth0.FormBlockImage.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FormBlockResendButton {
+extension Auth0.FormBlockImage {
     public enum Category: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case block = "BLOCK"
     }
 }
 
-extension Auth0.FormBlockResendButton {
+extension Auth0.FormBlockImage {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case resendButton = "RESEND_BUTTON"
+        case image = "IMAGE"
     }
 }

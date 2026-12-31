@@ -2,7 +2,6 @@ public import Auth0_Types
 public import Auth0_Types_2
 public import Auth0_Types_3
 public import Auth0_Types_4
-public import Auth0_Types_6
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -111,7 +110,7 @@ extension Auth0Contracts3.Organizations.Invitations.Request {
 }
 
 extension Auth0Contracts3.Organizations.Invitations.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var auth0CustomDomain: String?
 
         public init(auth0CustomDomain: String? = nil) {

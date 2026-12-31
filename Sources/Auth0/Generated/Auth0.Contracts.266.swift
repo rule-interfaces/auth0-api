@@ -1,5 +1,4 @@
 public import Auth0_Contracts_4
-public import Auth0_Types
 
 extension Auth0.Path.Users.Item {
     public struct IdentitiesStep: Sendable {

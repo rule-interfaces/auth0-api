@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventOrgCreatedPreviousObjectBrandingColors: Hashable, Sendable, JSON.Coded {
+    public struct EventStreamCloudEventOrgCreatedObjectBrandingColors: Hashable, Sendable, JSON.Coded {
         public var primary: String?
         public var pageBackground: String?
 

@@ -4,31 +4,28 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowsVaultConnectionHttpBasicAuthSetup: Hashable, Sendable, JSON.Coded {
-        public let type: Auth0.FlowsVaultConnectionHttpBasicAuthSetup.TypeValue
-        public var username: String
-        public var password: String?
+    public struct FlowsVaultConnectioSetupHttpBearer: Hashable, Sendable, JSON.Coded {
+        public let type: Auth0.FlowsVaultConnectioSetupHttpBearer.TypeValue
+        public var token: String
 
-        public init(username: String, password: String? = nil) {
-            self.username = username
-            self.password = password
-            self.type = .basicAuth
+        public init(token: String) {
+            self.token = token
+            self.type = .bearer
         }
 
-        private init(type: Auth0.FlowsVaultConnectionHttpBasicAuthSetup.TypeValue, username: String, password: String?) {
+        private init(type: Auth0.FlowsVaultConnectioSetupHttpBearer.TypeValue, token: String) {
             self.type = type
-            self.username = username
-            self.password = password
+            self.token = token
         }
     }
 }
 
-extension Auth0.FlowsVaultConnectionHttpBasicAuthSetup.TypeValue {
+extension Auth0.FlowsVaultConnectioSetupHttpBearer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowsVaultConnectionHttpBasicAuthSetup {
+extension Auth0.FlowsVaultConnectioSetupHttpBearer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case basicAuth = "BASIC_AUTH"
+        case bearer = "BEARER"
     }
 }

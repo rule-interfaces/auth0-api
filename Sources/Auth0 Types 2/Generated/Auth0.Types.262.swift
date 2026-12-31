@@ -4,25 +4,14 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionStripeFindCustomersParams: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionStripeDeleteTaxIdParams: Hashable, Sendable, JSON.Coded {
         public var connectionId: String
-        public var email: String
-
-        public init(connectionId: String, email: String) {
-            self.connectionId = connectionId
-            self.email = email
-        }
-    }
-}
-
-extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionStripeGetCustomerParams: Hashable, Sendable, JSON.Coded {
-        public var connectionId: String
+        public var customerId: String
         public var id: String
 
-        public init(connectionId: String, id: String) {
+        public init(connectionId: String, customerId: String, id: String) {
             self.connectionId = connectionId
+            self.customerId = customerId
             self.id = id
         }
     }

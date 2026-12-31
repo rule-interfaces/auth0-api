@@ -8,11 +8,11 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventOrgCreatedPreviousObjectBranding: Hashable, Sendable, JSON.Coded {
+    public struct EventStreamCloudEventOrgCreatedObjectBranding: Hashable, Sendable, JSON.Coded {
         public var logoUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var colors: Auth0.EventStreamCloudEventOrgCreatedPreviousObjectBrandingColors?
+        public var colors: Auth0.EventStreamCloudEventOrgCreatedObjectBrandingColors?
 
-        public init(logoUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil, colors: Auth0.EventStreamCloudEventOrgCreatedPreviousObjectBrandingColors? = nil) {
+        public init(logoUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil, colors: Auth0.EventStreamCloudEventOrgCreatedObjectBrandingColors? = nil) {
             self.logoUrl = logoUrl
             self.colors = colors
         }

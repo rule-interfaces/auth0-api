@@ -4,14 +4,42 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VerifyEmailTicketResponseContent: Hashable, Sendable, JSON.Coded {
-        public var ticket: String
-        @Rest
-        public var additional: [String: JSON]
+    public struct TenantSettingsCountryCodes: Hashable, Sendable, JSON.Coded {
+        public var list: [String]?
+        public var mode: Auth0.TenantSettingsCountryCodes.Mode?
 
-        public init(ticket: String, additional: [String: JSON] = [:]) {
-            self.ticket = ticket
-            self.additional = additional
+        public init(list: [String]? = nil, mode: Auth0.TenantSettingsCountryCodes.Mode? = nil) {
+            self.list = list
+            self.mode = mode
         }
+    }
+}
+
+extension Auth0.TenantSettingsCountryCodes.Mode {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "allow": .allow
+            case "deny": .deny
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .allow: "allow"
+        case .deny: "deny"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Auth0.TenantSettingsCountryCodes {
+    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case allow
+        case deny
+        case other(String)
     }
 }

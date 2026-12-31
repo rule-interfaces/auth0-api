@@ -4,40 +4,16 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateCrossAppAccessResourceApp: Hashable, Sendable, JSON.Coded {
-        public var status: Auth0.UpdateCrossAppAccessResourceApp.Status
+    public struct ScimMappingItem: Hashable, Sendable, JSON.Coded {
+        public var auth0: String?
+        public var scim: String?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(status: Auth0.UpdateCrossAppAccessResourceApp.Status) {
-            self.status = status
+        public init(auth0: String? = nil, scim: String? = nil, additional: [String: JSON] = [:]) {
+            self.auth0 = auth0
+            self.scim = scim
+            self.additional = additional
         }
-    }
-}
-
-extension Auth0.UpdateCrossAppAccessResourceApp.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "enabled": .enabled
-            case "disabled": .disabled
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .enabled: "enabled"
-        case .disabled: "disabled"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.UpdateCrossAppAccessResourceApp {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case enabled
-        case disabled
-        case other(String)
     }
 }

@@ -4,46 +4,13 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TwilioProviderConfiguration: Hashable, Sendable, JSON.Coded {
-        public var sid: String
-        public var deliveryMethods: [Auth0.TwilioProviderConfiguration.DeliveryMethods]
-        public var defaultFrom: String?
-        public var mssid: String?
+    public struct SuspiciousIPThrottlingPreCustomTokenExchangeStage: Hashable, Sendable, JSON.Coded {
+        public var maxAttempts: Int64?
+        public var rate: Int64?
 
-        public init(sid: String, deliveryMethods: [Auth0.TwilioProviderConfiguration.DeliveryMethods], defaultFrom: String? = nil, mssid: String? = nil) {
-            self.sid = sid
-            self.deliveryMethods = deliveryMethods
-            self.defaultFrom = defaultFrom
-            self.mssid = mssid
+        public init(maxAttempts: Int64? = nil, rate: Int64? = nil) {
+            self.maxAttempts = maxAttempts
+            self.rate = rate
         }
-    }
-}
-
-extension Auth0.TwilioProviderConfiguration.DeliveryMethods {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "text": .text
-            case "voice": .voice
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .text: "text"
-        case .voice: "voice"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Auth0.TwilioProviderConfiguration {
-    public enum DeliveryMethods: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case text
-        case voice
-        case other(String)
     }
 }

@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionSalesforceCreateLead: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionOtpGenerateCode: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionSalesforceCreateLead.TypeValue
-        public let action: Auth0.FlowActionSalesforceCreateLead.Action
-        public var params: Auth0.FlowActionSalesforceCreateLeadParams
+        public let type: Auth0.FlowActionOtpGenerateCode.TypeValue
+        public let action: Auth0.FlowActionOtpGenerateCode.Action
+        public var params: Auth0.FlowActionOtpGenerateCodeParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionSalesforceCreateLeadParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionOtpGenerateCodeParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
-            self.type = .salesforce
-            self.action = .createLead
+            self.type = .otp
+            self.action = .generateCode
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionSalesforceCreateLead.TypeValue,
-            action: Auth0.FlowActionSalesforceCreateLead.Action,
-            params: Auth0.FlowActionSalesforceCreateLeadParams,
+            type: Auth0.FlowActionOtpGenerateCode.TypeValue,
+            action: Auth0.FlowActionOtpGenerateCode.Action,
+            params: Auth0.FlowActionOtpGenerateCodeParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionSalesforceCreateLead.TypeValue {
+extension Auth0.FlowActionOtpGenerateCode.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionSalesforceCreateLead.Action {
+extension Auth0.FlowActionOtpGenerateCode.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionSalesforceCreateLead {
+extension Auth0.FlowActionOtpGenerateCode {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case salesforce = "SALESFORCE"
+        case otp = "OTP"
     }
 }
 
-extension Auth0.FlowActionSalesforceCreateLead {
+extension Auth0.FlowActionOtpGenerateCode {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case createLead = "CREATE_LEAD"
+        case generateCode = "GENERATE_CODE"
     }
 }

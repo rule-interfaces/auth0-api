@@ -1,7 +1,6 @@
 public import Auth0_Types
 public import Auth0_Types_1
 public import Auth0_Types_2
-public import Auth0_Types_3
 public import Auth0_Types_4
 public import Auth0_Types_5
 import Coder_Macros
@@ -83,6 +82,7 @@ extension Auth0Contracts1.Branding.Themes.Request {
         public var displayName: String?
         public var identifiers: Auth0.BrandingThemeIdentifiers?
 
+        @inline(never)
         public init(
             borders: Auth0.BrandingThemeBorders,
             colors: Auth0.BrandingThemeColors,
@@ -115,6 +115,7 @@ extension Auth0Contracts1.Branding.Themes.Request {
         public var displayName: String?
         public var identifiers: Auth0.BrandingThemeIdentifiers?
 
+        @inline(never)
         public init(
             borders: Auth0.BrandingThemeBorders,
             colors: Auth0.BrandingThemeColors,

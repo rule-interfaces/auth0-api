@@ -1,31 +1,23 @@
 public import Auth0_Types_1
+public import Coder
+public import Email
+import Email_JSON
 public import JSON
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowsVaultConnectioSetupSecretApiKey: Hashable, Sendable, JSON.Coded {
-        public let type: Auth0.FlowsVaultConnectioSetupSecretApiKey.TypeValue
-        public var secretKey: String
+    public struct FlowsVaultConnectioSetupBigqueryOauthJwt: Hashable, Sendable, JSON.Coded {
+        public var type: String?
+        public var projectId: String?
+        public var privateKey: String?
+        public var clientEmail: Coder::Coder.Text<Email::Email.Address>?
 
-        public init(secretKey: String) {
-            self.secretKey = secretKey
-            self.type = .apiKey
-        }
-
-        private init(type: Auth0.FlowsVaultConnectioSetupSecretApiKey.TypeValue, secretKey: String) {
+        public init(type: String? = nil, projectId: String? = nil, privateKey: String? = nil, clientEmail: Coder::Coder.Text<Email::Email.Address>? = nil) {
             self.type = type
-            self.secretKey = secretKey
+            self.projectId = projectId
+            self.privateKey = privateKey
+            self.clientEmail = clientEmail
         }
-    }
-}
-
-extension Auth0.FlowsVaultConnectioSetupSecretApiKey.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Auth0.FlowsVaultConnectioSetupSecretApiKey {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case apiKey = "API_KEY"
     }
 }

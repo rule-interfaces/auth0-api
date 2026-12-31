@@ -4,24 +4,24 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GetUniversalLoginTemplate: Hashable, Sendable, JSON.Coded {
-        public var body: String?
+    public struct TwilioProviderCredentials: Hashable, Sendable, JSON.Coded {
+        public var authToken: String
 
-        public init(body: String? = nil) {
-            self.body = body
+        public init(authToken: String) {
+            self.authToken = authToken
         }
     }
 }
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BrandingColors: Hashable, Sendable, JSON.Coded {
-        public var primary: String?
-        public var pageBackground: Auth0.BrandingPageBackground?
+    public struct PhoneTemplateBody: Hashable, Sendable, JSON.Coded {
+        public var text: String?
+        public var voice: String?
 
-        public init(primary: String? = nil, pageBackground: Auth0.BrandingPageBackground? = nil) {
-            self.primary = primary
-            self.pageBackground = pageBackground
+        public init(text: String? = nil, voice: String? = nil) {
+            self.text = text
+            self.voice = voice
         }
     }
 }

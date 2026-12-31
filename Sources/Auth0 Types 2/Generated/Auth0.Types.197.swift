@@ -4,28 +4,42 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct XssProtectionConfig: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool?
-        public var mode: String?
-        public var reportUri: String?
+    public struct TenantSettingsCountryCodesResponse: Hashable, Sendable, JSON.Coded {
+        public var list: [String]?
+        public var mode: Auth0.TenantSettingsCountryCodesResponse.Mode?
 
-        public init(enabled: Bool? = nil, mode: String? = nil, reportUri: String? = nil) {
-            self.enabled = enabled
+        public init(list: [String]? = nil, mode: Auth0.TenantSettingsCountryCodesResponse.Mode? = nil) {
+            self.list = list
             self.mode = mode
-            self.reportUri = reportUri
         }
     }
 }
 
-extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct TenantSettingsSessionsAnonymous: Hashable, Sendable, JSON.Coded {
-        public var lifetimeInMinutes: Int64?
-        public var activateCookie: Bool?
+extension Auth0.TenantSettingsCountryCodesResponse.Mode {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "allow": .allow
+            case "deny": .deny
+            default: .other(rawValue)
+            }
+    }
 
-        public init(lifetimeInMinutes: Int64? = nil, activateCookie: Bool? = nil) {
-            self.lifetimeInMinutes = lifetimeInMinutes
-            self.activateCookie = activateCookie
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .allow: "allow"
+        case .deny: "deny"
+        case .other(let value): value
         }
+    }
+}
+
+extension Auth0.TenantSettingsCountryCodesResponse {
+    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case allow
+        case deny
+        case other(String)
     }
 }

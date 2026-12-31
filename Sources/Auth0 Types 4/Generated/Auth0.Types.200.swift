@@ -5,11 +5,15 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionFlowReturnJsonParams: Hashable, Sendable, JSON.Coded {
-        public var payload: Auth0.FlowActionFlowReturnJsonParamsPayload
+    public struct FlowActionFlowMapValueParams: Hashable, Sendable, JSON.Coded {
+        public var input: Auth0.FlowActionFlowMapValueParamsInput
+        public var cases: JSON?
+        public var fallback: Auth0.FlowActionFlowMapValueParamsFallback?
 
-        public init(payload: Auth0.FlowActionFlowReturnJsonParamsPayload) {
-            self.payload = payload
+        public init(input: Auth0.FlowActionFlowMapValueParamsInput, cases: JSON? = nil, fallback: Auth0.FlowActionFlowMapValueParamsFallback? = nil) {
+            self.input = input
+            self.cases = cases
+            self.fallback = fallback
         }
     }
 }

@@ -1,18 +1,17 @@
 public import Auth0_Types_1
-public import Auth0_Types_2
-public import Auth0_Types_4
+public import Auth0_Types_3
 public import JSON
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormRouterConfig: Hashable, Sendable, JSON.Coded {
-        public var rules: [Auth0.FormRouterRule]?
-        public var fallback: Auth0.FormNodePointer?
+    public struct CspReportingInfrastructure: Hashable, Sendable, JSON.Coded {
+        public var reportTo: Auth0.CspReportTo?
+        public var reportingEndpoints: [String: String]?
 
-        public init(rules: [Auth0.FormRouterRule]? = nil, fallback: Auth0.FormNodePointer? = nil) {
-            self.rules = rules
-            self.fallback = fallback
+        public init(reportTo: Auth0.CspReportTo? = nil, reportingEndpoints: [String: String]? = nil) {
+            self.reportTo = reportTo
+            self.reportingEndpoints = reportingEndpoints
         }
     }
 }

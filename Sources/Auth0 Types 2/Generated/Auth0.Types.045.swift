@@ -4,26 +4,43 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GetPhoneFactorSettingsResponseContent: Hashable, Sendable, JSON.Coded {
-        public var otpLength: Int64
-        public var otpExpirationTime: Int64
+    public struct SetGuardianFactorsProviderPhoneResponseContent: Hashable, Sendable, JSON.Coded {
+        public var provider: Auth0.SetGuardianFactorsProviderPhoneResponseContent.Provider?
 
-        public init(otpLength: Int64, otpExpirationTime: Int64) {
-            self.otpLength = otpLength
-            self.otpExpirationTime = otpExpirationTime
+        public init(provider: Auth0.SetGuardianFactorsProviderPhoneResponseContent.Provider? = nil) {
+            self.provider = provider
         }
     }
 }
 
-extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SetPhoneFactorSettingsResponseContent: Hashable, Sendable, JSON.Coded {
-        public var otpLength: Int64
-        public var otpExpirationTime: Int64
+extension Auth0.SetGuardianFactorsProviderPhoneResponseContent.Provider {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "auth0": .auth0
+            case "twilio": .twilio
+            case "phone-message-hook": .phoneMessageHook
+            default: .other(rawValue)
+            }
+    }
 
-        public init(otpLength: Int64, otpExpirationTime: Int64) {
-            self.otpLength = otpLength
-            self.otpExpirationTime = otpExpirationTime
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .auth0: "auth0"
+        case .twilio: "twilio"
+        case .phoneMessageHook: "phone-message-hook"
+        case .other(let value): value
         }
+    }
+}
+
+extension Auth0.SetGuardianFactorsProviderPhoneResponseContent {
+    public enum Provider: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case auth0
+        case twilio
+        case phoneMessageHook
+        case other(String)
     }
 }

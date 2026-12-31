@@ -6,9 +6,9 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateLogStreamEventGridRequestBody: Hashable, Sendable, JSON.Coded {
-        public let type: Auth0.CreateLogStreamEventGridRequestBody.TypeValue
-        public var sink: Auth0.LogStreamEventGridSink
+    public struct CreateLogStreamDatadogRequestBody: Hashable, Sendable, JSON.Coded {
+        public let type: Auth0.CreateLogStreamDatadogRequestBody.TypeValue
+        public var sink: Auth0.LogStreamDatadogSink
         public var name: String?
         @Named("isPriority")
         public var isPriority: Bool?
@@ -18,7 +18,7 @@ extension Auth0 {
         public var startFrom: String?
 
         public init(
-            sink: Auth0.LogStreamEventGridSink,
+            sink: Auth0.LogStreamDatadogSink,
             name: String? = nil,
             isPriority: Bool? = nil,
             filters: [Auth0.LogStreamFilter]? = nil,
@@ -31,12 +31,12 @@ extension Auth0 {
             self.filters = filters
             self.piiConfig = piiConfig
             self.startFrom = startFrom
-            self.type = .eventgrid
+            self.type = .datadog
         }
 
         private init(
-            type: Auth0.CreateLogStreamEventGridRequestBody.TypeValue,
-            sink: Auth0.LogStreamEventGridSink,
+            type: Auth0.CreateLogStreamDatadogRequestBody.TypeValue,
+            sink: Auth0.LogStreamDatadogSink,
             name: String?,
             isPriority: Bool?,
             filters: [Auth0.LogStreamFilter]?,
@@ -54,12 +54,12 @@ extension Auth0 {
     }
 }
 
-extension Auth0.CreateLogStreamEventGridRequestBody.TypeValue {
+extension Auth0.CreateLogStreamDatadogRequestBody.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.CreateLogStreamEventGridRequestBody {
+extension Auth0.CreateLogStreamDatadogRequestBody {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case eventgrid
+        case datadog
     }
 }

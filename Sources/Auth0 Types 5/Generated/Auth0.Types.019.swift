@@ -1,6 +1,5 @@
 public import Auth0_Types_1
 public import Auth0_Types_2
-public import Auth0_Types_3
 import Coder_Macros
 public import JSON
 public import JSON_Macros
@@ -19,6 +18,7 @@ extension Auth0 {
         public var widget: Auth0.BrandingThemeWidget
         public var identifiers: Auth0.BrandingThemeIdentifiers?
 
+        @inline(never)
         public init(
             borders: Auth0.BrandingThemeBorders,
             colors: Auth0.BrandingThemeColors,

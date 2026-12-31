@@ -1,6 +1,7 @@
-public import Auth0_Contracts_3
+import Auth0_Contracts_3
 public import Auth0_Types
 public import Auth0_Types_1
+public import Auth0_Types_2
 
 extension Auth0.Path.Jobs {
     public struct VerificationEmail: Sendable {
@@ -14,9 +15,15 @@ extension Auth0.Path.Jobs {
 
 extension Auth0.Path.Jobs.VerificationEmail {
     public func create(
-        _ headers: Auth0Contracts3.Jobs.VerificationEmail.Request.CreateHeaders,
-        _ request: Auth0Contracts3.Jobs.VerificationEmail.Request.Create
+        userId: String,
+        clientId: String? = nil,
+        identity: Auth0.Identity? = nil,
+        organizationId: String? = nil,
+        auth0CustomDomain: String? = nil
     ) async throws(Auth0.Failure) -> Auth0.CreateVerificationEmailResponseContent {
-        try await self.contract.jobs.verificationEmail.create(headers, request)
+        try await self.contract.jobs.verificationEmail.create(
+            Auth0Contracts3.Jobs.VerificationEmail.Request.CreateHeaders(auth0CustomDomain: auth0CustomDomain),
+            Auth0Contracts3.Jobs.VerificationEmail.Request.Create(userId: userId, clientId: clientId, identity: identity, organizationId: organizationId)
+        )
     }
 }

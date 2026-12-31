@@ -4,49 +4,26 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SelfServiceProfileSsoTicketIdpInitiatedOptions: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool?
-        public var clientId: String?
-        public var clientProtocol: Auth0.SelfServiceProfileSsoTicketIdpInitiatedOptions.ClientProtocol?
-        public var clientAuthorizequery: String?
+    public struct OrganizationMemberRole: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var name: String?
 
-        public init(enabled: Bool? = nil, clientId: String? = nil, clientProtocol: Auth0.SelfServiceProfileSsoTicketIdpInitiatedOptions.ClientProtocol? = nil, clientAuthorizequery: String? = nil) {
-            self.enabled = enabled
-            self.clientId = clientId
-            self.clientProtocol = clientProtocol
-            self.clientAuthorizequery = clientAuthorizequery
+        public init(id: String? = nil, name: String? = nil) {
+            self.id = id
+            self.name = name
         }
     }
 }
 
-extension Auth0.SelfServiceProfileSsoTicketIdpInitiatedOptions.ClientProtocol {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "samlp": .samlp
-            case "wsfed": .wsfed
-            case "oauth2": .oauth2
-            default: .other(rawValue)
-            }
-    }
+extension Auth0 {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ResourceServerAccessTokenCustomClaimsMappingRule: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var expression: String
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .samlp: "samlp"
-        case .wsfed: "wsfed"
-        case .oauth2: "oauth2"
-        case .other(let value): value
+        public init(name: String, expression: String) {
+            self.name = name
+            self.expression = expression
         }
-    }
-}
-
-extension Auth0.SelfServiceProfileSsoTicketIdpInitiatedOptions {
-    public enum ClientProtocol: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case samlp
-        case wsfed
-        case oauth2
-        case other(String)
     }
 }

@@ -5,17 +5,11 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ListRolePermissionsOffsetPaginatedResponseContent: Hashable, Sendable, JSON.Coded {
-        public var start: Double?
-        public var limit: Double?
-        public var total: Double?
-        public var permissions: [Auth0.PermissionsResponsePayload]?
+    public struct ResourceServerAccessTokenClaimsMapping: Hashable, Sendable, JSON.Coded {
+        public var customClaims: [Auth0.ResourceServerAccessTokenCustomClaimsMappingRule]?
 
-        public init(start: Double? = nil, limit: Double? = nil, total: Double? = nil, permissions: [Auth0.PermissionsResponsePayload]? = nil) {
-            self.start = start
-            self.limit = limit
-            self.total = total
-            self.permissions = permissions
+        public init(customClaims: [Auth0.ResourceServerAccessTokenCustomClaimsMappingRule]? = nil) {
+            self.customClaims = customClaims
         }
     }
 }

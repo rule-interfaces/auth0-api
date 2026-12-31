@@ -6,9 +6,9 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateLogStreamSumoRequestBody: Hashable, Sendable, JSON.Coded {
-        public let type: Auth0.CreateLogStreamSumoRequestBody.TypeValue
-        public var sink: Auth0.LogStreamSumoSink
+    public struct CreateLogStreamSegmentRequestBody: Hashable, Sendable, JSON.Coded {
+        public let type: Auth0.CreateLogStreamSegmentRequestBody.TypeValue
+        public var sink: Auth0.LogStreamSegmentSinkWriteKey
         public var name: String?
         @Named("isPriority")
         public var isPriority: Bool?
@@ -18,7 +18,7 @@ extension Auth0 {
         public var startFrom: String?
 
         public init(
-            sink: Auth0.LogStreamSumoSink,
+            sink: Auth0.LogStreamSegmentSinkWriteKey,
             name: String? = nil,
             isPriority: Bool? = nil,
             filters: [Auth0.LogStreamFilter]? = nil,
@@ -31,12 +31,12 @@ extension Auth0 {
             self.filters = filters
             self.piiConfig = piiConfig
             self.startFrom = startFrom
-            self.type = .sumo
+            self.type = .segment
         }
 
         private init(
-            type: Auth0.CreateLogStreamSumoRequestBody.TypeValue,
-            sink: Auth0.LogStreamSumoSink,
+            type: Auth0.CreateLogStreamSegmentRequestBody.TypeValue,
+            sink: Auth0.LogStreamSegmentSinkWriteKey,
             name: String?,
             isPriority: Bool?,
             filters: [Auth0.LogStreamFilter]?,
@@ -54,12 +54,12 @@ extension Auth0 {
     }
 }
 
-extension Auth0.CreateLogStreamSumoRequestBody.TypeValue {
+extension Auth0.CreateLogStreamSegmentRequestBody.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.CreateLogStreamSumoRequestBody {
+extension Auth0.CreateLogStreamSegmentRequestBody {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case sumo
+        case segment
     }
 }

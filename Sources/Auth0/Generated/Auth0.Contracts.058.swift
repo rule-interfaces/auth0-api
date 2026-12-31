@@ -1,8 +1,6 @@
 public import Auth0_Contracts_1
-public import Auth0_Types
 public import Auth0_Types_1
 public import Auth0_Types_3
-public import Auth0_Types_6
 
 extension Auth0.Path {
     public struct Connections: Sendable {
@@ -50,7 +48,7 @@ extension Auth0.Path.Connections {
         isDomainConnection: Bool? = nil,
         showAsButton: Bool? = nil,
         realms: [String]? = nil,
-        metadata: [String: String]? = nil,
+        metadata: [String: String?]? = nil,
         authentication: Auth0.ConnectionAuthenticationPurpose? = nil,
         connectedAccounts: Auth0.ConnectionConnectedAccountsPurpose? = nil,
         crossAppAccessRequestingApp: Auth0.CrossAppAccessRequestingApp? = nil,

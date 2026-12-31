@@ -4,26 +4,17 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionClearbitFindPersonParams: Hashable, Sendable, JSON.Coded {
-        public var connectionId: String
-        public var email: String
+    public struct FlowActionAuth0MakeCallParams: Hashable, Sendable, JSON.Coded {
+        public var to: String
+        public var message: String
+        public var from: String?
+        public var customVars: JSON?
 
-        public init(connectionId: String, email: String) {
-            self.connectionId = connectionId
-            self.email = email
-        }
-    }
-}
-
-extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionClearbitFindCompanyParams: Hashable, Sendable, JSON.Coded {
-        public var connectionId: String
-        public var domain: String
-
-        public init(connectionId: String, domain: String) {
-            self.connectionId = connectionId
-            self.domain = domain
+        public init(to: String, message: String, from: String? = nil, customVars: JSON? = nil) {
+            self.to = to
+            self.message = message
+            self.from = from
+            self.customVars = customVars
         }
     }
 }

@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionAuth0SendRequest: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionFlowDelayFlow: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionAuth0SendRequest.TypeValue
-        public let action: Auth0.FlowActionAuth0SendRequest.Action
-        public var params: Auth0.FlowActionAuth0SendRequestParams
+        public let type: Auth0.FlowActionFlowDelayFlow.TypeValue
+        public let action: Auth0.FlowActionFlowDelayFlow.Action
+        public var params: Auth0.FlowActionFlowDelayFlowParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionAuth0SendRequestParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionFlowDelayFlowParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
-            self.type = .auth0
-            self.action = .sendRequest
+            self.type = .flow
+            self.action = .delayFlow
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionAuth0SendRequest.TypeValue,
-            action: Auth0.FlowActionAuth0SendRequest.Action,
-            params: Auth0.FlowActionAuth0SendRequestParams,
+            type: Auth0.FlowActionFlowDelayFlow.TypeValue,
+            action: Auth0.FlowActionFlowDelayFlow.Action,
+            params: Auth0.FlowActionFlowDelayFlowParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionAuth0SendRequest.TypeValue {
+extension Auth0.FlowActionFlowDelayFlow.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionAuth0SendRequest.Action {
+extension Auth0.FlowActionFlowDelayFlow.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionAuth0SendRequest {
+extension Auth0.FlowActionFlowDelayFlow {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case auth0 = "AUTH0"
+        case flow = "FLOW"
     }
 }
 
-extension Auth0.FlowActionAuth0SendRequest {
+extension Auth0.FlowActionFlowDelayFlow {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case sendRequest = "SEND_REQUEST"
+        case delayFlow = "DELAY_FLOW"
     }
 }

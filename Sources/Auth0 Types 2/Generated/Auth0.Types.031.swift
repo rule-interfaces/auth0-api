@@ -7,7 +7,7 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateFlowsVaultConnectionResponseContent: Hashable, Sendable, JSON.Coded {
+    public struct GetFlowsVaultConnectionResponseContent: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var appId: String
         public var name: String

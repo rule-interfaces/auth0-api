@@ -4,21 +4,83 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventContextRequest: Hashable, Sendable, JSON.Coded {
-        public var geo: Auth0.EventStreamCloudEventContextRequestGeo
-        public var hostname: String
-        public var ip: String
-        public var method: String
-        public var userAgent: String
-        public var customDomain: String?
+    public struct EventStreamCloudEventConnectionDeletedObject4: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var name: String
+        public let strategy: Auth0.EventStreamCloudEventConnectionDeletedObject4.Strategy
+        public var authentication: Auth0.EventStreamCloudEventConnectionDeletedObject4Authentication?
+        public var connectedAccounts: Auth0.EventStreamCloudEventConnectionDeletedObject4ConnectedAccounts?
+        public var displayName: String?
+        public var enabledClients: [String]?
+        public var isDomainConnection: Bool?
+        public var metadata: JSON?
+        public var realms: [String]?
+        public var options: Auth0.EventStreamCloudEventConnectionDeletedObject4Options?
+        public var showAsButton: Bool?
 
-        public init(geo: Auth0.EventStreamCloudEventContextRequestGeo, hostname: String, ip: String, method: String, userAgent: String, customDomain: String? = nil) {
-            self.geo = geo
-            self.hostname = hostname
-            self.ip = ip
-            self.method = method
-            self.userAgent = userAgent
-            self.customDomain = customDomain
+        public init(
+            id: String,
+            name: String,
+            authentication: Auth0.EventStreamCloudEventConnectionDeletedObject4Authentication? = nil,
+            connectedAccounts: Auth0.EventStreamCloudEventConnectionDeletedObject4ConnectedAccounts? = nil,
+            displayName: String? = nil,
+            enabledClients: [String]? = nil,
+            isDomainConnection: Bool? = nil,
+            metadata: JSON? = nil,
+            realms: [String]? = nil,
+            options: Auth0.EventStreamCloudEventConnectionDeletedObject4Options? = nil,
+            showAsButton: Bool? = nil
+        ) {
+            self.id = id
+            self.name = name
+            self.authentication = authentication
+            self.connectedAccounts = connectedAccounts
+            self.displayName = displayName
+            self.enabledClients = enabledClients
+            self.isDomainConnection = isDomainConnection
+            self.metadata = metadata
+            self.realms = realms
+            self.options = options
+            self.showAsButton = showAsButton
+            self.strategy = .adfs
         }
+
+        private init(
+            id: String,
+            name: String,
+            strategy: Auth0.EventStreamCloudEventConnectionDeletedObject4.Strategy,
+            authentication: Auth0.EventStreamCloudEventConnectionDeletedObject4Authentication?,
+            connectedAccounts: Auth0.EventStreamCloudEventConnectionDeletedObject4ConnectedAccounts?,
+            displayName: String?,
+            enabledClients: [String]?,
+            isDomainConnection: Bool?,
+            metadata: JSON?,
+            realms: [String]?,
+            options: Auth0.EventStreamCloudEventConnectionDeletedObject4Options?,
+            showAsButton: Bool?
+        ) {
+            self.id = id
+            self.name = name
+            self.strategy = strategy
+            self.authentication = authentication
+            self.connectedAccounts = connectedAccounts
+            self.displayName = displayName
+            self.enabledClients = enabledClients
+            self.isDomainConnection = isDomainConnection
+            self.metadata = metadata
+            self.realms = realms
+            self.options = options
+            self.showAsButton = showAsButton
+        }
+    }
+}
+
+extension Auth0.EventStreamCloudEventConnectionDeletedObject4.Strategy {
+    public var description: String { rawValue }
+}
+
+extension Auth0.EventStreamCloudEventConnectionDeletedObject4 {
+    public enum Strategy: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case adfs
     }
 }

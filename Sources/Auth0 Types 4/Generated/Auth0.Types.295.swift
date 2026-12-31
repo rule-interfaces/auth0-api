@@ -5,22 +5,28 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormFieldPaymentConfigFields: Hashable, Sendable, JSON.Coded {
-        public var cardNumber: Auth0.FormFieldPaymentConfigFieldProperties?
-        public var expirationDate: Auth0.FormFieldPaymentConfigFieldProperties?
-        public var securityCode: Auth0.FormFieldPaymentConfigFieldProperties?
-        public var trustmarks: Bool?
+    public struct FormFieldTelConfig: Hashable, Sendable, JSON.Coded {
+        public var defaultValue: String?
+        public var placeholder: String?
+        public var minLength: Int64?
+        public var maxLength: Int64?
+        public var countryPicker: Bool?
+        public var strings: Auth0.FormFieldTelConfigStrings?
 
         public init(
-            cardNumber: Auth0.FormFieldPaymentConfigFieldProperties? = nil,
-            expirationDate: Auth0.FormFieldPaymentConfigFieldProperties? = nil,
-            securityCode: Auth0.FormFieldPaymentConfigFieldProperties? = nil,
-            trustmarks: Bool? = nil
+            defaultValue: String? = nil,
+            placeholder: String? = nil,
+            minLength: Int64? = nil,
+            maxLength: Int64? = nil,
+            countryPicker: Bool? = nil,
+            strings: Auth0.FormFieldTelConfigStrings? = nil
         ) {
-            self.cardNumber = cardNumber
-            self.expirationDate = expirationDate
-            self.securityCode = securityCode
-            self.trustmarks = trustmarks
+            self.defaultValue = defaultValue
+            self.placeholder = placeholder
+            self.minLength = minLength
+            self.maxLength = maxLength
+            self.countryPicker = countryPicker
+            self.strings = strings
         }
     }
 }

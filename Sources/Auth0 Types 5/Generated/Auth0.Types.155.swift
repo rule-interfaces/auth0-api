@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionOtpVerifyCode: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionPipedriveAddDeal: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionOtpVerifyCode.TypeValue
-        public let action: Auth0.FlowActionOtpVerifyCode.Action
-        public var params: Auth0.FlowActionOtpVerifyCodeParams
+        public let type: Auth0.FlowActionPipedriveAddDeal.TypeValue
+        public let action: Auth0.FlowActionPipedriveAddDeal.Action
+        public var params: Auth0.FlowActionPipedriveAddDealParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionOtpVerifyCodeParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionPipedriveAddDealParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
-            self.type = .otp
-            self.action = .verifyCode
+            self.type = .pipedrive
+            self.action = .addDeal
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionOtpVerifyCode.TypeValue,
-            action: Auth0.FlowActionOtpVerifyCode.Action,
-            params: Auth0.FlowActionOtpVerifyCodeParams,
+            type: Auth0.FlowActionPipedriveAddDeal.TypeValue,
+            action: Auth0.FlowActionPipedriveAddDeal.Action,
+            params: Auth0.FlowActionPipedriveAddDealParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionOtpVerifyCode.TypeValue {
+extension Auth0.FlowActionPipedriveAddDeal.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionOtpVerifyCode.Action {
+extension Auth0.FlowActionPipedriveAddDeal.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionOtpVerifyCode {
+extension Auth0.FlowActionPipedriveAddDeal {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case otp = "OTP"
+        case pipedrive = "PIPEDRIVE"
     }
 }
 
-extension Auth0.FlowActionOtpVerifyCode {
+extension Auth0.FlowActionPipedriveAddDeal {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case verifyCode = "VERIFY_CODE"
+        case addDeal = "ADD_DEAL"
     }
 }

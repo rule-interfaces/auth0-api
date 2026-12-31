@@ -5,17 +5,13 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormFieldCardsConfig: Hashable, Sendable, JSON.Coded {
-        public var hideLabels: Bool?
-        public var multiple: Bool?
-        public var options: [Auth0.FormFieldCardsConfigOption]?
-        public var defaultValue: JSON?
+    public struct FormFieldBooleanConfig: Hashable, Sendable, JSON.Coded {
+        public var defaultValue: Bool?
+        public var options: Auth0.FormFieldBooleanConfigOptions?
 
-        public init(hideLabels: Bool? = nil, multiple: Bool? = nil, options: [Auth0.FormFieldCardsConfigOption]? = nil, defaultValue: JSON? = nil) {
-            self.hideLabels = hideLabels
-            self.multiple = multiple
-            self.options = options
+        public init(defaultValue: Bool? = nil, options: Auth0.FormFieldBooleanConfigOptions? = nil) {
             self.defaultValue = defaultValue
+            self.options = options
         }
     }
 }

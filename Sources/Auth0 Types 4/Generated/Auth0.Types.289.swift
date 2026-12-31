@@ -5,13 +5,15 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormFieldBooleanConfig: Hashable, Sendable, JSON.Coded {
-        public var defaultValue: Bool?
-        public var options: Auth0.FormFieldBooleanConfigOptions?
+    public struct FormBlockJumpButtonConfig: Hashable, Sendable, JSON.Coded {
+        public var text: String
+        public var nextNode: Auth0.FormNodePointer
+        public var style: Auth0.FormBlockJumpButtonConfigStyle?
 
-        public init(defaultValue: Bool? = nil, options: Auth0.FormFieldBooleanConfigOptions? = nil) {
-            self.defaultValue = defaultValue
-            self.options = options
+        public init(text: String, nextNode: Auth0.FormNodePointer, style: Auth0.FormBlockJumpButtonConfigStyle? = nil) {
+            self.text = text
+            self.nextNode = nextNode
+            self.style = style
         }
     }
 }

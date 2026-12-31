@@ -4,30 +4,32 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventStreamCloudEventConnectionDeletedPreviousObject5: Hashable, Sendable, JSON.Coded {
+    public struct EventStreamCloudEventConnectionUpdatedObject4: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var name: String
-        public let strategy: Auth0.EventStreamCloudEventConnectionDeletedPreviousObject5.Strategy
-        public var authentication: Auth0.EventStreamCloudEventConnectionDeletedPreviousObject5Authentication?
-        public var connectedAccounts: Auth0.EventStreamCloudEventConnectionDeletedPreviousObject5ConnectedAccounts?
+        public let strategy: Auth0.EventStreamCloudEventConnectionUpdatedObject4.Strategy
+        public var authentication: Auth0.EventStreamCloudEventConnectionUpdatedObject4Authentication?
+        public var connectedAccounts: Auth0.EventStreamCloudEventConnectionUpdatedObject4ConnectedAccounts?
         public var displayName: String?
         public var enabledClients: [String]?
         public var isDomainConnection: Bool?
         public var metadata: JSON?
         public var realms: [String]?
-        public var options: Auth0.EventStreamCloudEventConnectionDeletedPreviousObject5Options?
+        public var options: Auth0.EventStreamCloudEventConnectionUpdatedObject4Options?
+        public var showAsButton: Bool?
 
         public init(
             id: String,
             name: String,
-            authentication: Auth0.EventStreamCloudEventConnectionDeletedPreviousObject5Authentication? = nil,
-            connectedAccounts: Auth0.EventStreamCloudEventConnectionDeletedPreviousObject5ConnectedAccounts? = nil,
+            authentication: Auth0.EventStreamCloudEventConnectionUpdatedObject4Authentication? = nil,
+            connectedAccounts: Auth0.EventStreamCloudEventConnectionUpdatedObject4ConnectedAccounts? = nil,
             displayName: String? = nil,
             enabledClients: [String]? = nil,
             isDomainConnection: Bool? = nil,
             metadata: JSON? = nil,
             realms: [String]? = nil,
-            options: Auth0.EventStreamCloudEventConnectionDeletedPreviousObject5Options? = nil
+            options: Auth0.EventStreamCloudEventConnectionUpdatedObject4Options? = nil,
+            showAsButton: Bool? = nil
         ) {
             self.id = id
             self.name = name
@@ -39,21 +41,23 @@ extension Auth0 {
             self.metadata = metadata
             self.realms = realms
             self.options = options
-            self.strategy = .ad
+            self.showAsButton = showAsButton
+            self.strategy = .adfs
         }
 
         private init(
             id: String,
             name: String,
-            strategy: Auth0.EventStreamCloudEventConnectionDeletedPreviousObject5.Strategy,
-            authentication: Auth0.EventStreamCloudEventConnectionDeletedPreviousObject5Authentication?,
-            connectedAccounts: Auth0.EventStreamCloudEventConnectionDeletedPreviousObject5ConnectedAccounts?,
+            strategy: Auth0.EventStreamCloudEventConnectionUpdatedObject4.Strategy,
+            authentication: Auth0.EventStreamCloudEventConnectionUpdatedObject4Authentication?,
+            connectedAccounts: Auth0.EventStreamCloudEventConnectionUpdatedObject4ConnectedAccounts?,
             displayName: String?,
             enabledClients: [String]?,
             isDomainConnection: Bool?,
             metadata: JSON?,
             realms: [String]?,
-            options: Auth0.EventStreamCloudEventConnectionDeletedPreviousObject5Options?
+            options: Auth0.EventStreamCloudEventConnectionUpdatedObject4Options?,
+            showAsButton: Bool?
         ) {
             self.id = id
             self.name = name
@@ -66,16 +70,17 @@ extension Auth0 {
             self.metadata = metadata
             self.realms = realms
             self.options = options
+            self.showAsButton = showAsButton
         }
     }
 }
 
-extension Auth0.EventStreamCloudEventConnectionDeletedPreviousObject5.Strategy {
+extension Auth0.EventStreamCloudEventConnectionUpdatedObject4.Strategy {
     public var description: String { rawValue }
 }
 
-extension Auth0.EventStreamCloudEventConnectionDeletedPreviousObject5 {
+extension Auth0.EventStreamCloudEventConnectionUpdatedObject4 {
     public enum Strategy: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case ad
+        case adfs
     }
 }

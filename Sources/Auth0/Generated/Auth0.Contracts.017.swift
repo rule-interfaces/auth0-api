@@ -1,7 +1,6 @@
 import Auth0_Contracts_1
 public import Auth0_Types
 public import Auth0_Types_2
-public import Auth0_Types_6
 
 extension Auth0.Path.Actions.TriggersStep {
     public struct Bindings: Sendable {

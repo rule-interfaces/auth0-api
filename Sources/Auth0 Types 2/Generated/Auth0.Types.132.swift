@@ -4,37 +4,28 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowsVaultConnectioSetupOauthApp: Hashable, Sendable, JSON.Coded {
-        public let type: Auth0.FlowsVaultConnectioSetupOauthApp.TypeValue
-        public var clientId: String
-        public var clientSecret: String
-        public var domain: String
-        public var audience: String?
+    public struct FlowsVaultConnectioSetupApiKey: Hashable, Sendable, JSON.Coded {
+        public let type: Auth0.FlowsVaultConnectioSetupApiKey.TypeValue
+        public var apiKey: String
 
-        public init(clientId: String, clientSecret: String, domain: String, audience: String? = nil) {
-            self.clientId = clientId
-            self.clientSecret = clientSecret
-            self.domain = domain
-            self.audience = audience
-            self.type = .oauthApp
+        public init(apiKey: String) {
+            self.apiKey = apiKey
+            self.type = .apiKey
         }
 
-        private init(type: Auth0.FlowsVaultConnectioSetupOauthApp.TypeValue, clientId: String, clientSecret: String, domain: String, audience: String?) {
+        private init(type: Auth0.FlowsVaultConnectioSetupApiKey.TypeValue, apiKey: String) {
             self.type = type
-            self.clientId = clientId
-            self.clientSecret = clientSecret
-            self.domain = domain
-            self.audience = audience
+            self.apiKey = apiKey
         }
     }
 }
 
-extension Auth0.FlowsVaultConnectioSetupOauthApp.TypeValue {
+extension Auth0.FlowsVaultConnectioSetupApiKey.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowsVaultConnectioSetupOauthApp {
+extension Auth0.FlowsVaultConnectioSetupApiKey {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case oauthApp = "OAUTH_APP"
+        case apiKey = "API_KEY"
     }
 }

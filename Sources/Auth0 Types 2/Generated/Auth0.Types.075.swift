@@ -1,28 +1,28 @@
 public import Auth0_Types_1
-public import Coder
-public import Email
-import Email_JSON
 public import JSON
 public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrganizationInvitationInviter: Hashable, Sendable, JSON.Coded {
-        public var name: String
+    public struct AddOrganizationConnectionResponseContent: Hashable, Sendable, JSON.Coded {
+        public var connectionId: String?
+        public var assignMembershipOnLogin: Bool?
+        public var showAsButton: Bool?
+        public var isSignupEnabled: Bool?
+        public var connection: Auth0.OrganizationConnectionInformation?
 
-        public init(name: String) {
-            self.name = name
-        }
-    }
-}
-
-extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct OrganizationInvitationInvitee: Hashable, Sendable, JSON.Coded {
-        public var email: Coder::Coder.Text<Email::Email.Address>
-
-        public init(email: Coder::Coder.Text<Email::Email.Address>) {
-            self.email = email
+        public init(
+            connectionId: String? = nil,
+            assignMembershipOnLogin: Bool? = nil,
+            showAsButton: Bool? = nil,
+            isSignupEnabled: Bool? = nil,
+            connection: Auth0.OrganizationConnectionInformation? = nil
+        ) {
+            self.connectionId = connectionId
+            self.assignMembershipOnLogin = assignMembershipOnLogin
+            self.showAsButton = showAsButton
+            self.isSignupEnabled = isSignupEnabled
+            self.connection = connection
         }
     }
 }

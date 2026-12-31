@@ -5,63 +5,62 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogStreamEventGridSink: Hashable, Sendable, JSON.Coded {
-        @Named("azureSubscriptionId")
-        public var azureSubscriptionId: String
-        @Named("azureRegion")
-        public var azureRegion: Auth0.LogStreamEventGridSink.AzureRegion
-        @Named("azureResourceGroup")
-        public var azureResourceGroup: String
-        @Named("azurePartnerTopic")
-        public var azurePartnerTopic: String?
+    public struct LogStreamEventBridgeSink: Hashable, Sendable, JSON.Coded {
+        @Named("awsAccountId")
+        public var awsAccountId: String
+        @Named("awsRegion")
+        public var awsRegion: Auth0.LogStreamEventBridgeSink.AwsRegion
+        @Named("awsPartnerEventSource")
+        public var awsPartnerEventSource: String?
 
-        public init(azureSubscriptionId: String, azureRegion: Auth0.LogStreamEventGridSink.AzureRegion, azureResourceGroup: String, azurePartnerTopic: String? = nil) {
-            self.azureSubscriptionId = azureSubscriptionId
-            self.azureRegion = azureRegion
-            self.azureResourceGroup = azureResourceGroup
-            self.azurePartnerTopic = azurePartnerTopic
+        public init(awsAccountId: String, awsRegion: Auth0.LogStreamEventBridgeSink.AwsRegion, awsPartnerEventSource: String? = nil) {
+            self.awsAccountId = awsAccountId
+            self.awsRegion = awsRegion
+            self.awsPartnerEventSource = awsPartnerEventSource
         }
     }
 }
 
-extension Auth0.LogStreamEventGridSink.AzureRegion {
+extension Auth0.LogStreamEventBridgeSink.AwsRegion {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "australiacentral": .australiacentral
-            case "australiaeast": .australiaeast
-            case "australiasoutheast": .australiasoutheast
-            case "brazilsouth": .brazilsouth
-            case "canadacentral": .canadacentral
-            case "canadaeast": .canadaeast
-            case "centralindia": .centralindia
-            case "centralus": .centralus
-            case "eastasia": .eastasia
-            case "eastus": .eastus
-            case "eastus2": .eastus2
-            case "francecentral": .francecentral
-            case "germanywestcentral": .germanywestcentral
-            case "japaneast": .japaneast
-            case "japanwest": .japanwest
-            case "koreacentral": .koreacentral
-            case "koreasouth": .koreasouth
-            case "northcentralus": .northcentralus
-            case "northeurope": .northeurope
-            case "norwayeast": .norwayeast
-            case "southafricanorth": .southafricanorth
-            case "southcentralus": .southcentralus
-            case "southeastasia": .southeastasia
-            case "southindia": .southindia
-            case "swedencentral": .swedencentral
-            case "switzerlandnorth": .switzerlandnorth
-            case "uaenorth": .uaenorth
-            case "uksouth": .uksouth
-            case "ukwest": .ukwest
-            case "westcentralus": .westcentralus
-            case "westeurope": .westeurope
-            case "westindia": .westindia
-            case "westus": .westus
-            case "westus2": .westus2
+            case "af-south-1": .afSouthminusOne
+            case "ap-east-1": .apEastminusOne
+            case "ap-east-2": .apEast2
+            case "ap-northeast-1": .apNortheastminusOne
+            case "ap-northeast-2": .apNortheast2
+            case "ap-northeast-3": .apNortheast3
+            case "ap-south-1": .apSouthminusOne
+            case "ap-south-2": .apSouth2
+            case "ap-southeast-1": .apSoutheastminusOne
+            case "ap-southeast-2": .apSoutheast2
+            case "ap-southeast-3": .apSoutheast3
+            case "ap-southeast-4": .apSoutheast4
+            case "ap-southeast-5": .apSoutheast5
+            case "ap-southeast-6": .apSoutheast6
+            case "ap-southeast-7": .apSoutheast7
+            case "ca-central-1": .caCentralminusOne
+            case "ca-west-1": .caWestminusOne
+            case "eu-central-1": .euCentralminusOne
+            case "eu-central-2": .euCentral2
+            case "eu-north-1": .euNorthminusOne
+            case "eu-south-1": .euSouthminusOne
+            case "eu-south-2": .euSouth2
+            case "eu-west-1": .euWestminusOne
+            case "eu-west-2": .euWest2
+            case "eu-west-3": .euWest3
+            case "il-central-1": .ilCentralminusOne
+            case "me-central-1": .meCentralminusOne
+            case "me-south-1": .meSouthminusOne
+            case "mx-central-1": .mxCentralminusOne
+            case "sa-east-1": .saEastminusOne
+            case "us-gov-east-1": .usGovEastminusOne
+            case "us-gov-west-1": .usGovWestminusOne
+            case "us-east-1": .usEastminusOne
+            case "us-east-2": .usEast2
+            case "us-west-1": .usWestminusOne
+            case "us-west-2": .usWest2
             default: .other(rawValue)
             }
     }
@@ -70,81 +69,85 @@ extension Auth0.LogStreamEventGridSink.AzureRegion {
 
     public var description: String {
         switch self {
-        case .australiacentral: "australiacentral"
-        case .australiaeast: "australiaeast"
-        case .australiasoutheast: "australiasoutheast"
-        case .brazilsouth: "brazilsouth"
-        case .canadacentral: "canadacentral"
-        case .canadaeast: "canadaeast"
-        case .centralindia: "centralindia"
-        case .centralus: "centralus"
-        case .eastasia: "eastasia"
-        case .eastus: "eastus"
-        case .eastus2: "eastus2"
-        case .francecentral: "francecentral"
-        case .germanywestcentral: "germanywestcentral"
-        case .japaneast: "japaneast"
-        case .japanwest: "japanwest"
-        case .koreacentral: "koreacentral"
-        case .koreasouth: "koreasouth"
-        case .northcentralus: "northcentralus"
-        case .northeurope: "northeurope"
-        case .norwayeast: "norwayeast"
-        case .southafricanorth: "southafricanorth"
-        case .southcentralus: "southcentralus"
-        case .southeastasia: "southeastasia"
-        case .southindia: "southindia"
-        case .swedencentral: "swedencentral"
-        case .switzerlandnorth: "switzerlandnorth"
-        case .uaenorth: "uaenorth"
-        case .uksouth: "uksouth"
-        case .ukwest: "ukwest"
-        case .westcentralus: "westcentralus"
-        case .westeurope: "westeurope"
-        case .westindia: "westindia"
-        case .westus: "westus"
-        case .westus2: "westus2"
+        case .afSouthminusOne: "af-south-1"
+        case .apEastminusOne: "ap-east-1"
+        case .apEast2: "ap-east-2"
+        case .apNortheastminusOne: "ap-northeast-1"
+        case .apNortheast2: "ap-northeast-2"
+        case .apNortheast3: "ap-northeast-3"
+        case .apSouthminusOne: "ap-south-1"
+        case .apSouth2: "ap-south-2"
+        case .apSoutheastminusOne: "ap-southeast-1"
+        case .apSoutheast2: "ap-southeast-2"
+        case .apSoutheast3: "ap-southeast-3"
+        case .apSoutheast4: "ap-southeast-4"
+        case .apSoutheast5: "ap-southeast-5"
+        case .apSoutheast6: "ap-southeast-6"
+        case .apSoutheast7: "ap-southeast-7"
+        case .caCentralminusOne: "ca-central-1"
+        case .caWestminusOne: "ca-west-1"
+        case .euCentralminusOne: "eu-central-1"
+        case .euCentral2: "eu-central-2"
+        case .euNorthminusOne: "eu-north-1"
+        case .euSouthminusOne: "eu-south-1"
+        case .euSouth2: "eu-south-2"
+        case .euWestminusOne: "eu-west-1"
+        case .euWest2: "eu-west-2"
+        case .euWest3: "eu-west-3"
+        case .ilCentralminusOne: "il-central-1"
+        case .meCentralminusOne: "me-central-1"
+        case .meSouthminusOne: "me-south-1"
+        case .mxCentralminusOne: "mx-central-1"
+        case .saEastminusOne: "sa-east-1"
+        case .usGovEastminusOne: "us-gov-east-1"
+        case .usGovWestminusOne: "us-gov-west-1"
+        case .usEastminusOne: "us-east-1"
+        case .usEast2: "us-east-2"
+        case .usWestminusOne: "us-west-1"
+        case .usWest2: "us-west-2"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.LogStreamEventGridSink {
-    public enum AzureRegion: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case australiacentral
-        case australiaeast
-        case australiasoutheast
-        case brazilsouth
-        case canadacentral
-        case canadaeast
-        case centralindia
-        case centralus
-        case eastasia
-        case eastus
-        case eastus2
-        case francecentral
-        case germanywestcentral
-        case japaneast
-        case japanwest
-        case koreacentral
-        case koreasouth
-        case northcentralus
-        case northeurope
-        case norwayeast
-        case southafricanorth
-        case southcentralus
-        case southeastasia
-        case southindia
-        case swedencentral
-        case switzerlandnorth
-        case uaenorth
-        case uksouth
-        case ukwest
-        case westcentralus
-        case westeurope
-        case westindia
-        case westus
-        case westus2
+extension Auth0.LogStreamEventBridgeSink {
+    public enum AwsRegion: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case afSouthminusOne
+        case apEastminusOne
+        case apEast2
+        case apNortheastminusOne
+        case apNortheast2
+        case apNortheast3
+        case apSouthminusOne
+        case apSouth2
+        case apSoutheastminusOne
+        case apSoutheast2
+        case apSoutheast3
+        case apSoutheast4
+        case apSoutheast5
+        case apSoutheast6
+        case apSoutheast7
+        case caCentralminusOne
+        case caWestminusOne
+        case euCentralminusOne
+        case euCentral2
+        case euNorthminusOne
+        case euSouthminusOne
+        case euSouth2
+        case euWestminusOne
+        case euWest2
+        case euWest3
+        case ilCentralminusOne
+        case meCentralminusOne
+        case meSouthminusOne
+        case mxCentralminusOne
+        case saEastminusOne
+        case usGovEastminusOne
+        case usGovWestminusOne
+        case usEastminusOne
+        case usEast2
+        case usWestminusOne
+        case usWest2
         case other(String)
     }
 }

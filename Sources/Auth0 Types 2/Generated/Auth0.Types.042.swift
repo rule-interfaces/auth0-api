@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SetGuardianFactorsProviderPhoneTwilioResponseContent: Hashable, Sendable, JSON.Coded {
+    public struct GetGuardianFactorsProviderPhoneTwilioResponseContent: Hashable, Sendable, JSON.Coded {
         public var from: String?
         public var messagingServiceSid: String?
         public var authToken: String?

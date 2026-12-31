@@ -4,30 +4,21 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RulesConfig: Hashable, Sendable, JSON.Coded {
-        public var key: String?
-        @Rest
-        public var additional: [String: JSON]
+    public struct UpdateRuleResponseContent: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        public var id: String?
+        public var enabled: Bool?
+        public var script: String?
+        public var order: Double?
+        public var stage: String?
 
-        public init(key: String? = nil, additional: [String: JSON] = [:]) {
-            self.key = key
-            self.additional = additional
-        }
-    }
-}
-
-extension Auth0 {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SetRulesConfigResponseContent: Hashable, Sendable, JSON.Coded {
-        public var key: String
-        public var value: String
-        @Rest
-        public var additional: [String: JSON]
-
-        public init(key: String, value: String, additional: [String: JSON] = [:]) {
-            self.key = key
-            self.value = value
-            self.additional = additional
+        public init(name: String? = nil, id: String? = nil, enabled: Bool? = nil, script: String? = nil, order: Double? = nil, stage: String? = nil) {
+            self.name = name
+            self.id = id
+            self.enabled = enabled
+            self.script = script
+            self.order = order
+            self.stage = stage
         }
     }
 }

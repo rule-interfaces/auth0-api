@@ -1,7 +1,6 @@
 public import Auth0_Types
 public import Auth0_Types_3
 public import Auth0_Types_4
-public import Auth0_Types_6
 public import Form
 public import Form_Macros
 public import HTTP

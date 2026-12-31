@@ -4,22 +4,24 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionJsonParseJsonParams: Hashable, Sendable, JSON.Coded {
-        public var json: String
+    public struct FlowActionHubspotGetContactParams: Hashable, Sendable, JSON.Coded {
+        public var connectionId: String
+        public var email: String
 
-        public init(json: String) {
-            self.json = json
+        public init(connectionId: String, email: String) {
+            self.connectionId = connectionId
+            self.email = email
         }
     }
 }
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionJwtDecodeJwtParams: Hashable, Sendable, JSON.Coded {
-        public var token: String
+    public struct FlowActionJsonCreateJsonParams: Hashable, Sendable, JSON.Coded {
+        public var object: JSON
 
-        public init(token: String) {
-            self.token = token
+        public init(object: JSON) {
+            self.object = object
         }
     }
 }

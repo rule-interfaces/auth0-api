@@ -4,27 +4,31 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrganizationMemberEffectiveRole: Hashable, Sendable, JSON.Coded {
+    public struct OrganizationDiscoveryDomain: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var name: String
-        public var description: String
-        public var sources: [Auth0.OrganizationMemberEffectiveRole.Sources]
+        public var domain: String
+        public var status: Auth0.OrganizationDiscoveryDomain.Status
+        public var verificationTxt: String
+        public var verificationHost: String
+        public var useForOrganizationDiscovery: Bool?
 
-        public init(id: String, name: String, description: String, sources: [Auth0.OrganizationMemberEffectiveRole.Sources]) {
+        public init(id: String, domain: String, status: Auth0.OrganizationDiscoveryDomain.Status, verificationTxt: String, verificationHost: String, useForOrganizationDiscovery: Bool? = nil) {
             self.id = id
-            self.name = name
-            self.description = description
-            self.sources = sources
+            self.domain = domain
+            self.status = status
+            self.verificationTxt = verificationTxt
+            self.verificationHost = verificationHost
+            self.useForOrganizationDiscovery = useForOrganizationDiscovery
         }
     }
 }
 
-extension Auth0.OrganizationMemberEffectiveRole.Sources {
+extension Auth0.OrganizationDiscoveryDomain.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "direct": .direct
-            case "groups": .groups
+            case "pending": .pending
+            case "verified": .verified
             default: .other(rawValue)
             }
     }
@@ -33,17 +37,17 @@ extension Auth0.OrganizationMemberEffectiveRole.Sources {
 
     public var description: String {
         switch self {
-        case .direct: "direct"
-        case .groups: "groups"
+        case .pending: "pending"
+        case .verified: "verified"
         case .other(let value): value
         }
     }
 }
 
-extension Auth0.OrganizationMemberEffectiveRole {
-    public enum Sources: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case direct
-        case groups
+extension Auth0.OrganizationDiscoveryDomain {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case pending
+        case verified
         case other(String)
     }
 }

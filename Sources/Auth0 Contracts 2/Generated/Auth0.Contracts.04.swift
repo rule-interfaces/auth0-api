@@ -2,7 +2,6 @@ public import Auth0_Types
 public import Auth0_Types_2
 public import Auth0_Types_4
 public import Auth0_Types_5
-public import Auth0_Types_6
 public import Coder
 import Coder_Macros
 public import Domain
@@ -141,14 +140,14 @@ extension Auth0Contracts2.CustomDomains.Request {
         @Absent(Auth0Contracts2.CustomDomains.Request.Create.TlsPolicy.recommended)
         public let tlsPolicy: Auth0Contracts2.CustomDomains.Request.Create.TlsPolicy
         public var customClientIpHeader: Auth0Contracts2.CustomDomains.Request.Create.CustomClientIpHeader?
-        public var domainMetadata: [String: String]?
+        public var domainMetadata: [String: String?]?
         public var relyingPartyIdentifier: Coder::Coder.Text<Domain::Domain>?
 
         public init(
             domain: String,
             type: Auth0Contracts2.CustomDomains.Request.Create.TypeValue,
             customClientIpHeader: Auth0Contracts2.CustomDomains.Request.Create.CustomClientIpHeader? = nil,
-            domainMetadata: [String: String]? = nil,
+            domainMetadata: [String: String?]? = nil,
             relyingPartyIdentifier: Coder::Coder.Text<Domain::Domain>? = nil
         ) {
             self.domain = domain
@@ -166,7 +165,7 @@ extension Auth0Contracts2.CustomDomains.Request {
             verificationMethod: Auth0Contracts2.CustomDomains.Request.Create.VerificationMethod,
             tlsPolicy: Auth0Contracts2.CustomDomains.Request.Create.TlsPolicy,
             customClientIpHeader: Auth0Contracts2.CustomDomains.Request.Create.CustomClientIpHeader?,
-            domainMetadata: [String: String]?,
+            domainMetadata: [String: String?]?,
             relyingPartyIdentifier: Coder::Coder.Text<Domain::Domain>?
         ) {
             self.domain = domain
@@ -186,12 +185,12 @@ extension Auth0Contracts2.CustomDomains.Request {
         @Absent(Auth0Contracts2.CustomDomains.Request.Update.TlsPolicy.recommended)
         public let tlsPolicy: Auth0Contracts2.CustomDomains.Request.Update.TlsPolicy
         public var customClientIpHeader: Auth0Contracts2.CustomDomains.Request.Update.CustomClientIpHeader?
-        public var domainMetadata: [String: String]?
+        public var domainMetadata: [String: String?]?
         public var relyingPartyIdentifier: Coder::Coder.Text<Domain::Domain>?
 
         public init(
             customClientIpHeader: Auth0Contracts2.CustomDomains.Request.Update.CustomClientIpHeader? = nil,
-            domainMetadata: [String: String]? = nil,
+            domainMetadata: [String: String?]? = nil,
             relyingPartyIdentifier: Coder::Coder.Text<Domain::Domain>? = nil
         ) {
             self.customClientIpHeader = customClientIpHeader
@@ -203,7 +202,7 @@ extension Auth0Contracts2.CustomDomains.Request {
         private init(
             tlsPolicy: Auth0Contracts2.CustomDomains.Request.Update.TlsPolicy,
             customClientIpHeader: Auth0Contracts2.CustomDomains.Request.Update.CustomClientIpHeader?,
-            domainMetadata: [String: String]?,
+            domainMetadata: [String: String?]?,
             relyingPartyIdentifier: Coder::Coder.Text<Domain::Domain>?
         ) {
             self.tlsPolicy = tlsPolicy

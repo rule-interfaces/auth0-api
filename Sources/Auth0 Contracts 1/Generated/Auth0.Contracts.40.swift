@@ -4,7 +4,6 @@ public import Auth0_Types_2
 public import Auth0_Types_3
 public import Auth0_Types_4
 public import Auth0_Types_5
-public import Auth0_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -209,6 +208,7 @@ extension Auth0Contracts1.Clients.Request {
         public var asyncApprovalNotificationChannels: [Auth0Contracts1.Clients.Request.Create.AsyncApprovalNotificationChannels]?
         public var oidcSupport: Auth0.ClientOidcSupportPost?
 
+        @inline(never)
         public init(
             name: String,
             description: String? = nil,
@@ -412,6 +412,7 @@ extension Auth0Contracts1.Clients.Request {
         public var redirectionPolicy: Auth0Contracts1.Clients.Request.Update.RedirectionPolicy?
         public var oidcSupport: Auth0.ClientOidcSupportPatch?
 
+        @inline(never)
         public init(
             name: String? = nil,
             description: String? = nil,

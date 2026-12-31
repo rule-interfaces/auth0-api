@@ -5,18 +5,18 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateFlowsVaultConnectionHttpOauthClientCredentials: Hashable, Sendable, JSON.Coded {
+    public struct CreateFlowsVaultConnectionHubspotApiKey: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public let appId: Auth0.CreateFlowsVaultConnectionHttpOauthClientCredentials.AppId
-        public var setup: Auth0.FlowsVaultConnectionHttpOauthClientCredentialsSetup
+        public let appId: Auth0.CreateFlowsVaultConnectionHubspotApiKey.AppId
+        public var setup: Auth0.FlowsVaultConnectioSetupApiKey
 
-        public init(name: String, setup: Auth0.FlowsVaultConnectionHttpOauthClientCredentialsSetup) {
+        public init(name: String, setup: Auth0.FlowsVaultConnectioSetupApiKey) {
             self.name = name
             self.setup = setup
-            self.appId = .http
+            self.appId = .hubspot
         }
 
-        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionHttpOauthClientCredentials.AppId, setup: Auth0.FlowsVaultConnectionHttpOauthClientCredentialsSetup) {
+        private init(name: String, appId: Auth0.CreateFlowsVaultConnectionHubspotApiKey.AppId, setup: Auth0.FlowsVaultConnectioSetupApiKey) {
             self.name = name
             self.appId = appId
             self.setup = setup
@@ -24,12 +24,12 @@ extension Auth0 {
     }
 }
 
-extension Auth0.CreateFlowsVaultConnectionHttpOauthClientCredentials.AppId {
+extension Auth0.CreateFlowsVaultConnectionHubspotApiKey.AppId {
     public var description: String { rawValue }
 }
 
-extension Auth0.CreateFlowsVaultConnectionHttpOauthClientCredentials {
+extension Auth0.CreateFlowsVaultConnectionHubspotApiKey {
     public enum AppId: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case http = "HTTP"
+        case hubspot = "HUBSPOT"
     }
 }

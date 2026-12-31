@@ -19,5 +19,5 @@ extension Auth0.Path.Hooks.Item.Secrets {
 
     public func update(_ request: [String: String]) async throws(Auth0.Failure) { try await self.contract.hooks.secrets.update(id: self.id, request) }
 
-    public func delete() async throws(Auth0.Failure) { try await self.contract.hooks.secrets.delete(id: self.id) }
+    public func delete(_ request: [String]) async throws(Auth0.Failure) { try await self.contract.hooks.secrets.delete(id: self.id, request) }
 }

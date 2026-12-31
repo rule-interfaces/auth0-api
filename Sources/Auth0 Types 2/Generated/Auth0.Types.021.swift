@@ -4,15 +4,21 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ScimMappingItem: Hashable, Sendable, JSON.Coded {
-        public var auth0: String?
-        public var scim: String?
+    public struct ScimTokenItem: Hashable, Sendable, JSON.Coded {
+        public var tokenId: String?
+        public var scopes: [String]?
+        public var createdAt: String?
+        public var validUntil: String?
+        public var lastUsedAt: String?
         @Rest
         public var additional: [String: JSON]
 
-        public init(auth0: String? = nil, scim: String? = nil, additional: [String: JSON] = [:]) {
-            self.auth0 = auth0
-            self.scim = scim
+        public init(tokenId: String? = nil, scopes: [String]? = nil, createdAt: String? = nil, validUntil: String? = nil, lastUsedAt: String? = nil, additional: [String: JSON] = [:]) {
+            self.tokenId = tokenId
+            self.scopes = scopes
+            self.createdAt = createdAt
+            self.validUntil = validUntil
+            self.lastUsedAt = lastUsedAt
             self.additional = additional
         }
     }

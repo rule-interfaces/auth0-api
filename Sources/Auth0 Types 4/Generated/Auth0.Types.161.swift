@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionClearbitFindCompany: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionClearbitFindPerson: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionClearbitFindCompany.TypeValue
-        public let action: Auth0.FlowActionClearbitFindCompany.Action
-        public var params: Auth0.FlowActionClearbitFindCompanyParams
+        public let type: Auth0.FlowActionClearbitFindPerson.TypeValue
+        public let action: Auth0.FlowActionClearbitFindPerson.Action
+        public var params: Auth0.FlowActionClearbitFindPersonParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionClearbitFindCompanyParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionClearbitFindPersonParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
             self.type = .clearbit
-            self.action = .findCompany
+            self.action = .findPerson
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionClearbitFindCompany.TypeValue,
-            action: Auth0.FlowActionClearbitFindCompany.Action,
-            params: Auth0.FlowActionClearbitFindCompanyParams,
+            type: Auth0.FlowActionClearbitFindPerson.TypeValue,
+            action: Auth0.FlowActionClearbitFindPerson.Action,
+            params: Auth0.FlowActionClearbitFindPersonParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionClearbitFindCompany.TypeValue {
+extension Auth0.FlowActionClearbitFindPerson.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionClearbitFindCompany.Action {
+extension Auth0.FlowActionClearbitFindPerson.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionClearbitFindCompany {
+extension Auth0.FlowActionClearbitFindPerson {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case clearbit = "CLEARBIT"
     }
 }
 
-extension Auth0.FlowActionClearbitFindCompany {
+extension Auth0.FlowActionClearbitFindPerson {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case findCompany = "FIND_COMPANY"
+        case findPerson = "FIND_PERSON"
     }
 }

@@ -1,29 +1,26 @@
 public import Auth0_Types_1
+import Coder_Macros
 public import JSON
+public import JSON_Macros
 
 extension Auth0 {
-    public enum FlowActionXmlSerializeXmlParamsObject: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case flowActionXmlSerializeXmlParamsObjectObject(JSON)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct FlowActionStripeAddress: Hashable, Sendable, JSON.Coded {
+        public var line1: String?
+        public var line2: String?
+        @Named("postalCode")
+        public var postalCode: String?
+        public var city: String?
+        public var state: String?
+        public var country: String?
 
-extension Auth0.FlowActionXmlSerializeXmlParamsObject {
-    public static var coder: Auth0.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isObject { return .flowActionXmlSerializeXmlParamsObjectObject(try JSON.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .flowActionXmlSerializeXmlParamsObjectObject(let value): try JSON.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(line1: String? = nil, line2: String? = nil, postalCode: String? = nil, city: String? = nil, state: String? = nil, country: String? = nil) {
+            self.line1 = line1
+            self.line2 = line2
+            self.postalCode = postalCode
+            self.city = city
+            self.state = state
+            self.country = country
+        }
     }
 }

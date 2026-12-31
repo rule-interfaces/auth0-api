@@ -2,7 +2,6 @@ public import Auth0_Types
 public import Auth0_Types_1
 public import Auth0_Types_2
 public import Auth0_Types_5
-public import Auth0_Types_6
 import Coder_Macros
 public import Form
 public import Form_Macros

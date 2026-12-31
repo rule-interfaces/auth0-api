@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateRuleResponseContent: Hashable, Sendable, JSON.Coded {
+    public struct GetRuleResponseContent: Hashable, Sendable, JSON.Coded {
         public var name: String?
         public var id: String?
         public var enabled: Bool?

@@ -5,30 +5,30 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionJsonParseJson: Hashable, Sendable, JSON.Coded {
+    public struct FlowActionJsonCreateJson: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Auth0.FlowActionJsonParseJson.TypeValue
-        public let action: Auth0.FlowActionJsonParseJson.Action
-        public var params: Auth0.FlowActionJsonParseJsonParams
+        public let type: Auth0.FlowActionJsonCreateJson.TypeValue
+        public let action: Auth0.FlowActionJsonCreateJson.Action
+        public var params: Auth0.FlowActionJsonCreateJsonParams
         public var alias: String?
         public var allowFailure: Bool?
         public var maskOutput: Bool?
 
-        public init(id: String, params: Auth0.FlowActionJsonParseJsonParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
+        public init(id: String, params: Auth0.FlowActionJsonCreateJsonParams, alias: String? = nil, allowFailure: Bool? = nil, maskOutput: Bool? = nil) {
             self.id = id
             self.params = params
             self.alias = alias
             self.allowFailure = allowFailure
             self.maskOutput = maskOutput
             self.type = .json
-            self.action = .parseJson
+            self.action = .createJson
         }
 
         private init(
             id: String,
-            type: Auth0.FlowActionJsonParseJson.TypeValue,
-            action: Auth0.FlowActionJsonParseJson.Action,
-            params: Auth0.FlowActionJsonParseJsonParams,
+            type: Auth0.FlowActionJsonCreateJson.TypeValue,
+            action: Auth0.FlowActionJsonCreateJson.Action,
+            params: Auth0.FlowActionJsonCreateJsonParams,
             alias: String?,
             allowFailure: Bool?,
             maskOutput: Bool?
@@ -44,22 +44,22 @@ extension Auth0 {
     }
 }
 
-extension Auth0.FlowActionJsonParseJson.TypeValue {
+extension Auth0.FlowActionJsonCreateJson.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionJsonParseJson.Action {
+extension Auth0.FlowActionJsonCreateJson.Action {
     public var description: String { rawValue }
 }
 
-extension Auth0.FlowActionJsonParseJson {
+extension Auth0.FlowActionJsonCreateJson {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case json = "JSON"
     }
 }
 
-extension Auth0.FlowActionJsonParseJson {
+extension Auth0.FlowActionJsonCreateJson {
     public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case parseJson = "PARSE_JSON"
+        case createJson = "CREATE_JSON"
     }
 }

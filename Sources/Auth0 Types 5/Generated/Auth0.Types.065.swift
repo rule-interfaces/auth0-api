@@ -10,7 +10,7 @@ extension Auth0 {
         public var displayName: String?
         public var isDomainConnection: Bool?
         public var showAsButton: Bool?
-        public var metadata: [String: String]?
+        public var metadata: [String: String?]?
         public var options: Auth0.SelfServiceProfileSsoTicketConnectionOptions?
 
         public init(
@@ -18,7 +18,7 @@ extension Auth0 {
             displayName: String? = nil,
             isDomainConnection: Bool? = nil,
             showAsButton: Bool? = nil,
-            metadata: [String: String]? = nil,
+            metadata: [String: String?]? = nil,
             options: Auth0.SelfServiceProfileSsoTicketConnectionOptions? = nil
         ) {
             self.name = name

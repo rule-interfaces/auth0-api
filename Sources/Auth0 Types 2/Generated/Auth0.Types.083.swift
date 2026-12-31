@@ -4,22 +4,33 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GetRiskAssessmentsSettingsResponseContent: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool
+    public struct ResourceServerAuthorizationPolicy: Hashable, Sendable, JSON.Coded {
+        public var policyId: String
 
-        public init(enabled: Bool) {
-            self.enabled = enabled
+        public init(policyId: String) {
+            self.policyId = policyId
         }
     }
 }
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateRiskAssessmentsSettingsResponseContent: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool
+    public struct GetRiskAssessmentsSettingsNewDeviceResponseContent: Hashable, Sendable, JSON.Coded {
+        public var rememberFor: Int64
 
-        public init(enabled: Bool) {
-            self.enabled = enabled
+        public init(rememberFor: Int64) {
+            self.rememberFor = rememberFor
+        }
+    }
+}
+
+extension Auth0 {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct UpdateRiskAssessmentsSettingsNewDeviceResponseContent: Hashable, Sendable, JSON.Coded {
+        public var rememberFor: Int64
+
+        public init(rememberFor: Int64) {
+            self.rememberFor = rememberFor
         }
     }
 }

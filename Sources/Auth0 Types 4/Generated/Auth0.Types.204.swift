@@ -5,13 +5,11 @@ public import JSON_Macros
 
 extension Auth0 {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlowActionOtpVerifyCodeParams: Hashable, Sendable, JSON.Coded {
-        public var reference: String
-        public var code: Auth0.FlowActionOtpVerifyCodeParamsCode
+    public struct FlowActionJsonSerializeJsonParams: Hashable, Sendable, JSON.Coded {
+        public var object: Auth0.FlowActionJsonSerializeJsonParamsObject
 
-        public init(reference: String, code: Auth0.FlowActionOtpVerifyCodeParamsCode) {
-            self.reference = reference
-            self.code = code
+        public init(object: Auth0.FlowActionJsonSerializeJsonParamsObject) {
+            self.object = object
         }
     }
 }
