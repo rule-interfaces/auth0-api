@@ -11019,7 +11019,7 @@
     "DELETE /groups/{id}/roles": "groups.roles.delete(id:_:)",
     "DELETE /guardian/enrollments/{id}": "guardian.enrollments.delete(id:)",
     "DELETE /hooks/{id}": "hooks.delete(id:)",
-    "DELETE /hooks/{id}/secrets": "hooks.secrets.delete(id:)",
+    "DELETE /hooks/{id}/secrets": "hooks.secrets.delete(id:_:)",
     "DELETE /keys/custom-signing": "keys.customSigning.delete()",
     "DELETE /keys/encryption/{kid}": "keys.encryption.delete(kid:)",
     "DELETE /keys/network-acls/{id}": "keys.networkAcls.delete(id:)",
