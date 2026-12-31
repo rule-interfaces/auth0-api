@@ -317,6 +317,7 @@ let package = Package(
                 .target(name: "Auth0 Types 5"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Domain", package: "domain"),
+                .product(name: "Email", package: "email"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
