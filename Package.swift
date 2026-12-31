@@ -343,7 +343,6 @@ let package = Package(
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "HTTP Router Reply", package: "http-router"),
-                .product(name: "HTTP Router Stream", package: "http-router"),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "IETF RFC 9562", package: "ietf-rfc-9562"),

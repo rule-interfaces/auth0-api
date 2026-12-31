@@ -2,7 +2,7 @@ public import Auth0_Contracts_2
 public import Auth0_Types
 public import Auth0_Types_6
 public import HTTP
-public import HTTP_Router_Stream
+public import HTTP_Router_Interface
 
 extension Auth0.Path {
     public struct Events: Sendable {
