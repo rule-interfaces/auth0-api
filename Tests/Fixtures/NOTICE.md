@@ -9,6 +9,8 @@ License, the text of which is in `LICENSE`, unchanged from that repository.
 
 The file was not changed.
 
+Since then the weekly update (`.github/workflows/update.yml`) copies the files again, from the addresses in `source.json`, so the commit and dates above are those of the first copy, and the history of each file says when its present copy was made.
+
 ## Corrections
 
 The generator reads the description with the corrections of `profile.json`.

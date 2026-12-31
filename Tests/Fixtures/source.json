@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/auth0/docs-v2/main/main/docs/oas/management/v2/management-api-oas.json",
+    "file": "Tests/Fixtures/openapi.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/auth0/docs-v2/main/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]
