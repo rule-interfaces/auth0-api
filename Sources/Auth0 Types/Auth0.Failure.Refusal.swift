@@ -40,13 +40,13 @@ extension Auth0.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Auth0.Failure.Explanation.coder.serialize(Auth0.Failure.Explanation(code: code, message: reason), into: &text)
+            text = try Auth0.Failure.Explanation.coder.serialize(Auth0.Failure.Explanation(code: code, message: reason))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
