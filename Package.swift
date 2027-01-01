@@ -21,6 +21,7 @@ let package = Package(
         .trait(name: "Generator", description: "Auth0 Generator: writes the Generated folders from the pinned description"),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/async-sequence", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
         .package(url: "https://github.com/rule-codes/domain", branch: "main"),
@@ -219,6 +220,7 @@ let package = Package(
                 .target(name: "Auth0 Types 3"),
                 .target(name: "Auth0 Types 4"),
                 .target(name: "Auth0 Types 5"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Domain", package: "domain"),
@@ -315,6 +317,7 @@ let package = Package(
                 .target(name: "Auth0 Types 3"),
                 .target(name: "Auth0 Types 4"),
                 .target(name: "Auth0 Types 5"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Domain", package: "domain"),
                 .product(name: "Email", package: "email"),

@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Auth0_Types
 public import Form
 public import Form_Macros
@@ -14,7 +15,7 @@ extension Auth0Contracts2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Events: Events.Interface, Sendable {
         public protocol Interface {
-            func get(_ query: Auth0Contracts2.Events.Request.GetQuery) async throws(Auth0.Failure) -> HTTP.Stream<Auth0.EventStreamSubscribeEventsResponseContent, Auth0.Failure>
+            func get(_ query: Auth0Contracts2.Events.Request.GetQuery) async throws(Auth0.Failure) -> Async.Sequence.Witness<Auth0.EventStreamSubscribeEventsResponseContent, Auth0.Failure>
         }
     }
 }
