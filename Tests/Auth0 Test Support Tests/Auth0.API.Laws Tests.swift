@@ -10,7 +10,7 @@ extension `Auth0.API.Laws Tests` {
         let call: Auth0.API.Call = .roles(.get(id: "rol_1"))
         let api = Auth0.API(sending: { request in
             guard request.target.reference == "/api/v2/roles/rol_1" else { return HTTP.Router.Response(status: .notFound) }
-            return HTTP.Router.Response(status: .ok, headers: [], content: #"{"id":"rol_1","name":"editor"}"#.utf8.map(Byte.init(bitPattern:)))
+            return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"id":"rol_1","name":"editor"}"#))
         })
 
         #expect(try Auth0.API.router.request(for: call).target.reference == "/api/v2/roles/rol_1")

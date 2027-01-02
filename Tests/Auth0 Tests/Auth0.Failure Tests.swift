@@ -16,7 +16,7 @@ extension `Auth0.Failure Tests` {
     @Test
     func `a reply that cannot be read fails as unreadable`() async {
         let api = Auth0.API(sending: { _ in
-            HTTP.Router.Response(status: .ok, headers: [], content: "Bad Gateway".utf8.map(Byte.init(bitPattern:)))
+            HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: "Bad Gateway"))
         })
 
         await #expect(throws: Auth0.Failure.unreadable) {

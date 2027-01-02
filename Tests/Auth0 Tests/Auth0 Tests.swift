@@ -22,7 +22,7 @@
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
                 let reply = #"{"id":"rol_1","name":"editor","description":"Edits"}"#
-                return HTTP.Router.Response(status: .ok, headers: [], content: reply.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: reply))
             }
             let client = try Auth0.client(at: Auth0.origin(of: Domain("tenant.eu.auth0.com")), token: "token", over: network)
             _ = try await Auth0.Path(Auth0.API(over: client)).roles.create(name: "editor", description: "Edits")
@@ -33,7 +33,7 @@
             #expect(request.headers[.authorization].map(\.text) == ["Bearer token"])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
             #expect(
-                Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                Swift::String(decoding: request.content ?? [], as: UTF8.self)
                     == #"{"name":"editor","description":"Edits"}"#
             )
         }
