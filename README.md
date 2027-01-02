@@ -41,6 +41,10 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 Module `XML` here has the same name as the one of apple/swift-mmio, and no alias is known to build both into one app.
 
+## Start
+
+`swift run --traits Generator "Auth0 Generator" generate --description Tests/Fixtures/openapi.json` writes the code again, and `coverage` in the place of `generate` lists what is missing.
+
 ## Products
 
 - `Auth0` (library)
@@ -5725,4 +5729,4 @@ Module `XML` here has the same name as the one of apple/swift-mmio, and no alias
 
 `Tests/Fixtures/openapi.json` is Auth0's own description, 479 operations, copied unchanged from [auth0/docs-v2](https://github.com/auth0/docs-v2/blob/60b3ea46db18/main/docs/oas/management/v2/management-api-oas.json), which is archived. It keeps its own licence, the MIT License in `Tests/Fixtures/LICENSE`; the licences of this package cover only what we add. This package is independent of Auth0, which neither makes nor endorses it.
 
-The generated code differs from the description where the corrections in `Tests/Fixtures/profile.json` say: a part of `GET /events` is the event's name and its data, as Auth0 sends it. `swift run --traits Generator "Auth0 Generator" generate --description Tests/Fixtures/openapi.json` writes the code again, and `coverage` in the place of `generate` lists what is missing.
+The generated code differs from the description where the corrections in `Tests/Fixtures/profile.json` say: a part of `GET /events` is the event's name and its data, as Auth0 sends it.
